@@ -132,3 +132,4 @@
 ## 2026-12-01: Lab AeroTwin (drone em 3D)
 - Site estático em `public/lab/drone/` (build Vite; fonte em `D:\GitHub Projects\Desing_motion_teste1`) e card `drone` no fim de `content/lab.ts`.
 - Publicado em /lab/drone/ a pedido do usuário.
+- Atualização: seção "Captura real" com dados Drone Building Scans (Matthew Guertin, CC BY 4.0, crédito na página), rótulos no mapa final, ajustes de animação, vídeo reexportado e correção de um erro no primeiro quadro.

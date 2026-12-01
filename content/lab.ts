@@ -179,8 +179,8 @@ export const lab: LabItem[] = [
     href: '/lab/drone/',
     nome: { pt: 'AeroTwin: drone em 3D', en: 'AeroTwin: drone to 3D' },
     frase: {
-      pt: 'Simulação animada de um drone mapeando uma cidade: acompanhe o voo, veja as fotos virarem pontos, malha e modelo 3D, pilote e planeje a missão.',
-      en: 'Animated simulation of a drone mapping a town: watch the flight, see photos become points, mesh and a 3D model, fly it and plan the mission (page in Portuguese).',
+      pt: 'Simulação animada de um drone mapeando uma cidade: acompanhe o voo, veja as fotos virarem pontos, malha e modelo 3D, pilote, planeje a missão e explore um prédio real reconstruído por fotos de drone.',
+      en: 'Animated simulation of a drone mapping a town: watch the flight, see photos become points, mesh and a 3D model, fly it, plan the mission and explore a real building reconstructed from drone photos (page in Portuguese).',
     },
     tecnica: { pt: 'Three.js · Motion · nuvem de pontos · GSD · cena gerada por código', en: 'Three.js · Motion · point cloud · GSD · procedural scene' },
     status: 'pronto',

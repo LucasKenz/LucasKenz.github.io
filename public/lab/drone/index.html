@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://lucaskenz.github.io/lab/drone/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305090d'/%3E%3Cg stroke='%234dffd4' stroke-width='2' fill='none'%3E%3Cpath d='M9 9l14 14M23 9L9 23'/%3E%3Ccircle cx='8' cy='8' r='4'/%3E%3Ccircle cx='24' cy='8' r='4'/%3E%3Ccircle cx='8' cy='24' r='4'/%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3C/g%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-BN_ir1fl.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Duw84lAA.css">
+  <script type="module" crossorigin src="./assets/index-C_VZapLs.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BogtqeLo.css">
 </head>
 <body>
   <a class="skip" href="#processo">Pular para o conteúdo</a>
@@ -40,6 +40,7 @@
     <a class="brand" href="#voo">AERO<b>TWIN</b></a>
     <nav aria-label="Seções">
       <a href="#voo" data-nav="voo">Voo</a>
+      <a href="#real" data-nav="real">Real</a>
       <a href="#processo" data-nav="processo">Processo</a>
       <a href="#pilotar" data-nav="pilotar">Pilotar</a>
       <a href="#planejar" data-nav="planejar">Planejar</a>
@@ -79,6 +80,34 @@
         </div>
         <button id="speed" type="button" aria-label="Velocidade de reprodução">1×</button>
         <button id="cinema" type="button" aria-pressed="false">Modo cinema</button>
+      </div>
+    </section>
+
+    <!-- real capture -->
+    <section id="real" data-mode="real">
+      <div id="real-pad" tabindex="0" role="application" aria-label="Modelo 3D real. Arraste para girar; use os botões de mais e menos para aproximar. Teclado: setas giram a vista."></div>
+      <div class="real-panel panel reveal">
+        <p class="kicker">Captura real</p>
+        <h2>Fotos de drone de verdade</h2>
+        <p>Um prédio real, reconstruído por fotogrametria. As pirâmides brancas são as posições de câmera calculadas a partir das fotos. O drone refaz a captura na ordem em que as fotos foram tiradas.</p>
+        <fieldset class="seg seg-3">
+          <legend>Camada</legend>
+          <label><input type="radio" name="real-layer" value="photo" checked><span>Foto 3D</span></label>
+          <label><input type="radio" name="real-layer" value="points"><span>Pontos</span></label>
+          <label><input type="radio" name="real-layer" value="mesh"><span>Malha</span></label>
+        </fieldset>
+        <div class="row">
+          <button class="btn primary" type="button" id="real-play">Pausar captura</button>
+          <button class="btn" type="button" id="real-cams" aria-pressed="true">Câmeras</button>
+        </div>
+        <label class="slider">Andamento da captura <output id="real-count">0 / 951 fotos</output>
+          <input id="real-flight" type="range" min="0" max="1000" step="1" value="0"></label>
+        <p class="real-status" id="real-status" role="status">O modelo (8,3 MB) carrega quando você chega aqui.</p>
+        <p class="credit">Dados: <a href="https://huggingface.co/datasets/Matt1up/drone-building-scans" target="_blank" rel="noopener">Drone Building Scans</a>, Matthew Guertin, 2026, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>. Alterações: malha simplificada de cerca de 5,5 milhões para cerca de 605 mil triângulos e textura reduzida. Os pontos são amostrados do modelo simplificado. As linhas verdes mostram pontos no campo de visão da foto, sem testar obstáculos.</p>
+      </div>
+      <div class="zoom">
+        <button type="button" id="real-in" aria-label="Aproximar">+</button>
+        <button type="button" id="real-out" aria-label="Afastar">−</button>
       </div>
     </section>
 
@@ -217,8 +246,9 @@
         </div>
       </div>
       <footer class="panel reveal">
-        <p><b>Isto é uma simulação.</b> A cidade é fictícia e gerada por código. Os efeitos ilustram as etapas; nenhuma fotogrametria real roda no navegador.</p>
-        <p>Coreografia e linguagem visual inspiradas no <a href="https://x.com/tokufxug/status/2110540622973259791" target="_blank" rel="noopener">vídeo de Sadao Tokuyama (@tokufxug)</a> sobre mapas 3D e VPS a partir de drone, com MultiSet AI. Cena, drone, texturas e animações são originais.</p>
+        <p><b>O que é simulação e o que é real.</b> A cidade é fictícia, gerada por código, e os efeitos nela ilustram as etapas. A seção "Captura real" mostra um modelo de fotogrametria feito pelo autor dos dados a partir de fotos reais; o navegador só o exibe.</p>
+        <p>Captura real: <a href="https://huggingface.co/datasets/Matt1up/drone-building-scans" target="_blank" rel="noopener">Drone Building Scans</a>, Matthew Guertin, 2026, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>, com malha e textura reduzidas.</p>
+        <p>Coreografia e linguagem visual inspiradas no <a href="https://x.com/tokufxug/status/2110540622973259791" target="_blank" rel="noopener">vídeo de Sadao Tokuyama (@tokufxug)</a> sobre mapas 3D e VPS a partir de drone, com MultiSet AI. Na cidade simulada, cena, drone, texturas e animações são originais.</p>
         <p>Feito com <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> e <a href="https://motion.dev" target="_blank" rel="noopener">Motion</a>. · <a href="/lab/">Outros projetos no Lab</a> · <a href="#voo">Voltar ao voo</a></p>
       </footer>
     </section>
