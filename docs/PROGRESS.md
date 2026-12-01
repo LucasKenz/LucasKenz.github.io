@@ -133,3 +133,4 @@
 - Site estático em `public/lab/drone/` (build Vite; fonte em `D:\GitHub Projects\Desing_motion_teste1`) e card `drone` no fim de `content/lab.ts`.
 - Publicado em /lab/drone/ a pedido do usuário.
 - Atualização: seção "Captura real" com dados Drone Building Scans (Matthew Guertin, CC BY 4.0, crédito na página), rótulos no mapa final, ajustes de animação, vídeo reexportado e correção de um erro no primeiro quadro.
+- Atualização: voo refeito (movimento suavizado), segundo prédio em Gaussian Splatting treinado a partir das fotos (Brush, exibido com Spark) e correção do texto que afirmava mostrar a ordem real das fotos no prédio 1.
