@@ -128,3 +128,7 @@
 ## 2026-11-25 · Lab: Planta 2D ↔ 3D 0.11.0
 - `public/lab/planta-2d-3d/` atualizado (repositório privado `LucasKenz/planta-2d-3d`, tag `v0.11.0`): casa de dois andares com hidráulica completa (água fria e quente, esgoto, ventilação, pluvial, área de serviço), trilho de níveis agrupado por andar, base de parede e piso pelo andar, tamanho do render correto ao abrir. Capa `lab-planta-2d-3d.webp` refeita (casa completa, trilho por andar).
 - Verificação: `astro check` 0 erros, `pnpm test` 15/15, `pnpm build` ok (PDFs do CV regerados e descartados); no `pnpm preview`: `/lab/` com o card, `/lab/planta-2d-3d/` abre a casa de dois andares pelo menu com "Interferências (0)", Render sob demanda, service worker no escopo, console sem erros.
+
+## 2026-12-01: Lab AeroTwin (drone em 3D)
+- Site estático em `public/lab/drone/` (build Vite; fonte em `D:\GitHub Projects\Desing_motion_teste1`) e card `drone` no fim de `content/lab.ts`.
+- Publicado em /lab/drone/ a pedido do usuário.

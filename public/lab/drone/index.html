@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AeroTwin — do voo do drone ao terreno em 3D</title>
+  <meta name="description" content="Simulação interativa em WebGL: um drone mapeia uma cidade e as fotos viram nuvem de pontos, malha e modelo 3D. Pilote, escolha camadas e planeje o voo.">
+  <meta name="theme-color" content="#05090d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AeroTwin — do voo do drone ao terreno em 3D">
+  <meta property="og:description" content="Assista ao mapeamento, pilote o drone e veja o terreno surgir em 3D.">
+  <meta property="og:image" content="https://lucaskenz.github.io/lab/drone/poster.jpg">
+  <meta property="og:url" content="https://lucaskenz.github.io/lab/drone/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305090d'/%3E%3Cg stroke='%234dffd4' stroke-width='2' fill='none'%3E%3Cpath d='M9 9l14 14M23 9L9 23'/%3E%3Ccircle cx='8' cy='8' r='4'/%3E%3Ccircle cx='24' cy='8' r='4'/%3E%3Ccircle cx='8' cy='24' r='4'/%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3C/g%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-BN_ir1fl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Duw84lAA.css">
+</head>
+<body>
+  <a class="skip" href="#processo">Pular para o conteúdo</a>
+
+  <div id="stage" aria-hidden="true">
+    <canvas id="gl"></canvas>
+    <canvas id="hud2d"></canvas>
+    <div id="bbox"><i></i><i></i></div>
+    <div id="vignette"></div>
+  </div>
+
+  <div id="loader" role="status">
+    <div class="loader-box">
+      <span class="brand">AERO<b>TWIN</b></span>
+      <div class="bar"><i></i></div>
+      <small id="loader-text">Reconstruindo a cidade…</small>
+    </div>
+  </div>
+
+  <div id="progress"></div>
+
+  <header class="top">
+    <a class="brand" href="#voo">AERO<b>TWIN</b></a>
+    <nav aria-label="Seções">
+      <a href="#voo" data-nav="voo">Voo</a>
+      <a href="#processo" data-nav="processo">Processo</a>
+      <a href="#pilotar" data-nav="pilotar">Pilotar</a>
+      <a href="#planejar" data-nav="planejar">Planejar</a>
+      <a href="#mapa" data-nav="mapa">Mapa</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. film -->
+    <section id="voo" data-mode="film">
+      <div class="hero-copy">
+        <p class="kicker"><span class="rec"></span> Simulação de mapeamento aéreo</p>
+        <h1 data-split>O drone voa. O&nbsp;terreno vira 3D.</h1>
+        <p class="lead">Fotos sobrepostas viram pontos, os pontos viram malha e a malha vira um gêmeo digital navegável.</p>
+        <div class="cta">
+          <a class="btn primary" href="#processo" data-magnet>Ver como funciona</a>
+          <a class="btn" href="#pilotar" data-magnet>Pilotar o drone</a>
+        </div>
+      </div>
+
+      <dl class="telemetry" aria-label="Telemetria simulada">
+        <div><dt>Altura</dt><dd><span id="tm-alt">0</span> m</dd></div>
+        <div><dt>Velocidade</dt><dd><span id="tm-spd">0</span> m/s</dd></div>
+        <div><dt>Rumo</dt><dd><span id="tm-hdg">000</span>°</dd></div>
+        <div><dt>Fotos</dt><dd id="tm-photos">0</dd></div>
+      </dl>
+
+      <div class="player">
+        <button id="play" type="button" aria-label="Pausar o voo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+        <div class="timeline">
+          <div class="chapter" aria-live="polite"><b id="chapter-name">Varredura inicial</b><span id="clock">00.0 / 28.8 s</span></div>
+          <div class="track">
+            <div id="track-fill"></div>
+            <div id="ticks"></div>
+            <input id="scrub" type="range" min="0" max="28.8" step="0.05" value="0" aria-label="Linha do tempo do voo">
+          </div>
+        </div>
+        <button id="speed" type="button" aria-label="Velocidade de reprodução">1×</button>
+        <button id="cinema" type="button" aria-pressed="false">Modo cinema</button>
+      </div>
+    </section>
+
+    <!-- 2. pipeline -->
+    <section id="processo" data-mode="pipeline">
+      <div class="pipe-sticky">
+        <div class="pipe-head">
+          <p class="kicker">Do pixel ao 3D</p>
+          <h2>Cinco etapas, a mesma cidade</h2>
+        </div>
+        <div class="pipe-cards">
+          <article class="card" data-step="0">
+            <span class="num">01</span>
+            <h3>Captura</h3>
+            <p>O drone cruza a área em faixas e fotografa com sobreposição. Cada pirâmide branca é uma foto: posição e direção da câmera no instante do disparo.</p>
+            <p class="stat"><b data-live="shots">0</b> poses de câmera na cena</p>
+          </article>
+          <article class="card" data-step="1">
+            <span class="num">02</span>
+            <h3>Correspondência</h3>
+            <p>O algoritmo acha o mesmo detalhe em várias fotos: uma quina, uma faixa, uma rachadura. Com as linhas de visada cruzadas, ele calcula onde cada câmera estava (<em>Structure from Motion</em>).</p>
+            <p class="stat"><b data-live="tie">0</b> pontos de amarração desenhados</p>
+          </article>
+          <article class="card" data-step="2">
+            <span class="num">03</span>
+            <h3>Nuvem de pontos</h3>
+            <p>Com as câmeras conhecidas, quase cada pixel ganha profundidade (<em>Multi-View Stereo</em>). Milhares de pontos coloridos desenham ruas, telhados e copas.</p>
+            <p class="stat"><b data-live="points">0</b> pontos renderizados agora</p>
+          </article>
+          <article class="card" data-step="3">
+            <span class="num">04</span>
+            <h3>Malha</h3>
+            <p>Pontos vizinhos são ligados em triângulos. A superfície passa a ser contínua e permite medir distância, área e volume.</p>
+            <p class="stat"><b data-live="tris">0</b> arestas na malha</p>
+          </article>
+          <article class="card" data-step="4">
+            <span class="num">05</span>
+            <h3>Gêmeo digital</h3>
+            <p>As fotos são projetadas sobre a geometria. O resultado é um modelo navegável. Técnicas como <em>3D Gaussian Splatting</em> são outra forma de chegar a uma vista realista.</p>
+            <p class="stat">modelo pronto para navegar</p>
+          </article>
+        </div>
+        <ol class="pipe-rail" aria-label="Etapas">
+          <li><button type="button" data-goto="0">Captura</button></li>
+          <li><button type="button" data-goto="1">Correspondência</button></li>
+          <li><button type="button" data-goto="2">Nuvem</button></li>
+          <li><button type="button" data-goto="3">Malha</button></li>
+          <li><button type="button" data-goto="4">Modelo</button></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. lab -->
+    <section id="pilotar" data-mode="lab">
+      <div id="lab-pad" tabindex="0" role="application" aria-label="Área de voo. Clique no chão para enviar o drone, arraste para girar a câmera. Teclado: W A S D ou setas movem o drone, Q e E giram a câmera."></div>
+      <div class="lab-panel panel reveal">
+        <p class="kicker">Sua vez</p>
+        <h2>Pilote e mapeie</h2>
+        <p>A cidade só aparece onde o drone já passou. <b>Clique no chão</b> para enviar o drone, <b>arraste</b> para girar a vista ou use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>.</p>
+        <div class="row">
+          <button class="btn primary" type="button" id="auto" aria-pressed="false">Voo automático</button>
+          <button class="btn" type="button" id="reset">Limpar</button>
+        </div>
+        <fieldset class="seg">
+          <legend>Camada</legend>
+          <label><input type="radio" name="layer" value="tex" checked><span>Textura</span></label>
+          <label><input type="radio" name="layer" value="mesh"><span>Malha</span></label>
+          <label><input type="radio" name="layer" value="points"><span>Pontos</span></label>
+          <label><input type="radio" name="layer" value="elev"><span>Elevação</span></label>
+        </fieldset>
+        <label class="slider">Altura de voo <output id="lab-alt-out">22 m</output>
+          <input id="lab-alt" type="range" min="16" max="40" step="1" value="22"></label>
+        <div class="legend" id="legend" hidden><span>0 m</span><i></i><span>14 m</span></div>
+        <div class="meter">
+          <div class="meter-head"><span>Área mapeada</span><b><span id="lab-cov">0</span>%</b></div>
+          <div class="bar"><i id="lab-bar"></i></div>
+          <div class="meter-sub"><span><b id="lab-photos">0</b> fotos</span><span><b id="lab-dist">0</b> m voados</span></div>
+        </div>
+      </div>
+      <div class="zoom">
+        <button type="button" id="zoom-in" aria-label="Aproximar">+</button>
+        <button type="button" id="zoom-out" aria-label="Afastar">−</button>
+      </div>
+      <p id="toast" role="status"></p>
+    </section>
+
+    <!-- 4. planner -->
+    <section id="planejar" data-mode="plan">
+      <div class="plan-panel panel reveal">
+        <p class="kicker">Planeje o voo</p>
+        <h2>Mais alto cobre mais. Mais baixo vê melhor.</h2>
+        <label class="slider">Altura de voo <output id="p-alt-out"></output>
+          <input id="p-alt" type="range" min="25" max="120" step="1" value="60"></label>
+        <label class="slider">Sobreposição frontal <output id="p-front-out"></output>
+          <input id="p-front" type="range" min="50" max="90" step="1" value="75"></label>
+        <label class="slider">Sobreposição lateral <output id="p-side-out"></output>
+          <input id="p-side" type="range" min="40" max="85" step="1" value="65"></label>
+        <label class="slider">Área do levantamento <output id="p-area-out"></output>
+          <input id="p-area" type="range" min="1" max="60" step="1" value="12"></label>
+        <div class="tiles">
+          <div class="tile hero-tile"><span>GSD (tamanho do pixel no chão)</span><b><i id="r-gsd">0</i> cm</b></div>
+          <div class="tile"><span>Cada foto cobre</span><b id="r-foot">0 × 0 m</b></div>
+          <div class="tile"><span>Fotos</span><b id="r-photos">0</b></div>
+          <div class="tile"><span>Faixas de voo</span><b id="r-lines">0</b></div>
+          <div class="tile"><span>Tempo estimado</span><b id="r-time">0 min</b></div>
+        </div>
+        <details>
+          <summary>Fórmulas e câmera de exemplo</summary>
+          <p>Câmera: sensor 13,2 × 8,8 mm, focal 8,8 mm, 5472 × 3648 px.</p>
+          <p><code>GSD = (largura do sensor × altura × 100) ÷ (focal × largura da imagem)</code></p>
+          <p><code>pegada = sensor ÷ focal × altura</code></p>
+          <p><code>passo = pegada × (1 − sobreposição)</code></p>
+          <p>Área quadrada, velocidade até 10 m/s com um disparo a cada 2 s no mínimo e 8 s por curva. É uma estimativa: não considera vento, bateria, relevo nem margens.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 5. final -->
+    <section id="mapa" data-mode="final">
+      <div class="final-head reveal">
+        <p class="kicker">Mapa final</p>
+        <h2>Um voo, várias entregas</h2>
+      </div>
+      <div class="deliver">
+        <article class="panel reveal"><h3>Malha 3D</h3><p>Geometria para medir, projetar e calcular volumes.</p></article>
+        <article class="panel reveal"><h3>Gaussian Splatting</h3><p>Vista realista e leve de navegar, ótima para inspeção visual.</p></article>
+        <article class="panel reveal"><h3>Nuvem de pontos</h3><p>Dado bruto denso para CAD, GIS e comparação entre datas.</p></article>
+        <article class="panel reveal"><h3>Mapa VPS</h3><p>Referência visual para um robô ou celular descobrir onde está.</p></article>
+      </div>
+      <div class="film-card panel reveal">
+        <video id="video" controls playsinline preload="none" poster="poster.jpg" src="aerotwin-voo.mp4"></video>
+        <div>
+          <h3>Leve o voo com você</h3>
+          <p>MP4 de 28,8 s, exportado quadro a quadro desta mesma cena.</p>
+          <a class="btn primary" href="aerotwin-voo.mp4" download data-magnet>Baixar o vídeo</a>
+        </div>
+      </div>
+      <footer class="panel reveal">
+        <p><b>Isto é uma simulação.</b> A cidade é fictícia e gerada por código. Os efeitos ilustram as etapas; nenhuma fotogrametria real roda no navegador.</p>
+        <p>Coreografia e linguagem visual inspiradas no <a href="https://x.com/tokufxug/status/2110540622973259791" target="_blank" rel="noopener">vídeo de Sadao Tokuyama (@tokufxug)</a> sobre mapas 3D e VPS a partir de drone, com MultiSet AI. Cena, drone, texturas e animações são originais.</p>
+        <p>Feito com <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> e <a href="https://motion.dev" target="_blank" rel="noopener">Motion</a>. · <a href="/lab/">Outros projetos no Lab</a> · <a href="#voo">Voltar ao voo</a></p>
+      </footer>
+    </section>
+  </main>
+
+  <noscript><p class="fallback">Esta página precisa de JavaScript. <a href="aerotwin-voo.mp4">Assista ao vídeo do voo</a>.</p></noscript>
+</body>
+</html>
