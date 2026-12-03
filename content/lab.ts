@@ -185,4 +185,15 @@ export const lab: LabItem[] = [
     tecnica: { pt: 'Three.js · Motion · nuvem de pontos · GSD · cena gerada por código', en: 'Three.js · Motion · point cloud · GSD · procedural scene' },
     status: 'pronto',
   },
+  {
+    slug: 'bayer-farmacovigilancia',
+    href: '/lab/bayer-farmacovigilancia/',
+    nome: { pt: 'O que as notificações dizem', en: 'What adverse event reports say' },
+    frase: {
+      pt: 'Farmacovigilância com dados públicos do FAERS: sinais de hemorragia nos anticoagulantes orais, validação com controles e como idade e tipo de notificador mudam o que se vê. Notificação não mede risco.',
+      en: 'Pharmacovigilance with public FAERS data: bleeding signals for oral anticoagulants, validation with control pairs, and how age and reporter type change what you see. Reports do not measure risk (page in Portuguese).',
+    },
+    tecnica: { pt: 'DuckDB SQL · ROR/PRR com IC 95% · D3 · Observable Plot', en: 'DuckDB SQL · ROR/PRR with 95% CI · D3 · Observable Plot' },
+    status: 'pronto',
+  },
 ];

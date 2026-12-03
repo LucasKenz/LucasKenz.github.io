@@ -1,0 +1,75 @@
+{
+ "congelado_em": "2026-12-03",
+ "commit_analise": "90130bf",
+ "regra": "O site so le estes arquivos. Qualquer mudanca de numero exige nova etapa de analise e novo manifesto.",
+ "gzip_total_bytes": 71769,
+ "arquivos": {
+  "meta.json": {
+   "sha256": "2d51c5e84289b1be734e054504013b7f3ff3e9dfa214cb3b7545b086be1dab2d",
+   "bytes": 2013,
+   "gzip_bytes": 1022
+  },
+  "dados.json": {
+   "sha256": "49bad8c463320c8194f1f6176ab7bf668537b6be0aac09e18eabbdbed4ab6d38",
+   "bytes": 3781,
+   "gzip_bytes": 1083
+  },
+  "validacao.json": {
+   "sha256": "dbb8377ea6e6944f09c588027ec14b1066c8f0996bef80976a85a06a0023fa9e",
+   "bytes": 250225,
+   "gzip_bytes": 26629
+  },
+  "resultados.json": {
+   "sha256": "a871edaa034e79c5429ea15d5283f219395d23ac381864b3a259f4380de8ab00",
+   "bytes": 129208,
+   "gzip_bytes": 21937
+  },
+  "notificador.json": {
+   "sha256": "ae8ae9d6303112ebd6a946280ab3efdbeb49383a28c2e9b7af43ea338839985c",
+   "bytes": 33116,
+   "gzip_bytes": 5777
+  },
+  "serie.json": {
+   "sha256": "86be9c232bd49a89a87b43add5cf2e1fd97da543839e9cf7c9526d74fb6cfd66",
+   "bytes": 41771,
+   "gzip_bytes": 5201
+  },
+  "pts_hemorragia.json": {
+   "sha256": "c7814af353c862811a597d2011bc90852cb309179fa1b1ba3647d43191cf6d34",
+   "bytes": 198781,
+   "gzip_bytes": 10120
+  }
+ },
+ "fontes": {
+  "auditoria/04_completude_todos_casos.csv": "34c4d9a139963155efcda044d1a058423af77cbcc4cb984a6300bcbf2a6e92b0",
+  "auditoria/07_completude_farmacos_interesse.csv": "142c68f59df8b1d714493d886a66c00a81fa6b8b5a904b0ba11b7504be8ea883",
+  "etapa1/01_funil_deduplicacao.csv": "0064d82696afaeb2546914a28c5397914a7a1d8ae5cd5f4c46cd8f5e55610837",
+  "etapa1/04_casos_por_farmaco_base_principal.csv": "23513c017f6442069c418eda9f67b266fae237d635f0f02e3e328ad857d7e1e7",
+  "etapa1/09_notificador_base_principal.csv": "c84e2eaaf35e3700e0531f3be0834ccd3a868125bcd546b77d6c85810f553bfe",
+  "etapa1/11_casos_hemorragia_proposta.csv": "a3662ae6d0e98814b61dc16febc59f67683706d8737802723c197e3aebd7b7d2",
+  "etapa1/resumo_base.json": "aba9ac2906a8ed4c08a63549d048963c29a203a46ec2632f088fe0b0f8317935",
+  "etapa2/01_controles_variantes.csv": "d09cd3de102aa9bc07d9d273d91cd432cf8a55920c0551c6d03bda72592c4c01",
+  "etapa2/02_metricas_h1.csv": "82f4957e8eeb6a894f73f4c461bdd72affe2d1738419dbf9e53372036586e3fa",
+  "etapa2/criterio_h1.json": "2678dd3b84eed2ca1a4d627d7924c45caca1ce6651592621b787c8bcea3276e7",
+  "etapa2/resumo_h1.json": "7d646387cfe7a5f6e29da2d2457af5396aa7731496ae32e4365828637dfbb8c5",
+  "etapa3/00_geral.csv": "f47bb29178e655510c23cfe017ad064df85dccbecd10af9b422c0753211e9220",
+  "etapa3/01_h2_idade.csv": "f47a760c569f80c3ec352ef2b4ca9c3cb67bdf5b796656bad95d54c1964eb457",
+  "etapa3/02_h2_tendencia.csv": "de642d744c8dd3eb1285e96b29fa0ae18f9d8429ffb833f2ab64e06e4714f46e",
+  "etapa3/03_sexo.csv": "4c2916b336386ff8ca7a758ddfa91ca0c51c82c4bf6dab0b2e761cbe93e2bd17",
+  "etapa3/04_h4_notificador.csv": "b68083fe01a8d724afa796978514e351a542f41641ca257d1c9af37a368b04b2",
+  "etapa3/04b_h4_teste.csv": "ec5b2d4efc46b606a358ffd41dfe5b64e3c00cdaff0c49f1bc31eeba4fd456e7",
+  "etapa3/05_fundo_por_notificador.csv": "2b7e47bd995244cffb92c8c6578ab9998af64a1458d15d72680b1112966d030c",
+  "etapa3/06_ror_por_ano.csv": "d2903330a252eec8b3edf794c094a08a82d18caee463a1b7939df7cf66ac553e",
+  "etapa3/07_ror_mantel_haenszel.csv": "13b474fa6a1e91e442dc8187b1b5db83110134034899bd679c4f1042448a8a12",
+  "etapa3/08_calibracao_negativos_por_universo.csv": "91f308418b1719bf26a6e4834924443db213819e9978b0e0c168dd884badb3a7",
+  "etapa3/09_serie_trimestral.csv": "ed20fb184e373bc00472591dc433c3a9e351c995ed32ebf452a2f7acbc4eccc3",
+  "etapa3/10_picos_rivaroxabana.csv": "950c1503fd189f110c05cce931d9420916946f8fe4347b600ed7628ac6a73394",
+  "etapa3/11_picos_rivaroxabana_top_pts.csv": "72b872a51afbf37b205941d813c0bf465b8dc504597fb3369d34f0c693ba39e6",
+  "etapa3/12_anotacoes_serie.csv": "fa6c064003300182eaa16bb24d75e94fca634fe7b4c1cc2e90ba81921fb1ad00",
+  "etapa3/criterio_etapa3.json": "e65b88fc06438764fab237116c5503e568bcc22e23eaa0aeacd37218414d55d6",
+  "etapa3/resumo_etapa3.json": "894fce646688214688a260fe471292052b743a43edee37cd7987743a06e1c96e",
+  "manifesto_faers.csv": "1e8798762d5a160c0e757acebca86791a2456092e92de692b327609512fc2474",
+  "painel_controles.csv": "d32c79ee00ee0f25d6e7dc3278a76628b2a6f7f991a02b351be1411ae6f27e33",
+  "pts_hemorragia.csv": "b713c967732007da983640278b170487e9e08c96a0ebc7292c0b84e4afe20f98"
+ }
+}

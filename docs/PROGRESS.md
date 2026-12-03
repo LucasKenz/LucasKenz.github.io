@@ -134,3 +134,8 @@
 - Publicado em /lab/drone/ a pedido do usuário.
 - Atualização: seção "Captura real" com dados Drone Building Scans (Matthew Guertin, CC BY 4.0, crédito na página), rótulos no mapa final, ajustes de animação, vídeo reexportado e correção de um erro no primeiro quadro.
 - Atualização: voo refeito (movimento suavizado), segundo prédio em Gaussian Splatting treinado a partir das fotos (Brush, exibido com Spark) e correção do texto que afirmava mostrar a ordem real das fotos no prédio 1.
+
+## 2026-12-03: Lab "O que as notificações dizem" (farmacovigilância, FAERS)
+- Site estático em `public/lab/bayer-farmacovigilancia/` (build Vite; fonte em `D:\GitHub Projects\sites interativos para processos seletivos\Bayer\site`, só agregados congelados, células < 3 suprimidas), card `bayer-farmacovigilancia` no fim de `content/lab.ts` e capa `public/media/lab-bayer-farmacovigilancia.webp` (1280 × 800).
+- Não publicado: aguarda ordem do usuário.
+- Verificação: `astro check` 0 erros, `pnpm test` 15/15, `pnpm build` ok (PDFs do CV regerados e descartados). `pnpm auditar`: 0 falhas e 0 avisos em `/lab/bayer-farmacovigilancia/` (axe claro/escuro, 1440 e 390 px, sem JS com 15.574 caracteres). O total ainda tem 36 falhas, todas de antes e fora deste item: link `/curato/` ausente em `dist/` (22), `/lab/gmt/` (5), `/lab/planta-2d-3d/` (7) e `/lab/orcamento-3d/` (2).

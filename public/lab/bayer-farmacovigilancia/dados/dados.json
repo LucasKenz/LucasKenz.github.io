@@ -1,0 +1,178 @@
+{
+ "funil_deduplicacao": [
+  {
+   "passo": "Linhas DEMO brutas (20 trimestres)",
+   "casos": 8391770,
+   "removidos": null
+  },
+  {
+   "passo": "caseids distintos = passo A1 (versao mais recente)",
+   "casos": 7200370,
+   "removidos": 1191400.0
+  },
+  {
+   "passo": "Passo A2: fora das listas Deleted",
+   "casos": 7160453,
+   "removidos": 39917.0
+  },
+  {
+   "passo": "Passo B: duplicatas removidas (chave completa)",
+   "casos": 7000216,
+   "removidos": 160237.0
+  },
+  {
+   "passo": "Base principal: recebido pela 1a vez na janela (init_fda_dt >= 20211001)",
+   "casos": 6721143,
+   "removidos": 279073.0
+  }
+ ],
+ "casos_por_farmaco": [
+  {
+   "farmaco": "apixabana",
+   "casos_ps": 57750,
+   "casos_ps_ss": 65801,
+   "casos_qualquer_papel": 126712
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "casos_ps": 14939,
+   "casos_ps_ss": 18430,
+   "casos_qualquer_papel": 40677
+  },
+  {
+   "farmaco": "dabigatrana",
+   "casos_ps": 4309,
+   "casos_ps_ss": 5035,
+   "casos_qualquer_papel": 7624
+  },
+  {
+   "farmaco": "edoxabana",
+   "casos_ps": 2837,
+   "casos_ps_ss": 3606,
+   "casos_qualquer_papel": 8672
+  },
+  {
+   "farmaco": "finerenona",
+   "casos_ps": 2616,
+   "casos_ps_ss": 2690,
+   "casos_qualquer_papel": 3277
+  },
+  {
+   "farmaco": "varfarina",
+   "casos_ps": 2357,
+   "casos_ps_ss": 5410,
+   "casos_qualquer_papel": 21141
+  }
+ ],
+ "notificador_base": [
+  {
+   "notificador": "profissional",
+   "casos": 3100644,
+   "pct": 46.1
+  },
+  {
+   "notificador": "consumidor",
+   "casos": 2809968,
+   "pct": 41.8
+  },
+  {
+   "notificador": "sem informacao",
+   "casos": 669916,
+   "pct": 10.0
+  },
+  {
+   "notificador": "advogado",
+   "casos": 140615,
+   "pct": 2.1
+  }
+ ],
+ "completude_base": {
+  "casos": 7160453,
+  "pct_idade": 58.1,
+  "pct_idade_em_anos": 56.7,
+  "pct_idade_ou_grupo": 64.8,
+  "pct_sexo_MF": 83.5,
+  "pct_ocupacao": 90.5,
+  "pct_data_evento": 44.3,
+  "pct_peso": 16.4,
+  "pct_pais_notificador": 100.0,
+  "pct_pais_US": 68.6
+ },
+ "completude_base_nota": "sobre 7.160.453 casos apos o passo A (Etapa 0)",
+ "completude_farmacos": [
+  {
+   "farmaco": "apixabana",
+   "casos_ps_ss": 69838,
+   "pct_idade": 83.5,
+   "pct_idade_em_anos": 82.8,
+   "pct_sexo_MF": 90.4,
+   "pct_ocupacao": 93.2,
+   "pct_dose_amt_unit": 64.0,
+   "pct_dose_freq": 18.9,
+   "pct_dose_texto_util": 29.2,
+   "pct_US": 72.5
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "casos_ps_ss": 19760,
+   "pct_idade": 59.4,
+   "pct_idade_em_anos": 58.1,
+   "pct_sexo_MF": 84.5,
+   "pct_ocupacao": 94.0,
+   "pct_dose_amt_unit": 53.5,
+   "pct_dose_freq": 33.9,
+   "pct_dose_texto_util": 41.4,
+   "pct_US": 45.3
+  },
+  {
+   "farmaco": "varfarina",
+   "casos_ps_ss": 6140,
+   "pct_idade": 74.6,
+   "pct_idade_em_anos": 73.6,
+   "pct_sexo_MF": 81.3,
+   "pct_ocupacao": 93.8,
+   "pct_dose_amt_unit": 24.8,
+   "pct_dose_freq": 19.3,
+   "pct_dose_texto_util": 36.0,
+   "pct_US": 49.5
+  },
+  {
+   "farmaco": "dabigatrana",
+   "casos_ps_ss": 5385,
+   "pct_idade": 70.3,
+   "pct_idade_em_anos": 69.1,
+   "pct_sexo_MF": 83.8,
+   "pct_ocupacao": 95.7,
+   "pct_dose_amt_unit": 52.0,
+   "pct_dose_freq": 41.0,
+   "pct_dose_texto_util": 24.3,
+   "pct_US": 25.4
+  },
+  {
+   "farmaco": "edoxabana",
+   "casos_ps_ss": 3910,
+   "pct_idade": 85.3,
+   "pct_idade_em_anos": 79.5,
+   "pct_sexo_MF": 92.4,
+   "pct_ocupacao": 96.9,
+   "pct_dose_amt_unit": 63.5,
+   "pct_dose_freq": 56.4,
+   "pct_dose_texto_util": 76.2,
+   "pct_US": 1.6
+  },
+  {
+   "farmaco": "finerenona",
+   "casos_ps_ss": 2697,
+   "pct_idade": 55.4,
+   "pct_idade_em_anos": 53.4,
+   "pct_sexo_MF": 81.9,
+   "pct_ocupacao": 90.8,
+   "pct_dose_amt_unit": 46.7,
+   "pct_dose_freq": 21.7,
+   "pct_dose_texto_util": 50.8,
+   "pct_US": 57.7
+  }
+ ],
+ "completude_farmacos_nota": "casos com o farmaco como PS ou SS, apos o passo A (Etapa 0)",
+ "pts_distintos_base": 21220
+}

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>O que as notificações dizem (e o que não dizem)</title>
+  <meta name="description" content="Sinais de segurança em notificações espontâneas do FAERS para anticoagulantes orais: método, validação com controles e os limites da farmacovigilância." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="O que as notificações dizem (e o que não dizem)" />
+  <meta property="og:description" content="Farmacovigilância com dados públicos do FAERS: anticoagulantes orais, controles de validação, idade e tipo de notificador." />
+  <meta property="og:image" content="https://lucaskenz.github.io/lab/bayer-farmacovigilancia/og.png" />
+  <meta property="og:url" content="https://lucaskenz.github.io/lab/bayer-farmacovigilancia/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%2300a888'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="/lab/bayer-farmacovigilancia/assets/index-DIolT8U_.js"></script>
+  <link rel="stylesheet" crossorigin href="/lab/bayer-farmacovigilancia/assets/index-BS0h86eV.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <nav class="sumario" aria-label="Capítulos">
+    <ol>
+      <li><a href="#abertura">Abertura</a></li>
+      <li><a href="#contexto">Contexto</a></li>
+      <li><a href="#hipoteses">Hipóteses</a></li>
+      <li><a href="#dados">Dados</a></li>
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#validacao">Validação</a></li>
+      <li><a href="#exploracao">Exploração</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#conclusao">Conclusão</a></li>
+      <li><a href="#limites">Limitações</a></li>
+    </ol>
+  </nav>
+
+  <aside class="aviso-topo" aria-label="Aviso">
+    <p><strong>Aviso.</strong> <span data-v="aviso_1">Projeto independente de portfólio, com dados públicos da FDA e da Anvisa. Sem vínculo, patrocínio ou aprovação da Bayer, da FDA ou da Anvisa.</span> <span data-v="aviso_2">Notificações espontâneas não provam causa nem medem risco. Conteúdo educacional. Não altere tratamento sem orientação médica.</span></p>
+  </aside>
+  <noscript><p class="aviso-topo">Os gráficos, as tabelas e os números deste site são carregados por JavaScript. Ative-o para ver os resultados.</p></noscript>
+
+  <main id="conteudo">
+    <!-- 1. ABERTURA ------------------------------------------------------- -->
+    <section id="abertura" class="capitulo abertura" aria-labelledby="t-abertura">
+      <div class="abertura-cab">
+        <p class="sobretitulo">Farmacovigilância com dados públicos · FAERS <span data-v="periodo"></span></p>
+        <h1 id="t-abertura">O que as notificações dizem <span class="leve">(e o que não dizem)</span></h1>
+        <p class="lide">Uma notificação espontânea é alguém dizendo: “tomei este remédio e aconteceu isto”.
+          Juntas, milhões delas formam o principal sistema de alerta de segurança de medicamentos depois da aprovação.
+          Este estudo usa essas notificações para olhar os anticoagulantes orais e mostra, com dados,
+          até onde dá para ir com elas.</p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-fig" aria-describedby="abertura-resumo">
+          <canvas id="mar" role="img" aria-label="Pontos representando notificações de anticoagulantes orais"></canvas>
+          <p id="abertura-resumo" class="sr-only" data-v="abertura_resumo"></p>
+          <p class="legenda-mar" aria-hidden="true">Cada ponto ≈ 100 casos · cor = fármaco · no passo 3, cinza = não cita hemorragia</p>
+        </figure>
+        <div class="scrolly-passos">
+          <div class="passo" data-passo="0">
+            <p>Cada ponto representa cerca de 100 casos em que um anticoagulante oral foi o <strong>suspeito principal</strong>.
+              São <span data-v="n_anticoag_ps"></span> casos, recebidos pela FDA em 20 trimestres.</p>
+          </div>
+          <div class="passo" data-passo="1">
+            <p>Separados por fármaco: apixabana, rivaroxabana, dabigatrana, edoxabana e varfarina.
+              O tamanho de cada grupo depende de quanto cada um é usado <em>e</em> de quanto se notifica. Não é risco.</p>
+          </div>
+          <div class="passo" data-passo="2">
+            <p>Acesos, os casos que citam ao menos um termo de <strong>hemorragia</strong> da lista aprovada
+              (<span data-v="n_pts"></span> termos MedDRA).</p>
+          </div>
+          <div class="passo" data-passo="3">
+            <p class="pergunta">O excesso de relatos de hemorragia muda com a idade? E quanto dele sobrevive
+              quando se controla <em>quem</em> notificou?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CONTEXTO ------------------------------------------------------ -->
+    <section id="contexto" class="capitulo" aria-labelledby="t-contexto">
+      <p class="num-cap">2</p>
+      <h2 id="t-contexto">Contexto</h2>
+      <div class="texto">
+        <p><strong>Farmacovigilância</strong> é acompanhar a segurança de um medicamento depois que ele está no mercado.
+          Ensaios clínicos têm milhares de pacientes selecionados; o uso real tem milhões, mais velhos, com mais doenças e mais remédios ao mesmo tempo.</p>
+        <p>A fonte mais barata e mais rápida são as <strong>notificações espontâneas</strong>: médicos, farmacêuticos, pacientes,
+          advogados e as próprias empresas relatam um evento que suspeitam ter relação com um medicamento.
+          Nos EUA, elas vão para o <strong>FAERS</strong>, a base de eventos adversos da FDA, publicada a cada trimestre.</p>
+        <p>Os <strong>anticoagulantes orais</strong> (os diretos, chamados DOACs: apixabana, rivaroxabana, dabigatrana e edoxabana; e a varfarina, mais antiga)
+          são de uso crônico, muito usados por idosos com fibrilação atrial ou trombose. O evento adverso típico, o sangramento,
+          depende de idade, dose e função dos rins. É a classe em que os limites da notificação aparecem com mais clareza.</p>
+        <p class="destaque">Uma notificação não diz quantas pessoas tomaram o remédio. Sem esse denominador, nada aqui é taxa, incidência ou risco:
+          são <strong>proporções de relatos</strong>.</p>
+      </div>
+    </section>
+
+    <!-- 3. OBJETIVO, PERGUNTA, HIPÓTESES ---------------------------------- -->
+    <section id="hipoteses" class="capitulo" aria-labelledby="t-hipoteses">
+      <p class="num-cap">3</p>
+      <h2 id="t-hipoteses">Objetivo, pergunta e hipóteses</h2>
+      <div class="texto">
+        <p><strong>Objetivo.</strong> Construir um pipeline reprodutível de detecção de sinais no FAERS, validá-lo com controles
+          conhecidos e medir como o sinal de hemorragia dos anticoagulantes orais varia com a idade, o tipo de notificador e o período.</p>
+        <blockquote class="pergunta-bloco">Nas notificações espontâneas de anticoagulantes orais, o excesso relativo de relatos de hemorragia
+          muda com a idade, e quanto desse sinal sobrevive quando se controla o tipo de notificador?</blockquote>
+        <p>Os critérios de decisão foram escritos e gravados em commit <strong>antes</strong> de calcular qualquer número
+          (H1 no commit <code>dfb15cb</code>; H2 e H4 no <code>57607a7</code>).</p>
+      </div>
+      <div class="cartoes" id="cartoes-hipoteses"></div>
+    </section>
+
+    <!-- 4. DADOS --------------------------------------------------------- -->
+    <section id="dados" class="capitulo" aria-labelledby="t-dados">
+      <p class="num-cap">4</p>
+      <h2 id="t-dados">Dados</h2>
+      <div class="texto">
+        <p>Fonte: os arquivos trimestrais do FAERS (<a href="https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html">FDA, Quarterly Data Extract</a>),
+          20 trimestres de <span data-v="periodo"></span>. Tudo foi juntado e limpo com <strong>SQL no DuckDB</strong> e Python, com testes automatizados.</p>
+        <h3>Anatomia de um caso</h3>
+        <p>Um caso FAERS se espalha por várias tabelas ligadas pelo identificador do relato (<code>primaryid</code>):</p>
+      </div>
+      <div class="anatomia" role="list">
+        <div class="tab-faers" role="listitem"><strong>DEMO</strong><span>quem e quando: idade, sexo, país, <code>occp_cod</code> (quem notificou), datas, versão do caso</span></div>
+        <div class="tab-faers" role="listitem"><strong>DRUG</strong><span>os fármacos e o papel de cada um: suspeito principal (PS), secundário (SS), concomitante (C); nome, princípio ativo, dose</span></div>
+        <div class="tab-faers" role="listitem"><strong>REAC</strong><span>as reações, como termos preferidos (PT) do dicionário MedDRA</span></div>
+        <div class="tab-faers" role="listitem"><strong>OUTC · INDI · THER</strong><span>desfecho, indicação e datas de tratamento</span></div>
+      </div>
+      <div class="texto">
+        <h3>Uma base suja: o funil da limpeza</h3>
+        <p>O mesmo caso aparece em várias versões (cada seguimento gera uma linha nova), a FDA apaga casos,
+          e relatos idênticos chegam por mais de um caminho. Seguindo a orientação da FDA, fiquei com a versão mais recente
+          de cada caso, tirei os apagados, removi duplicatas (mesma idade, sexo, país, data do evento, fármacos e reações)
+          e deixei de fora os seguimentos de casos recebidos antes da janela.</p>
+      </div>
+      <figure class="grafico" id="g-funil">
+        <figcaption><span class="g-titulo">Do bruto à base de análise</span>
+          <span class="g-sub">Casos restantes após cada passo da limpeza</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p>Nomes de fármacos chegam digitados à mão (“XARELTO 20MG”, “eliquis”, marcas estrangeiras). Usei o princípio ativo
+          informado pela FDA (<code>prod_ai</code>) e, quando ele falta, um dicionário próprio, versionado e testado.
+          “Hemorragia” é uma lista própria de <span data-v="n_pts"></span> termos MedDRA (de <span data-v="n_candidatos"></span> candidatos),
+          revisada um a um e aprovada antes de qualquer cálculo; a lista está no fim da página.</p>
+        <h3>O que falta nos campos</h3>
+        <p>A análise por idade só usa quem tem idade. Na base inteira, a idade está preenchida em <span data-v="pct_idade_base"></span> dos casos.</p>
+      </div>
+      <figure class="grafico" id="g-completude">
+        <figcaption><span class="g-titulo">Completude dos campos, por fármaco</span>
+          <span class="g-sub">% de casos (fármaco como PS ou SS) com o campo preenchido</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <figure class="grafico" id="g-notificador-base">
+        <figcaption><span class="g-titulo">Quem notifica, na base inteira</span>
+          <span class="g-sub">Casos da base principal por tipo de notificador</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+    </section>
+
+    <!-- 5. MÉTODO -------------------------------------------------------- -->
+    <section id="metodo" class="capitulo" aria-labelledby="t-metodo">
+      <p class="num-cap">5</p>
+      <h2 id="t-metodo">Método: a tabela 2×2</h2>
+      <div class="texto">
+        <p>Sem denominador de expostos, a farmacovigilância compara <strong>proporções dentro das notificações</strong>.
+          Para cada par fármaco–evento, conta-se quantos casos caem em cada célula:</p>
+        <ul>
+          <li><strong>a</strong>: com o fármaco e com o evento; <strong>b</strong>: com o fármaco, sem o evento;</li>
+          <li><strong>c</strong>: sem o fármaco, com o evento; <strong>d</strong>: nenhum dos dois.</li>
+        </ul>
+        <p>O <strong>ROR</strong> (<em>reporting odds ratio</em>) é (a/b)/(c/d); o <strong>PRR</strong> é a/(a+b) dividido por c/(c+d).
+          Um ROR de 3 quer dizer: entre os relatos do fármaco, a chance de o relato citar o evento é 3 vezes a dos outros relatos.
+          <strong>Não</strong> quer dizer 3 vezes mais risco.</p>
+        <p>Critério de sinal principal: limite inferior do IC 95% do ROR acima de 1, com a ≥ 3.
+          Critério secundário, clássico (Evans): PRR ≥ 2, χ² com correção de Yates ≥ 4 e a ≥ 3.</p>
+      </div>
+
+      <div class="dois-por-dois" id="i-2x2">
+        <div class="presets" role="group" aria-label="Exemplos reais">
+          <span class="rot">Exemplos do estudo:</span>
+        </div>
+        <div class="grade-2x2">
+          <div class="vazio"></div>
+          <div class="cab">Com o evento</div>
+          <div class="cab">Sem o evento</div>
+          <div class="cab lado">Com o fármaco</div>
+          <label class="cel"><span>a</span><input type="number" min="0" step="1" data-cel="a" aria-label="Célula a: com o fármaco e com o evento" /></label>
+          <label class="cel"><span>b</span><input type="number" min="0" step="1" data-cel="b" aria-label="Célula b: com o fármaco, sem o evento" /></label>
+          <div class="cab lado">Sem o fármaco</div>
+          <label class="cel"><span>c</span><input type="number" min="0" step="1" data-cel="c" aria-label="Célula c: sem o fármaco, com o evento" /></label>
+          <label class="cel"><span>d</span><input type="number" min="0" step="1" data-cel="d" aria-label="Célula d: sem o fármaco e sem o evento" /></label>
+        </div>
+        <div class="controle-a">
+          <label for="slider-a">Arraste a célula <strong>a</strong> (b, c e d ficam fixos):</label>
+          <input id="slider-a" type="range" min="0" max="600" step="1" />
+        </div>
+        <div class="saida-2x2" aria-live="polite"></div>
+        <figure class="grafico mini" id="g-2x2">
+          <figcaption><span class="g-titulo">ROR com IC 95%, em escala logarítmica</span>
+            <span class="g-sub">A linha vertical é ROR = 1 (sem desproporção)</span></figcaption>
+          <div class="area"></div>
+        </figure>
+        <p class="nota">Esta calculadora faz a conta no navegador só para mostrar como o método reage às contagens.
+          Os números do estudo vêm dos arquivos congelados; ao escolher um exemplo, o valor congelado aparece ao lado para conferência.
+          O encolhimento bayesiano (BCPNN/EBGM), que puxa para 1 as estimativas com poucas notificações, ficou fora desta versão.</p>
+      </div>
+    </section>
+
+    <!-- 6. VALIDAÇÃO ----------------------------------------------------- -->
+    <section id="validacao" class="capitulo" aria-labelledby="t-validacao">
+      <p class="num-cap">6</p>
+      <h2 id="t-validacao">Validação: o método acerta o que já se sabe?</h2>
+      <div class="texto">
+        <p>Um ROR sempre devolve um número. Antes de interpretar qualquer sinal novo, testei se o método separa pares
+          <strong>sabidamente associados</strong> (controles positivos) de pares <strong>sem associação</strong> (controles negativos).
+          O painel tem <span data-v="n_pos"></span> positivos e <span data-v="n_neg"></span> negativos: 3 escolhidos com a bula
+          (finerenona–hipercalemia, varfarina–INR aumentado, dabigatrana–dispepsia) e os demais dos conjuntos de referência
+          OMOP e EU-ADR, com o evento hemorragia digestiva alta (HDA).</p>
+      </div>
+      <div class="kpis" id="kpis-h1"></div>
+      <div class="filtros" role="group" aria-label="Variante da análise de validação">
+        <label>Papel do fármaco
+          <select id="f-val-papel"><option value="PS">Suspeito principal (PS)</option><option value="PS+SS">PS + secundário (PS+SS)</option></select></label>
+        <label>Definição do evento
+          <select id="f-val-evento"><option value="estrita">Estrita (principal)</option><option value="ampla">Ampla</option></select></label>
+        <label>Critério de sinal
+          <select id="f-val-crit"><option value="ror">IC 95% do ROR &gt; 1 (principal)</option><option value="evans">Evans (PRR ≥ 2, χ² ≥ 4)</option></select></label>
+      </div>
+      <figure class="grafico" id="g-validacao">
+        <figcaption><span class="g-titulo">Controles positivos e negativos</span>
+          <span class="g-sub">ROR e IC 95%, escala logarítmica. Destacados: pares que passam o critério escolhido</span></figcaption>
+        <div class="legenda" aria-hidden="true">
+          <span><i class="mk mk-sinal"></i> passa o critério</span>
+          <span><i class="mk mk-nao"></i> não passa</span>
+          <span><i class="mk mk-sup"></i> a &lt; 3: suprimido</span>
+        </div>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <h3>Os erros, à vista</h3>
+        <p><strong>Falso negativo: fluoxetina–HDA.</strong> <span data-v="fluox_a"></span> casos, ROR <span data-v="fluox_ror"></span>
+          (IC 95% <span data-v="fluox_ic"></span>): o intervalo encosta em 1 e o critério não acusa.</p>
+        <p><strong>Falso positivo: acarbose–HDA.</strong> <span data-v="acarb_a"></span> casos, ROR <span data-v="acarb_ror"></span>
+          (IC 95% <span data-v="acarb_ic"></span>). Na auditoria da Etapa 2, esses casos vieram todos da China, enviados pelo fabricante.
+          A hipótese é concentração geográfica e de fonte; não investiguei a causa.</p>
+        <p><strong>Um viés de calibração.</strong> Se o método fosse neutro, os negativos ficariam com ROR em torno de 1.
+          A mediana dos <span data-v="neg_ror_def"></span> negativos com ROR definido é <span data-v="neg_mediana"></span>, e só
+          <span data-v="neg_ic1"></span> dos intervalos contêm 1. Há um viés <strong>para baixo</strong>. A hipótese mais simples:
+          o fundo “todos os outros relatos” está cheio de fármacos com muitos relatos de sangramento (antitrombóticos, anti-inflamatórios).
+          Todo ROR contra o fundo geral é lido com esse aviso.</p>
+        <p class="nota">Dos <span data-v="n_neg"></span> negativos, só <span data-v="neg_aval"></span> têm 3 ou mais casos.
+          Com menos de 3, o par nunca dá sinal e a especificidade seria trivial; por isso a especificidade que decide é a dos avaliáveis.
+          Contagens abaixo de 3 aparecem como suprimidas.</p>
+        <p class="veredito"><span class="selo selo-ok">H1 <span data-v="veredito_H1"></span></span>
+          Os 3 positivos do projeto foram detectados, a sensibilidade foi <span data-v="sens"></span> e a especificidade nos avaliáveis,
+          <span data-v="espec"></span>: acima dos limites pré-registrados (0,70 e 0,75). O método pode ser usado, com os erros e o viés acima declarados.</p>
+      </div>
+    </section>
+
+    <!-- 7. EXPLORAÇÃO ---------------------------------------------------- -->
+    <section id="exploracao" class="capitulo" aria-labelledby="t-exploracao">
+      <p class="num-cap">7</p>
+      <h2 id="t-exploracao">Exploração: as notificações ao longo do tempo</h2>
+      <div class="texto">
+        <p>Cada caso entra no trimestre em que a FDA o recebeu pela primeira vez. Um pico na série não quer dizer mais eventos:
+          pode ser uma empresa enviando um lote, um alerta na imprensa ou um processo judicial.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Fármaco da série">
+        <label>Fármaco <select id="f-serie-farmaco"></select></label>
+      </div>
+      <figure class="grafico" id="g-serie-casos">
+        <figcaption><span class="g-titulo">Casos por trimestre</span>
+          <span class="g-sub">Fármaco como suspeito principal; trimestre de primeira aparição</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="duas-col">
+        <figure class="grafico" id="g-serie-hem">
+          <figcaption><span class="g-titulo">% dos casos que citam hemorragia</span>
+            <span class="g-sub">Por trimestre</span></figcaption>
+          <div class="area"></div>
+          <p class="resumo"></p>
+        </figure>
+        <figure class="grafico" id="g-serie-prof">
+          <figcaption><span class="g-titulo">% dos casos notificados por profissionais</span>
+            <span class="g-sub">Médico, farmacêutico ou outro profissional de saúde</span></figcaption>
+          <div class="area"></div>
+          <p class="resumo"></p>
+        </figure>
+      </div>
+      <div class="texto">
+        <h3>Os dois picos de rivaroxabana</h3>
+        <p>Rivaroxabana tem dois picos, em 2022 T1 e 2023 T2. Nesses trimestres, o remetente é quase todo o mesmo fabricante:
+          <span data-v="pico1_jj"></span> e <span data-v="pico2_jj"></span> dos casos, contra <span data-v="outros_jj"></span> nos outros 18 trimestres.
+          Em 2023 T2, a fração de casos com hemorragia cai para <span data-v="pico2_hem"></span> (<span data-v="outros_hem"></span> nos outros trimestres).
+          A hipótese é uma submissão em lote; é um retrato descritivo, sem causa investigada.</p>
+        <p class="nota">Eventos externos (aprovações, genéricos, alertas regulatórios) só entram na série com fonte conferida.
+          Nesta versão, as anotações vêm apenas dos próprios dados.</p>
+      </div>
+    </section>
+
+    <!-- 8. RESULTADOS ---------------------------------------------------- -->
+    <section id="resultados" class="capitulo" aria-labelledby="t-resultados">
+      <p class="num-cap">8</p>
+      <h2 id="t-resultados">Resultados</h2>
+      <div class="texto">
+        <p class="destaque">Os fármacos aparecem lado a lado só para economizar espaço. Volume, países e quem notifica variam muito entre eles:
+          comparar um fármaco com outro aqui <strong>não</strong> diz qual é mais seguro.</p>
+        <p>Base: <span data-v="n_base"></span> casos; <span data-v="casos_hem"></span> deles citam hemorragia.
+          Análise principal com o fármaco como suspeito principal (PS).</p>
+        <div class="filtros" role="group" aria-label="Papel do fármaco nos resultados">
+          <label>Papel do fármaco
+            <select id="f-res-papel"><option value="PS">Suspeito principal (PS)</option><option value="PS+SS">PS + secundário (sensibilidade)</option></select></label>
+        </div>
+
+        <h3>H2. Idade</h3>
+        <p>Dentro de cada fármaco, a fração de notificações que citam hemorragia sobe com a idade? Teste de tendência de Cochran-Armitage, α = 0,01 por fármaco.</p>
+      </div>
+      <figure class="grafico" id="g-idade">
+        <figcaption><span class="g-titulo">% dos casos que citam hemorragia, por faixa de idade</span>
+          <span class="g-sub">IC 95% de Wilson. A linha cinza é o fundo: casos de outros fármacos na mesma faixa</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p class="veredito"><span class="selo selo-ok">H2 <span data-v="veredito_H2"></span></span>
+          Aumento com a idade em <span data-v="h2_aumento"></span> fármacos avaliáveis (critério: pelo menos 4).
+          O teste de tendência não garante subida em cada degrau: a varfarina tem pico em 65–79, a edoxabana cai antes de subir e a apixabana fica estável entre 65–79 e 80+.
+          No fundo o gradiente quase não existe, então o aumento é dos anticoagulantes, não da base. Mesmo assim, ajustar o ROR por idade quase não o move (tabela de ajuste abaixo).</p>
+        <h3>Desproporção por estrato</h3>
+        <p>ROR de hemorragia em cada estrato, sempre contra o fundo do mesmo estrato.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Estrato do gráfico de floresta">
+        <label>Estratificar por <select id="f-floresta-estrato">
+          <option value="idade">Faixa de idade</option><option value="sexo">Sexo</option><option value="ano">Ano de recebimento</option></select></label>
+      </div>
+      <figure class="grafico" id="g-floresta">
+        <figcaption><span class="g-titulo">ROR de hemorragia por estrato</span>
+          <span class="g-sub">IC 95%, escala logarítmica, agrupado por fármaco</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+
+      <div class="texto">
+        <h3>H4. Quem notifica</h3>
+        <p>O mesmo cálculo, refeito em três universos: todos os notificadores; só profissionais de saúde (médico, farmacêutico, outro profissional);
+          só consumidores. Cada universo tem o próprio fundo.</p>
+      </div>
+      <figure class="grafico" id="g-notificador">
+        <figcaption><span class="g-titulo">ROR de hemorragia: todos × profissionais × consumidores</span>
+          <span class="g-sub">IC 95%, escala logarítmica</span></figcaption>
+        <div class="legenda" id="leg-notif" aria-hidden="true"></div>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p class="veredito"><span class="selo selo-ok">H4 <span data-v="veredito_H4"></span></span>
+          O ROR muda entre profissionais e consumidores em <span data-v="h4_mudam"></span> dos 5 fármacos (critério: pelo menos 3; teste z, α = 0,01)
+          e o sinal sobrevive nos 5. A direção é a oposta do que se costuma supor: restringir a profissionais <strong>aumenta</strong> o ROR.
+          Os relatos de consumidores sobre anticoagulantes citam pouco sangramento; no fundo, a proporção de hemorragia é quase igual entre
+          profissionais (<span data-v="fundo_prof"></span>) e consumidores (<span data-v="fundo_cons"></span>).</p>
+        <p>Parte dessa mudança é do fundo, não do fármaco: a mediana do ROR dos controles negativos sobe de
+          <span data-v="cal_todos"></span> (todos) para <span data-v="cal_prof"></span> (profissionais) e <span data-v="cal_cons"></span> (consumidores).
+          Por isso a razão entre os ROR não pode ser atribuída inteira ao fármaco.</p>
+      </div>
+      <figure class="grafico" id="g-calibracao">
+        <figcaption><span class="g-titulo">Calibração dos controles negativos por universo</span>
+          <span class="g-sub">Mediana do ROR dos negativos com ROR definido; o ideal seria 1</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+
+      <div class="texto">
+        <h3>Ajustes: o ROR muda quando se controla por idade, sexo, notificador e ano?</h3>
+        <p>ROR de Mantel-Haenszel: combina os estratos e devolve um ROR “ajustado” por um fator de cada vez, ou por todos juntos.</p>
+      </div>
+      <figure class="grafico" id="g-mh">
+        <figcaption><span class="g-titulo">ROR bruto e ajustado (Mantel-Haenszel)</span>
+          <span class="g-sub">IC 95%, escala logarítmica</span></figcaption>
+        <div class="legenda" id="leg-mh" aria-hidden="true"></div>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p>Os ajustes de um fator só movem pouco o ROR. Ajustar pelo notificador também move pouco: o efeito grande aparece
+          quando se <em>restringe</em> o universo, não quando se mistura os estratos.</p>
+        <p class="nota">Fora do escopo desta versão: H3 (dose), H4b (período de litígios), H5 (replicação no VigiMed), ROR ajustado por regressão e BCPNN/EBGM.</p>
+      </div>
+    </section>
+
+    <!-- 9. CONCLUSÃO ----------------------------------------------------- -->
+    <section id="conclusao" class="capitulo" aria-labelledby="t-conclusao">
+      <p class="num-cap">9</p>
+      <h2 id="t-conclusao">Interpretação e conclusão</h2>
+      <div class="texto">
+        <p class="frase-final"><strong>Quem notifica muda o tamanho do sinal mais do que a idade.</strong></p>
+        <p>O método foi validado antes de ser usado: acerta os controles conhecidos, erra um positivo e um negativo, e tem um viés para baixo
+          contra o fundo geral. Com ele, os relatos de hemorragia dos 5 anticoagulantes orais são desproporcionais em todos os estratos.
+          A fração de relatos com hemorragia sobe com a idade nos 5, mas ajustar o ROR por idade quase não o muda.
+          Já restringir a profissionais de saúde aumenta o ROR (apixabana: <span data-v="apix_todos"></span> em todos,
+          <span data-v="apix_prof"></span> em profissionais, <span data-v="apix_cons"></span> em consumidores), e parte disso vem da troca de fundo.</p>
+        <p>Para uma equipe de segurança, a lição prática é que <strong>o tamanho de um sinal depende de quem relata</strong>:
+          um ROR calculado sobre todos os notificadores mistura duas populações que descrevem eventos de forma diferente.</p>
+        <p class="destaque">Notificação não é risco. O denominador aqui são relatos, não pacientes expostos.
+          Nenhum número desta página mede a frequência de sangramento, compara a segurança dos fármacos ou serve para decidir tratamento.</p>
+      </div>
+    </section>
+
+    <!-- 10. LIMITAÇÕES E REFERÊNCIAS ------------------------------------- -->
+    <section id="limites" class="capitulo" aria-labelledby="t-limites">
+      <p class="num-cap">10</p>
+      <h2 id="t-limites">Limitações e referências</h2>
+      <div class="texto">
+        <h3>Limitações</h3>
+        <ul class="lista-limites">
+          <li><strong>Sem denominador de expostos.</strong> Não há taxa, incidência ou risco; só proporções de relatos.</li>
+          <li><strong>Subnotificação e notificação estimulada.</strong> Só uma fração dos eventos é relatada, e a fração muda com a notícia, o processo judicial e o envio em lote.</li>
+          <li><strong>Duplicatas residuais.</strong> A deduplicação exige idade, sexo, data e país completos; casos incompletos podem continuar duplicados.</li>
+          <li><strong>Nomes de fármacos livres.</strong> O dicionário próprio cobre os fármacos do estudo e os controles; erros de digitação raros podem escapar.</li>
+          <li><strong>Idade e dose incompletas.</strong> A idade está preenchida em <span data-v="pct_idade_base"></span> dos casos da base e em só <span data-v="pct_idade_riva"></span> dos de rivaroxabana; a dose estruturada também falta com frequência (capítulo Dados). Por isso a análise de dose (H3) ficou fora desta versão.</li>
+          <li><strong>Sem função renal, INR, peso ou comorbidades.</strong> Justamente os fatores que mais pesam no sangramento.</li>
+          <li><strong>FAERS é sobretudo dos EUA</strong> (<span data-v="pct_us"></span> dos casos): prescrição, doses e acesso diferem do Brasil.</li>
+          <li><strong>Lista de termos própria</strong>, não a SMQ oficial do MedDRA (licenciada).</li>
+          <li><strong>Controles de referência</strong> (OMOP, EU-ADR) foram montados para prontuários e claims, não para notificação espontânea; alguns negativos não são independentes (lamivudina e abacavir; fluticasona e salmeterol).</li>
+          <li><strong>Viés de calibração</strong> para baixo contra o fundo geral (mediana dos negativos <span data-v="neg_mediana"></span>).</li>
+          <li><strong>Queda de notificações de profissionais</strong> na base em 2026 T2; não investiguei a causa.</li>
+          <li><strong>Contagens abaixo de 3 são suprimidas</strong> em toda a página, para proteger a privacidade.</li>
+          <li>Os resultados <strong>não servem para decisão clínica</strong>.</li>
+        </ul>
+
+        <h3>Referências</h3>
+        <ol class="refs">
+          <li>FDA. FAERS Quarterly Data Extract Files. <a href="https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html">fis.fda.gov</a>.</li>
+          <li>openFDA, drug/event (conferência de contagens). <a href="https://open.fda.gov/apis/drug/event/">open.fda.gov</a>.</li>
+          <li>Evans SJW, Waller PC, Davis S. Use of proportional reporting ratios (PRRs) for signal generation from spontaneous adverse drug reaction reports. <em>Pharmacoepidemiol Drug Saf</em> 2001;10(6):483–6.</li>
+          <li>Bland JM, Altman DG. The odds ratio. <em>BMJ</em> 2000;320:1468 (exemplo usado nos testes do ROR).</li>
+          <li>Ryan PB et al. Defining a reference set to support methodological research in drug safety. <em>Drug Saf</em> 2013;36 Suppl 1:S33–S47 (OMOP).</li>
+          <li>Coloma PM et al. A reference standard for evaluation of methods for drug safety signal detection using electronic healthcare record databases. <em>Drug Saf</em> 2013;36(1):13–23 (EU-ADR).</li>
+          <li>Bulas (USPI, DailyMed): Kerendia (finerenona), varfarina sódica (Teva), Pradaxa (dabigatrana), citadas no painel de controles.</li>
+          <li>Estudos de desproporcionalidade de anticoagulantes no FAERS: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6775265">PMC6775265</a>; <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12232983/">PMC12232983</a>.</li>
+        </ol>
+
+        <h3>Termos de hemorragia usados</h3>
+        <p>Lista própria, aprovada antes dos cálculos: <span data-v="n_pts"></span> termos incluídos de <span data-v="n_candidatos"></span> candidatos.
+          A contagem é de casos na base principal.</p>
+      </div>
+      <div class="pts-busca">
+        <label for="busca-pts">Filtrar termos</label>
+        <input id="busca-pts" type="search" placeholder="ex.: haemorrhage, gastrointestinal" autocomplete="off" />
+        <label class="chk"><input type="checkbox" id="pts-so-incluidos" checked /> só os incluídos</label>
+      </div>
+      <div class="tabela-rolagem pts" tabindex="0" role="region" aria-label="Termos de hemorragia">
+        <table id="tabela-pts"></table>
+      </div>
+      <div class="texto">
+        <h3>Código e reprodutibilidade</h3>
+        <p>Pipeline em Python e SQL (DuckDB), com testes <code>pytest</code> para deduplicação, nomes e fórmulas. Números congelados em
+          <span data-v="congelado_em"></span> (commit da análise <code data-v="commit"></code>); o site só lê esses arquivos, conferidos por SHA-256 no build.
+          <span id="link-codigo">Repositório do código: disponível sob pedido.</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p data-v="aviso_1">Projeto independente de portfólio, com dados públicos da FDA e da Anvisa. Sem vínculo, patrocínio ou aprovação da Bayer, da FDA ou da Anvisa.</p>
+    <p data-v="aviso_2">Notificações espontâneas não provam causa nem medem risco. Conteúdo educacional. Não altere tratamento sem orientação médica.</p>
+    <p>Lucas Kenzo · <a href="/lab/">Lab</a></p>
+  </footer>
+
+</body>
+</html>

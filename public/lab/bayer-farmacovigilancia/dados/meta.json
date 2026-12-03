@@ -1,0 +1,72 @@
+{
+ "titulo": "O que as notificações dizem (e o que não dizem)",
+ "congelado_em": "2026-12-03",
+ "commit_analise": "90130bf",
+ "fonte": "FDA FAERS Quarterly Data Extract Files (ASCII)",
+ "fonte_url": "https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html",
+ "periodo": {
+  "inicio": "2021q4",
+  "fim": "2026q3",
+  "trimestres": [
+   "2021q4",
+   "2022q1",
+   "2022q2",
+   "2022q3",
+   "2022q4",
+   "2023q1",
+   "2023q2",
+   "2023q3",
+   "2023q4",
+   "2024q1",
+   "2024q2",
+   "2024q3",
+   "2024q4",
+   "2025q1",
+   "2025q2",
+   "2025q3",
+   "2025q4",
+   "2026q1",
+   "2026q2",
+   "2026q3"
+  ]
+ },
+ "N_base_principal": 6721143,
+ "N_pos_dedup": 7000216,
+ "casos_com_hemorragia": 284041,
+ "pts_hemorragia_aprovados": 402,
+ "farmacos": [
+  "apixabana",
+  "rivaroxabana",
+  "dabigatrana",
+  "edoxabana",
+  "varfarina"
+ ],
+ "controle_positivo_cardiorrenal": "finerenona",
+ "profissional_de_saude_occp_cod": [
+  "MD",
+  "PH",
+  "HP",
+  "OT"
+ ],
+ "unidade": "caso (primaryid da versao mais recente, apos deduplicacao)",
+ "papel_principal": "PS (suspeito principal); PS+SS como sensibilidade",
+ "criterio_sinal_principal": "limite inferior do IC 95% do ROR > 1 e a >= 3",
+ "criterio_sinal_secundario": "Evans: PRR >= 2, qui2 com Yates >= 4, a >= 3",
+ "supressao": "contagens < 3 saem como null; com a < 3 a linha 2x2 inteira e suprimida",
+ "criterios_pre_registrados": {
+  "H1": "analise/etapa2/criterio_h1.json (commit dfb15cb)",
+  "H2_H4": "analise/etapa3/criterio_etapa3.json (commit 57607a7)"
+ },
+ "vereditos": {
+  "H1": "aprovada",
+  "H2": "suportada",
+  "H3": "fora do escopo desta versao",
+  "H4": "suportada",
+  "H4b": "fora do escopo desta versao",
+  "H5": "fora do escopo desta versao"
+ },
+ "avisos": [
+  "Projeto independente de portfólio, com dados públicos da FDA e da Anvisa. Sem vínculo, patrocínio ou aprovação da Bayer, da FDA ou da Anvisa.",
+  "Notificações espontâneas não provam causa nem medem risco. Conteúdo educacional. Não altere tratamento sem orientação médica."
+ ]
+}

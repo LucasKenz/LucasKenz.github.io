@@ -1,0 +1,2079 @@
+{
+ "trimestral": [
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2021q4",
+   "casos": 3987,
+   "casos_hem": 573,
+   "profissional": 1234,
+   "consumidor": 2735,
+   "advogado": null,
+   "sem_informacao": 18,
+   "prop_hem": 0.143717,
+   "prop_profissional": 0.309506
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2022q1",
+   "casos": 3364,
+   "casos_hem": 461,
+   "profissional": 1167,
+   "consumidor": 2168,
+   "advogado": null,
+   "sem_informacao": 28,
+   "prop_hem": 0.137039,
+   "prop_profissional": 0.346908
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2022q2",
+   "casos": 3847,
+   "casos_hem": 525,
+   "profissional": 1061,
+   "consumidor": 2752,
+   "advogado": null,
+   "sem_informacao": 34,
+   "prop_hem": 0.13647,
+   "prop_profissional": 0.275799
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2022q3",
+   "casos": 4646,
+   "casos_hem": 572,
+   "profissional": 1035,
+   "consumidor": 3581,
+   "advogado": null,
+   "sem_informacao": 30,
+   "prop_hem": 0.123117,
+   "prop_profissional": 0.222772
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2022q4",
+   "casos": 4109,
+   "casos_hem": 562,
+   "profissional": 1144,
+   "consumidor": 2948,
+   "advogado": null,
+   "sem_informacao": 15,
+   "prop_hem": 0.136773,
+   "prop_profissional": 0.278413
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2023q1",
+   "casos": 2713,
+   "casos_hem": 427,
+   "profissional": 901,
+   "consumidor": 1805,
+   "advogado": null,
+   "sem_informacao": 6,
+   "prop_hem": 0.15739,
+   "prop_profissional": 0.332105
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2023q2",
+   "casos": 2772,
+   "casos_hem": 414,
+   "profissional": 836,
+   "consumidor": 1925,
+   "advogado": null,
+   "sem_informacao": 10,
+   "prop_hem": 0.149351,
+   "prop_profissional": 0.301587
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2023q3",
+   "casos": 3431,
+   "casos_hem": 482,
+   "profissional": 855,
+   "consumidor": 2564,
+   "advogado": null,
+   "sem_informacao": 11,
+   "prop_hem": 0.140484,
+   "prop_profissional": 0.249198
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2023q4",
+   "casos": 3454,
+   "casos_hem": 554,
+   "profissional": 1106,
+   "consumidor": 2332,
+   "advogado": null,
+   "sem_informacao": 16,
+   "prop_hem": 0.160394,
+   "prop_profissional": 0.320208
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2024q1",
+   "casos": 2713,
+   "casos_hem": 489,
+   "profissional": 993,
+   "consumidor": 1711,
+   "advogado": null,
+   "sem_informacao": 9,
+   "prop_hem": 0.180243,
+   "prop_profissional": 0.366015
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2024q2",
+   "casos": 3232,
+   "casos_hem": 495,
+   "profissional": 1001,
+   "consumidor": 2219,
+   "advogado": null,
+   "sem_informacao": 12,
+   "prop_hem": 0.153156,
+   "prop_profissional": 0.309715
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2024q3",
+   "casos": 3184,
+   "casos_hem": 437,
+   "profissional": 955,
+   "consumidor": 2215,
+   "advogado": null,
+   "sem_informacao": 14,
+   "prop_hem": 0.137249,
+   "prop_profissional": 0.299937
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2024q4",
+   "casos": 3062,
+   "casos_hem": 536,
+   "profissional": 1141,
+   "consumidor": 1896,
+   "advogado": null,
+   "sem_informacao": 25,
+   "prop_hem": 0.175049,
+   "prop_profissional": 0.372632
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2025q1",
+   "casos": 2225,
+   "casos_hem": 437,
+   "profissional": 885,
+   "consumidor": 1299,
+   "advogado": null,
+   "sem_informacao": 39,
+   "prop_hem": 0.196404,
+   "prop_profissional": 0.397753
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2025q2",
+   "casos": 2500,
+   "casos_hem": 408,
+   "profissional": 787,
+   "consumidor": 1632,
+   "advogado": null,
+   "sem_informacao": 81,
+   "prop_hem": 0.1632,
+   "prop_profissional": 0.3148
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2025q3",
+   "casos": 1656,
+   "casos_hem": 402,
+   "profissional": 627,
+   "consumidor": 707,
+   "advogado": null,
+   "sem_informacao": 321,
+   "prop_hem": 0.242754,
+   "prop_profissional": 0.378623
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2025q4",
+   "casos": 1626,
+   "casos_hem": 416,
+   "profissional": 514,
+   "consumidor": 82,
+   "advogado": null,
+   "sem_informacao": 1030,
+   "prop_hem": 0.255843,
+   "prop_profissional": 0.316113
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2026q1",
+   "casos": 1378,
+   "casos_hem": 392,
+   "profissional": 531,
+   "consumidor": 61,
+   "advogado": null,
+   "sem_informacao": 785,
+   "prop_hem": 0.28447,
+   "prop_profissional": 0.385341
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2026q2",
+   "casos": 2254,
+   "casos_hem": 398,
+   "profissional": 782,
+   "consumidor": 44,
+   "advogado": null,
+   "sem_informacao": 1428,
+   "prop_hem": 0.176575,
+   "prop_profissional": 0.346939
+  },
+  {
+   "farmaco": "apixabana",
+   "trimestre": "2026q3",
+   "casos": 1597,
+   "casos_hem": 280,
+   "profissional": 646,
+   "consumidor": 926,
+   "advogado": null,
+   "sem_informacao": 25,
+   "prop_hem": 0.175329,
+   "prop_profissional": 0.404508
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2021q4",
+   "casos": 465,
+   "casos_hem": 103,
+   "profissional": 331,
+   "consumidor": 133,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.221505,
+   "prop_profissional": 0.711828
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2022q1",
+   "casos": 546,
+   "casos_hem": 111,
+   "profissional": 312,
+   "consumidor": 234,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.203297,
+   "prop_profissional": 0.571429
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2022q2",
+   "casos": 405,
+   "casos_hem": 87,
+   "profissional": 264,
+   "consumidor": 141,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.214815,
+   "prop_profissional": 0.651852
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2022q3",
+   "casos": 366,
+   "casos_hem": 87,
+   "profissional": 235,
+   "consumidor": 130,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.237705,
+   "prop_profissional": 0.642077
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2022q4",
+   "casos": 414,
+   "casos_hem": 148,
+   "profissional": 289,
+   "consumidor": 125,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.357488,
+   "prop_profissional": 0.698068
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2023q1",
+   "casos": 288,
+   "casos_hem": 104,
+   "profissional": 220,
+   "consumidor": 68,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.361111,
+   "prop_profissional": 0.763889
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2023q2",
+   "casos": 199,
+   "casos_hem": 73,
+   "profissional": 145,
+   "consumidor": 54,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.366834,
+   "prop_profissional": 0.728643
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2023q3",
+   "casos": 144,
+   "casos_hem": 45,
+   "profissional": 114,
+   "consumidor": 29,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.3125,
+   "prop_profissional": 0.791667
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2023q4",
+   "casos": 154,
+   "casos_hem": 59,
+   "profissional": 119,
+   "consumidor": 35,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.383117,
+   "prop_profissional": 0.772727
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2024q1",
+   "casos": 116,
+   "casos_hem": 34,
+   "profissional": 82,
+   "consumidor": 34,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.293103,
+   "prop_profissional": 0.706897
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2024q2",
+   "casos": 239,
+   "casos_hem": 146,
+   "profissional": 207,
+   "consumidor": 31,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.610879,
+   "prop_profissional": 0.866109
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2024q3",
+   "casos": 115,
+   "casos_hem": 38,
+   "profissional": 84,
+   "consumidor": 30,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.330435,
+   "prop_profissional": 0.730435
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2024q4",
+   "casos": 128,
+   "casos_hem": 55,
+   "profissional": 106,
+   "consumidor": 19,
+   "advogado": null,
+   "sem_informacao": 3,
+   "prop_hem": 0.429688,
+   "prop_profissional": 0.828125
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2025q1",
+   "casos": 99,
+   "casos_hem": 37,
+   "profissional": 73,
+   "consumidor": 10,
+   "advogado": null,
+   "sem_informacao": 16,
+   "prop_hem": 0.373737,
+   "prop_profissional": 0.737374
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2025q2",
+   "casos": 141,
+   "casos_hem": 56,
+   "profissional": 104,
+   "consumidor": 4,
+   "advogado": null,
+   "sem_informacao": 32,
+   "prop_hem": 0.397163,
+   "prop_profissional": 0.737589
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2025q3",
+   "casos": 98,
+   "casos_hem": 28,
+   "profissional": 69,
+   "consumidor": 12,
+   "advogado": null,
+   "sem_informacao": 17,
+   "prop_hem": 0.285714,
+   "prop_profissional": 0.704082
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2025q4",
+   "casos": 107,
+   "casos_hem": 32,
+   "profissional": 69,
+   "consumidor": 14,
+   "advogado": null,
+   "sem_informacao": 24,
+   "prop_hem": 0.299065,
+   "prop_profissional": 0.64486
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2026q1",
+   "casos": 99,
+   "casos_hem": 32,
+   "profissional": 52,
+   "consumidor": 10,
+   "advogado": null,
+   "sem_informacao": 35,
+   "prop_hem": 0.323232,
+   "prop_profissional": 0.525253
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2026q2",
+   "casos": 103,
+   "casos_hem": 49,
+   "profissional": 54,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": 47,
+   "prop_hem": 0.475728,
+   "prop_profissional": 0.524272
+  },
+  {
+   "farmaco": "dabigatrana",
+   "trimestre": "2026q3",
+   "casos": 83,
+   "casos_hem": 32,
+   "profissional": 69,
+   "consumidor": 12,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.385542,
+   "prop_profissional": 0.831325
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2021q4",
+   "casos": 158,
+   "casos_hem": 61,
+   "profissional": 149,
+   "consumidor": 8,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.386076,
+   "prop_profissional": 0.943038
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2022q1",
+   "casos": 198,
+   "casos_hem": 58,
+   "profissional": 166,
+   "consumidor": 32,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.292929,
+   "prop_profissional": 0.838384
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2022q2",
+   "casos": 167,
+   "casos_hem": 57,
+   "profissional": 148,
+   "consumidor": 19,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.341317,
+   "prop_profissional": 0.886228
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2022q3",
+   "casos": 176,
+   "casos_hem": 69,
+   "profissional": 167,
+   "consumidor": 9,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.392045,
+   "prop_profissional": 0.948864
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2022q4",
+   "casos": 154,
+   "casos_hem": 52,
+   "profissional": 140,
+   "consumidor": 14,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.337662,
+   "prop_profissional": 0.909091
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2023q1",
+   "casos": 169,
+   "casos_hem": 46,
+   "profissional": 156,
+   "consumidor": 13,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.272189,
+   "prop_profissional": 0.923077
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2023q2",
+   "casos": 159,
+   "casos_hem": 54,
+   "profissional": 145,
+   "consumidor": 14,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.339623,
+   "prop_profissional": 0.91195
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2023q3",
+   "casos": 171,
+   "casos_hem": 52,
+   "profissional": 142,
+   "consumidor": 29,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.304094,
+   "prop_profissional": 0.830409
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2023q4",
+   "casos": 191,
+   "casos_hem": 60,
+   "profissional": 175,
+   "consumidor": 16,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.314136,
+   "prop_profissional": 0.91623
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2024q1",
+   "casos": 140,
+   "casos_hem": 55,
+   "profissional": 112,
+   "consumidor": 28,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.392857,
+   "prop_profissional": 0.8
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2024q2",
+   "casos": 144,
+   "casos_hem": 42,
+   "profissional": 117,
+   "consumidor": 27,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.291667,
+   "prop_profissional": 0.8125
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2024q3",
+   "casos": 110,
+   "casos_hem": 45,
+   "profissional": 95,
+   "consumidor": 14,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.409091,
+   "prop_profissional": 0.863636
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2024q4",
+   "casos": 141,
+   "casos_hem": 56,
+   "profissional": 120,
+   "consumidor": 21,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.397163,
+   "prop_profissional": 0.851064
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2025q1",
+   "casos": 121,
+   "casos_hem": 29,
+   "profissional": 94,
+   "consumidor": 27,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.239669,
+   "prop_profissional": 0.77686
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2025q2",
+   "casos": 117,
+   "casos_hem": 37,
+   "profissional": 100,
+   "consumidor": 17,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.316239,
+   "prop_profissional": 0.854701
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2025q3",
+   "casos": 110,
+   "casos_hem": 23,
+   "profissional": 78,
+   "consumidor": 32,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.209091,
+   "prop_profissional": 0.709091
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2025q4",
+   "casos": 104,
+   "casos_hem": 39,
+   "profissional": 95,
+   "consumidor": 9,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.375,
+   "prop_profissional": 0.913462
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2026q1",
+   "casos": 98,
+   "casos_hem": 26,
+   "profissional": 72,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": 25,
+   "prop_hem": 0.265306,
+   "prop_profissional": 0.734694
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2026q2",
+   "casos": 106,
+   "casos_hem": 45,
+   "profissional": 59,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": 47,
+   "prop_hem": 0.424528,
+   "prop_profissional": 0.556604
+  },
+  {
+   "farmaco": "edoxabana",
+   "trimestre": "2026q3",
+   "casos": 103,
+   "casos_hem": 31,
+   "profissional": 82,
+   "consumidor": 21,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.300971,
+   "prop_profissional": 0.796117
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2021q4",
+   "casos": 417,
+   "casos_hem": 143,
+   "profissional": 169,
+   "consumidor": 240,
+   "advogado": null,
+   "sem_informacao": 8,
+   "prop_hem": 0.342926,
+   "prop_profissional": 0.405276
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2022q1",
+   "casos": 1632,
+   "casos_hem": 462,
+   "profissional": 746,
+   "consumidor": 882,
+   "advogado": null,
+   "sem_informacao": 4,
+   "prop_hem": 0.283088,
+   "prop_profissional": 0.457108
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2022q2",
+   "casos": 864,
+   "casos_hem": 275,
+   "profissional": 446,
+   "consumidor": 416,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.318287,
+   "prop_profissional": 0.516204
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2022q3",
+   "casos": 959,
+   "casos_hem": 270,
+   "profissional": 493,
+   "consumidor": 460,
+   "advogado": null,
+   "sem_informacao": 4,
+   "prop_hem": 0.281543,
+   "prop_profissional": 0.514077
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2022q4",
+   "casos": 891,
+   "casos_hem": 225,
+   "profissional": 372,
+   "consumidor": 514,
+   "advogado": null,
+   "sem_informacao": 5,
+   "prop_hem": 0.252525,
+   "prop_profissional": 0.417508
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2023q1",
+   "casos": 849,
+   "casos_hem": 187,
+   "profissional": 365,
+   "consumidor": 481,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.220259,
+   "prop_profissional": 0.429918
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2023q2",
+   "casos": 1312,
+   "casos_hem": 195,
+   "profissional": 665,
+   "consumidor": 644,
+   "advogado": null,
+   "sem_informacao": 3,
+   "prop_hem": 0.148628,
+   "prop_profissional": 0.50686
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2023q3",
+   "casos": 704,
+   "casos_hem": 148,
+   "profissional": 299,
+   "consumidor": 404,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.210227,
+   "prop_profissional": 0.424716
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2023q4",
+   "casos": 774,
+   "casos_hem": 190,
+   "profissional": 348,
+   "consumidor": 419,
+   "advogado": null,
+   "sem_informacao": 6,
+   "prop_hem": 0.245478,
+   "prop_profissional": 0.449612
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2024q1",
+   "casos": 667,
+   "casos_hem": 146,
+   "profissional": 295,
+   "consumidor": 371,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.218891,
+   "prop_profissional": 0.442279
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2024q2",
+   "casos": 789,
+   "casos_hem": 212,
+   "profissional": 380,
+   "consumidor": 408,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.268695,
+   "prop_profissional": 0.481622
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2024q3",
+   "casos": 698,
+   "casos_hem": 171,
+   "profissional": 285,
+   "consumidor": 410,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.244986,
+   "prop_profissional": 0.408309
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2024q4",
+   "casos": 668,
+   "casos_hem": 223,
+   "profissional": 353,
+   "consumidor": 315,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.333832,
+   "prop_profissional": 0.528443
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2025q1",
+   "casos": 491,
+   "casos_hem": 170,
+   "profissional": 248,
+   "consumidor": 237,
+   "advogado": null,
+   "sem_informacao": 5,
+   "prop_hem": 0.346232,
+   "prop_profissional": 0.505092
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2025q2",
+   "casos": 525,
+   "casos_hem": 190,
+   "profissional": 303,
+   "consumidor": 204,
+   "advogado": null,
+   "sem_informacao": 17,
+   "prop_hem": 0.361905,
+   "prop_profissional": 0.577143
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2025q3",
+   "casos": 536,
+   "casos_hem": 185,
+   "profissional": 288,
+   "consumidor": 129,
+   "advogado": null,
+   "sem_informacao": 118,
+   "prop_hem": 0.345149,
+   "prop_profissional": 0.537313
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2025q4",
+   "casos": 543,
+   "casos_hem": 199,
+   "profissional": 300,
+   "consumidor": 137,
+   "advogado": null,
+   "sem_informacao": 105,
+   "prop_hem": 0.366483,
+   "prop_profissional": 0.552486
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2026q1",
+   "casos": 560,
+   "casos_hem": 233,
+   "profissional": 286,
+   "consumidor": 34,
+   "advogado": null,
+   "sem_informacao": 239,
+   "prop_hem": 0.416071,
+   "prop_profissional": 0.510714
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2026q2",
+   "casos": 538,
+   "casos_hem": 187,
+   "profissional": 196,
+   "consumidor": 8,
+   "advogado": null,
+   "sem_informacao": 334,
+   "prop_hem": 0.347584,
+   "prop_profissional": 0.364312
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2026q3",
+   "casos": 522,
+   "casos_hem": 207,
+   "profissional": 374,
+   "consumidor": 142,
+   "advogado": null,
+   "sem_informacao": 5,
+   "prop_hem": 0.396552,
+   "prop_profissional": 0.716475
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2021q4",
+   "casos": 170,
+   "casos_hem": 97,
+   "profissional": 141,
+   "consumidor": 27,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.570588,
+   "prop_profissional": 0.829412
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2022q1",
+   "casos": 129,
+   "casos_hem": 77,
+   "profissional": 107,
+   "consumidor": 17,
+   "advogado": null,
+   "sem_informacao": 5,
+   "prop_hem": 0.596899,
+   "prop_profissional": 0.829457
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2022q2",
+   "casos": 188,
+   "casos_hem": 83,
+   "profissional": 163,
+   "consumidor": 25,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.441489,
+   "prop_profissional": 0.867021
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2022q3",
+   "casos": 182,
+   "casos_hem": 104,
+   "profissional": 149,
+   "consumidor": 16,
+   "advogado": null,
+   "sem_informacao": 17,
+   "prop_hem": 0.571429,
+   "prop_profissional": 0.818681
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2022q4",
+   "casos": 182,
+   "casos_hem": 104,
+   "profissional": 147,
+   "consumidor": 28,
+   "advogado": null,
+   "sem_informacao": 7,
+   "prop_hem": 0.571429,
+   "prop_profissional": 0.807692
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2023q1",
+   "casos": 125,
+   "casos_hem": 71,
+   "profissional": 111,
+   "consumidor": 12,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.568,
+   "prop_profissional": 0.888
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2023q2",
+   "casos": 98,
+   "casos_hem": 35,
+   "profissional": 76,
+   "consumidor": 16,
+   "advogado": null,
+   "sem_informacao": 6,
+   "prop_hem": 0.357143,
+   "prop_profissional": 0.77551
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2023q3",
+   "casos": 79,
+   "casos_hem": 35,
+   "profissional": 62,
+   "consumidor": 16,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.443038,
+   "prop_profissional": 0.78481
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2023q4",
+   "casos": 124,
+   "casos_hem": 71,
+   "profissional": 97,
+   "consumidor": 20,
+   "advogado": null,
+   "sem_informacao": 7,
+   "prop_hem": 0.572581,
+   "prop_profissional": 0.782258
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2024q1",
+   "casos": 79,
+   "casos_hem": 50,
+   "profissional": 65,
+   "consumidor": 11,
+   "advogado": null,
+   "sem_informacao": 3,
+   "prop_hem": 0.632911,
+   "prop_profissional": 0.822785
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2024q2",
+   "casos": 118,
+   "casos_hem": 66,
+   "profissional": 95,
+   "consumidor": 22,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.559322,
+   "prop_profissional": 0.805085
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2024q3",
+   "casos": 79,
+   "casos_hem": 30,
+   "profissional": 52,
+   "consumidor": 27,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.379747,
+   "prop_profissional": 0.658228
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2024q4",
+   "casos": 161,
+   "casos_hem": 89,
+   "profissional": 140,
+   "consumidor": 21,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.552795,
+   "prop_profissional": 0.869565
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2025q1",
+   "casos": 82,
+   "casos_hem": 43,
+   "profissional": 65,
+   "consumidor": 14,
+   "advogado": null,
+   "sem_informacao": 3,
+   "prop_hem": 0.52439,
+   "prop_profissional": 0.792683
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2025q2",
+   "casos": 116,
+   "casos_hem": 50,
+   "profissional": 105,
+   "consumidor": 11,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.431034,
+   "prop_profissional": 0.905172
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2025q3",
+   "casos": 92,
+   "casos_hem": 59,
+   "profissional": 55,
+   "consumidor": 6,
+   "advogado": null,
+   "sem_informacao": 31,
+   "prop_hem": 0.641304,
+   "prop_profissional": 0.597826
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2025q4",
+   "casos": 65,
+   "casos_hem": 22,
+   "profissional": 49,
+   "consumidor": 13,
+   "advogado": null,
+   "sem_informacao": 3,
+   "prop_hem": 0.338462,
+   "prop_profissional": 0.753846
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2026q1",
+   "casos": 102,
+   "casos_hem": 59,
+   "profissional": 61,
+   "consumidor": 7,
+   "advogado": null,
+   "sem_informacao": 34,
+   "prop_hem": 0.578431,
+   "prop_profissional": 0.598039
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2026q2",
+   "casos": 77,
+   "casos_hem": 42,
+   "profissional": 32,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": 44,
+   "prop_hem": 0.545455,
+   "prop_profissional": 0.415584
+  },
+  {
+   "farmaco": "varfarina",
+   "trimestre": "2026q3",
+   "casos": 109,
+   "casos_hem": 50,
+   "profissional": 84,
+   "consumidor": 13,
+   "advogado": null,
+   "sem_informacao": 12,
+   "prop_hem": 0.458716,
+   "prop_profissional": 0.770642
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2021q4",
+   "casos": 319877,
+   "casos_hem": 11402,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.035645,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2022q1",
+   "casos": 389160,
+   "casos_hem": 15010,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0385703,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2022q2",
+   "casos": 347838,
+   "casos_hem": 13302,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0382419,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2022q3",
+   "casos": 353491,
+   "casos_hem": 13934,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0394183,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2022q4",
+   "casos": 401540,
+   "casos_hem": 16710,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0416148,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2023q1",
+   "casos": 343945,
+   "casos_hem": 14477,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.042091,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2023q2",
+   "casos": 324871,
+   "casos_hem": 13376,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0411733,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2023q3",
+   "casos": 330987,
+   "casos_hem": 12866,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0388716,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2023q4",
+   "casos": 338488,
+   "casos_hem": 14748,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0435702,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2024q1",
+   "casos": 312173,
+   "casos_hem": 12794,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0409837,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2024q2",
+   "casos": 312638,
+   "casos_hem": 13522,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0432513,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2024q3",
+   "casos": 323632,
+   "casos_hem": 13369,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0413093,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2024q4",
+   "casos": 328119,
+   "casos_hem": 15710,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.047879,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2025q1",
+   "casos": 317888,
+   "casos_hem": 14138,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0444748,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2025q2",
+   "casos": 310579,
+   "casos_hem": 14751,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0474952,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2025q3",
+   "casos": 328961,
+   "casos_hem": 14605,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0443974,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2025q4",
+   "casos": 313656,
+   "casos_hem": 14153,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0451227,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2026q1",
+   "casos": 313174,
+   "casos_hem": 13672,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0436562,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2026q2",
+   "casos": 355761,
+   "casos_hem": 14821,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.04166,
+   "prop_profissional": null
+  },
+  {
+   "farmaco": "base inteira",
+   "trimestre": "2026q3",
+   "casos": 354365,
+   "casos_hem": 16681,
+   "profissional": null,
+   "consumidor": null,
+   "advogado": null,
+   "sem_informacao": null,
+   "prop_hem": 0.0470729,
+   "prop_profissional": null
+  }
+ ],
+ "anotacoes": [
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2022q1",
+   "tipo": "dado",
+   "texto": "Pico de casos PS; o remetente e quase todo JOHNSON AND JOHNSON, acima da fracao dos outros trimestres",
+   "fonte": "analise/etapa3/10_picos_rivaroxabana.csv"
+  },
+  {
+   "farmaco": "rivaroxabana",
+   "trimestre": "2023q2",
+   "tipo": "dado",
+   "texto": "Pico de casos PS; remetente quase todo JOHNSON AND JOHNSON; proporcao de hemorragia abaixo dos outros trimestres, com mais trombose e AVC entre os PTs",
+   "fonte": "analise/etapa3/10_picos_rivaroxabana.csv; 11_picos_rivaroxabana_top_pts.csv"
+  }
+ ],
+ "picos_rivaroxabana": [
+  {
+   "dimensao": "hemorragia",
+   "grupo": "2022q1",
+   "categoria": "sem hemorragia",
+   "n": 1170,
+   "prop": 0.716912
+  },
+  {
+   "dimensao": "hemorragia",
+   "grupo": "2022q1",
+   "categoria": "com hemorragia",
+   "n": 462,
+   "prop": 0.283088
+  },
+  {
+   "dimensao": "hemorragia",
+   "grupo": "2023q2",
+   "categoria": "sem hemorragia",
+   "n": 1117,
+   "prop": 0.851372
+  },
+  {
+   "dimensao": "hemorragia",
+   "grupo": "2023q2",
+   "categoria": "com hemorragia",
+   "n": 195,
+   "prop": 0.148628
+  },
+  {
+   "dimensao": "hemorragia",
+   "grupo": "outros 18",
+   "categoria": "sem hemorragia",
+   "n": 8434,
+   "prop": 0.703126
+  },
+  {
+   "dimensao": "hemorragia",
+   "grupo": "outros 18",
+   "categoria": "com hemorragia",
+   "n": 3561,
+   "prop": 0.296874
+  },
+  {
+   "dimensao": "notificador",
+   "grupo": "2022q1",
+   "categoria": "consumidor",
+   "n": 882,
+   "prop": 0.540441
+  },
+  {
+   "dimensao": "notificador",
+   "grupo": "2022q1",
+   "categoria": "profissional",
+   "n": 746,
+   "prop": 0.457108
+  },
+  {
+   "dimensao": "notificador",
+   "grupo": "2022q1",
+   "categoria": "sem informacao",
+   "n": 4,
+   "prop": 0.00245098
+  },
+  {
+   "dimensao": "notificador",
+   "grupo": "2023q2",
+   "categoria": "profissional",
+   "n": 665,
+   "prop": 0.50686
+  },
+  {
+   "dimensao": "notificador",
+   "grupo": "2023q2",
+   "categoria": "consumidor",
+   "n": 644,
+   "prop": 0.490854
+  },
+  {
+   "dimensao": "notificador",
+   "grupo": "2023q2",
+   "categoria": "sem informacao",
+   "n": 3,
+   "prop": 0.00228659
+  },
+  {
+   "dimensao": "notificador",
+   "grupo": "outros 18",
+   "categoria": "profissional",
+   "n": 5800,
+   "prop": 0.483535
+  },
+  {
+   "dimensao": "notificador",
+   "grupo": "outros 18",
+   "categoria": "consumidor",
+   "n": 5329,
+   "prop": 0.444268
+  },
+  {
+   "dimensao": "notificador",
+   "grupo": "outros 18",
+   "categoria": "sem informacao",
+   "n": 854,
+   "prop": 0.0711963
+  },
+  {
+   "dimensao": "notificador",
+   "grupo": "outros 18",
+   "categoria": "advogado",
+   "n": 12,
+   "prop": 0.00100042
+  },
+  {
+   "dimensao": "pais",
+   "grupo": "2022q1",
+   "categoria": "US",
+   "n": 1055,
+   "prop": 0.646446
+  },
+  {
+   "dimensao": "pais",
+   "grupo": "2022q1",
+   "categoria": "fora dos EUA",
+   "n": 577,
+   "prop": 0.353554
+  },
+  {
+   "dimensao": "pais",
+   "grupo": "2023q2",
+   "categoria": "fora dos EUA",
+   "n": 765,
+   "prop": 0.583079
+  },
+  {
+   "dimensao": "pais",
+   "grupo": "2023q2",
+   "categoria": "US",
+   "n": 547,
+   "prop": 0.416921
+  },
+  {
+   "dimensao": "pais",
+   "grupo": "outros 18",
+   "categoria": "US",
+   "n": 6369,
+   "prop": 0.530971
+  },
+  {
+   "dimensao": "pais",
+   "grupo": "outros 18",
+   "categoria": "fora dos EUA",
+   "n": 5626,
+   "prop": 0.469029
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "2022q1",
+   "categoria": "JOHNSON AND JOHNSON",
+   "n": 1587,
+   "prop": 0.972426
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "2022q1",
+   "categoria": "FDA-CTU",
+   "n": 40,
+   "prop": 0.0245098
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "2022q1",
+   "categoria": "NOVARTIS",
+   "n": 3,
+   "prop": 0.00183824
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "2022q1",
+   "categoria": "RANBAXY",
+   "n": null,
+   "prop": null
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "2022q1",
+   "categoria": "BAYER",
+   "n": null,
+   "prop": null
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "2023q2",
+   "categoria": "JOHNSON AND JOHNSON",
+   "n": 1296,
+   "prop": 0.987805
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "2023q2",
+   "categoria": "FDA-CTU",
+   "n": 15,
+   "prop": 0.0114329
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "2023q2",
+   "categoria": "DR REDDYS",
+   "n": null,
+   "prop": null
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "JOHNSON AND JOHNSON",
+   "n": 9823,
+   "prop": 0.818925
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "CIPLA",
+   "n": 536,
+   "prop": 0.0446853
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "FDA-CTU",
+   "n": 497,
+   "prop": 0.0414339
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "RANBAXY",
+   "n": 287,
+   "prop": 0.0239266
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "AUROBINDO",
+   "n": 196,
+   "prop": 0.0163401
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "DR REDDYS",
+   "n": 123,
+   "prop": 0.0102543
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "ASCEND",
+   "n": 117,
+   "prop": 0.00975406
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "MACLEODS",
+   "n": 104,
+   "prop": 0.00867028
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "MACLEODS PHARMACEUTICALS LTD",
+   "n": 80,
+   "prop": 0.00666945
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "MSN LABORATORIES PRIVATE LIMITED",
+   "n": 55,
+   "prop": 0.00458524
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "ALKEM",
+   "n": 41,
+   "prop": 0.00341809
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "APOTEX",
+   "n": 40,
+   "prop": 0.00333472
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "LUPIN",
+   "n": 22,
+   "prop": 0.0018341
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "BRECKENRIDGE PHARMACEUTICAL, INC.",
+   "n": 14,
+   "prop": 0.00116715
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "BAYER HEALTHCARE LLC",
+   "n": 12,
+   "prop": 0.00100042
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "BAYER",
+   "n": 9,
+   "prop": 0.000750313
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "MICRO LABS LIMITED",
+   "n": 8,
+   "prop": 0.000666945
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "ALEMBIC",
+   "n": 7,
+   "prop": 0.000583576
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "SCIEGEN PHARMACEUTICALS INC",
+   "n": 3,
+   "prop": 0.000250104
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "BAYER HEALTHCARE PHARMACEUTICALS INC.",
+   "n": 3,
+   "prop": 0.000250104
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "SANDOZ",
+   "n": 3,
+   "prop": 0.000250104
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "ASCENT PHARMACEUTICALS INC",
+   "n": 3,
+   "prop": 0.000250104
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "REGCON HOLDINGS LLC",
+   "n": null,
+   "prop": null
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "ISTITUTO BICHIMICO ITALIANO GIOVANNI LORENZINI (IBIGEN)",
+   "n": null,
+   "prop": null
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "TEVA",
+   "n": null,
+   "prop": null
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "AIPING PHARMACEUTICAL",
+   "n": null,
+   "prop": null
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "BIOCON",
+   "n": null,
+   "prop": null
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "TORRENT PHARMA INC.",
+   "n": null,
+   "prop": null
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "HETERO",
+   "n": null,
+   "prop": null
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "BRISTOL MYERS SQUIBB",
+   "n": null,
+   "prop": null
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "DEXCEL",
+   "n": null,
+   "prop": null
+  },
+  {
+   "dimensao": "remetente",
+   "grupo": "outros 18",
+   "categoria": "SANOFI AVENTIS",
+   "n": null,
+   "prop": null
+  }
+ ],
+ "picos_rivaroxabana_top_pts": [
+  {
+   "grupo": "2022q1",
+   "pt": "Death",
+   "n": 100,
+   "prop": 0.0612745
+  },
+  {
+   "grupo": "2022q1",
+   "pt": "Thrombosis",
+   "n": 91,
+   "prop": 0.0557598
+  },
+  {
+   "grupo": "2022q1",
+   "pt": "Off label use",
+   "n": 85,
+   "prop": 0.0520833
+  },
+  {
+   "grupo": "2022q1",
+   "pt": "Hospitalisation",
+   "n": 76,
+   "prop": 0.0465686
+  },
+  {
+   "grupo": "2022q1",
+   "pt": "Cerebrovascular accident",
+   "n": 65,
+   "prop": 0.0398284
+  },
+  {
+   "grupo": "2022q1",
+   "pt": "Product prescribing issue",
+   "n": 60,
+   "prop": 0.0367647
+  },
+  {
+   "grupo": "2022q1",
+   "pt": "Gastrointestinal haemorrhage",
+   "n": 59,
+   "prop": 0.036152
+  },
+  {
+   "grupo": "2022q1",
+   "pt": "Prescribed underdose",
+   "n": 59,
+   "prop": 0.036152
+  },
+  {
+   "grupo": "2022q1",
+   "pt": "Inappropriate schedule of product administration",
+   "n": 56,
+   "prop": 0.0343137
+  },
+  {
+   "grupo": "2022q1",
+   "pt": "Melaena",
+   "n": 55,
+   "prop": 0.033701
+  },
+  {
+   "grupo": "2023q2",
+   "pt": "Thrombosis",
+   "n": 79,
+   "prop": 0.0602134
+  },
+  {
+   "grupo": "2023q2",
+   "pt": "Cerebrovascular accident",
+   "n": 70,
+   "prop": 0.0533537
+  },
+  {
+   "grupo": "2023q2",
+   "pt": "Death",
+   "n": 65,
+   "prop": 0.0495427
+  },
+  {
+   "grupo": "2023q2",
+   "pt": "Hospitalisation",
+   "n": 63,
+   "prop": 0.0480183
+  },
+  {
+   "grupo": "2023q2",
+   "pt": "Atrial fibrillation",
+   "n": 57,
+   "prop": 0.0434451
+  },
+  {
+   "grupo": "2023q2",
+   "pt": "Dyspnoea",
+   "n": 50,
+   "prop": 0.0381098
+  },
+  {
+   "grupo": "2023q2",
+   "pt": "Pulmonary embolism",
+   "n": 49,
+   "prop": 0.0373476
+  },
+  {
+   "grupo": "2023q2",
+   "pt": "Off label use",
+   "n": 42,
+   "prop": 0.0320122
+  },
+  {
+   "grupo": "2023q2",
+   "pt": "Deep vein thrombosis",
+   "n": 36,
+   "prop": 0.027439
+  },
+  {
+   "grupo": "2023q2",
+   "pt": "Fatigue",
+   "n": 32,
+   "prop": 0.0243902
+  },
+  {
+   "grupo": "outros 18",
+   "pt": "Thrombosis",
+   "n": 585,
+   "prop": 0.0487703
+  },
+  {
+   "grupo": "outros 18",
+   "pt": "Product dose omission issue",
+   "n": 568,
+   "prop": 0.0473531
+  },
+  {
+   "grupo": "outros 18",
+   "pt": "Anaemia",
+   "n": 514,
+   "prop": 0.0428512
+  },
+  {
+   "grupo": "outros 18",
+   "pt": "Death",
+   "n": 440,
+   "prop": 0.036682
+  },
+  {
+   "grupo": "outros 18",
+   "pt": "Gastrointestinal haemorrhage",
+   "n": 440,
+   "prop": 0.036682
+  },
+  {
+   "grupo": "outros 18",
+   "pt": "Cerebrovascular accident",
+   "n": 427,
+   "prop": 0.0355982
+  },
+  {
+   "grupo": "outros 18",
+   "pt": "Haemorrhage",
+   "n": 403,
+   "prop": 0.0335973
+  },
+  {
+   "grupo": "outros 18",
+   "pt": "Off label use",
+   "n": 367,
+   "prop": 0.0305961
+  },
+  {
+   "grupo": "outros 18",
+   "pt": "Hospitalisation",
+   "n": 353,
+   "prop": 0.0294289
+  },
+  {
+   "grupo": "outros 18",
+   "pt": "Dizziness",
+   "n": 327,
+   "prop": 0.0272614
+  }
+ ],
+ "nota": "Trimestre de primeira aparicao do caso (init_fda_dt). Anotacoes so a partir dos dados; eventos externos nao entram sem fonte conferida."
+}
