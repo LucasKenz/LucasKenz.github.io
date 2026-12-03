@@ -1,0 +1,53 @@
+{
+ "congelado_em": "2026-12-03",
+ "saidas": {
+  "meta.json": {
+   "sha256": "ab00d82555acda7f171b7daea55329a0ee3df19b850f0b5e8209b4ba0e01e123",
+   "bytes": 6442,
+   "gzip_bytes": 1928
+  },
+  "auditoria.json": {
+   "sha256": "e8d52e54c31e07d4e2402a74284473f7aa5c4ca66d95ee668d0512705a80eb9b",
+   "bytes": 29347,
+   "gzip_bytes": 4169
+  },
+  "funil.json": {
+   "sha256": "2124e00009610a92771c95d87a13875cdc24662530f7d0b49e5c2708e32c3b12",
+   "bytes": 8869,
+   "gzip_bytes": 1328
+  },
+  "calendario.json": {
+   "sha256": "22e4da3ce1b8d33b26d37a7b50d8ae68ae6f0fc3ab0281f698da247d4b642333",
+   "bytes": 336703,
+   "gzip_bytes": 36405
+  },
+  "resultados.json": {
+   "sha256": "8ad90437bfa68a07fd77a1fc70c108e59a179a4da9d92cc10790af84f09ee7e6",
+   "bytes": 19747,
+   "gzip_bytes": 3504
+  }
+ },
+ "fontes": {
+  "analise/manifesto_download.json": "414258ddd48881738a3945455cb2d01a9fe0961e45c28844d3439dd3ad034990",
+  "analise/referencias/campanhas_influenza.csv": "419452666ff39db2c7e0ffd8c8393ebd3008874f38fcdcc003da373be8a03238",
+  "analise/referencias/campanhas_calendario.csv": "38372c26f425a0ca0549a495c7c3813c3b0fc81762a791642343742e6fc42924",
+  "analise/resultados/temporadas.csv": "2e9d8015aa17e4918e35c67a6d4fae260c0fcb1f1649770b671c76703c682fc8",
+  "analise/auditoria/volume.csv": "3a60edbeb9f5c06ea20e3d03f70d1934625ca73e8f6c24400604ced093095b2b",
+  "analise/auditoria/testagem.csv": "3e7a66de7b3df8cbb3fbcc1fcd873af6c4446ac652f0b9eff4897eed0ee0e501",
+  "analise/auditoria/vacina_ano.csv": "298aedffdc0aaf017413b7d19dabfac17486c69441ca23ba4120e8fee1f03a45",
+  "analise/auditoria/vacina_faixa.csv": "c2f4d8d983501262676ad284e219cd6402ee41caa352d724116841c0ed050ea4",
+  "analise/auditoria/vacina_mes.csv": "5b1690e06dfe21fe96fb8b8ef0f002f59e3c19762907e7e1bda514d6c6fce30e",
+  "analise/auditoria/outros_campos.csv": "bb3883df2f225995d6e16c94816f4bd4e88c96b21a01f8bb66c83f266bbd4486",
+  "analise/auditoria/datas_dose.csv": "7cfd10a9bcfd473e3eed5e371e5c5dc1665cf862c38c197f1421b35bb1be8812",
+  "analise/resultados/funil_final.csv": "a92fe9b216c4152e0ade71ca9acf92d7418251a4d07c773703d32ff7f823102d",
+  "analise/resultados/exposicao_categorias.csv": "5b455c50202d0842e6d9d4b86be4eacc27012338bef943eed83f905eaffa1f7b",
+  "analise/resultados/calendario_serie_semanal.csv": "265d28ba0c9b7cbbd74adf748575bb1c9efcd7a1a00917f6c0da3c1576dccea3",
+  "analise/resultados/calendario_ondas.csv": "173022918830d1e89da71eecf56b6032015de36747dbddcebc59c2461d1aaa1d",
+  "analise/resultados/calendario_h5.csv": "b7aff187041f09b724e45b9d2f200e2351b98e072d18ff93f5cbb88ae302e891",
+  "analise/resultados/calendario_campanhas.csv": "709c516e1f4cbae8520a982fefd910c68ee4a5a7c6c7e7ee85e0cc75af519654",
+  "analise/resultados/ev_estimativas.csv": "1bb31257a743088975fd08ed2c7c27f7215b4a168ae861cc9f6d753562b3ff2f",
+  "analise/resultados/ev_resumo.csv": "cbbf4ed029d735846d2fb6311a13e1b71c06b957ba5eb6a88b47416f6d55941a",
+  "analise/resultados/h2_interacao.csv": "4371a8a170b3e1d162e3898e1a22834a131e883845bf50b30bf25c432917724e"
+ },
+ "supressao_complementar_semanas": 48
+}

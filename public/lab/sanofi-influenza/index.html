@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A vacina chega antes do vírus? · Gripe e hospitalizações no Brasil</title>
+  <meta name="description" content="Efetividade da vacina contra influenza na hospitalização (desenho teste-negativo) e calendário da gripe por região, com dados públicos do SIVEP-Gripe, 2022 a 2026." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="A vacina chega antes do vírus?" />
+  <meta property="og:description" content="Vacinação contra a gripe e hospitalizações por influenza no Brasil, com dados públicos do SIVEP-Gripe." />
+  <meta property="og:url" content="https://lucaskenz.github.io/lab/sanofi-influenza/" />
+  <meta property="og:image" content="https://lucaskenz.github.io/lab/sanofi-influenza/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23257de0' stroke-width='3'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="/lab/sanofi-influenza/assets/index-rTMPcy_y.js"></script>
+  <link rel="stylesheet" crossorigin href="/lab/sanofi-influenza/assets/index-jVThw_-r.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <aside class="aviso-topo" aria-label="Avisos">
+    <p><span data-v="aviso_1">Projeto independente de portfólio, com dados públicos. Sem vínculo, patrocínio ou aprovação da Sanofi ou do Ministério da Saúde.</span>
+      <span data-v="aviso_2">Conteúdo educacional. Não substitui orientação médica; siga o calendário oficial de vacinação.</span></p>
+  </aside>
+
+  <nav class="sumario" aria-label="Capítulos">
+    <ol>
+      <li><a href="#abertura">Abertura</a></li>
+      <li><a href="#contexto">Contexto</a></li>
+      <li><a href="#hipoteses">Hipóteses</a></li>
+      <li><a href="#dados">Dados</a></li>
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#exploracao">Exploração</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#calendario">Calendário</a></li>
+      <li><a href="#conclusao">Conclusão</a></li>
+      <li><a href="#limitacoes">Limitações</a></li>
+    </ol>
+  </nav>
+  <noscript><p class="aviso-topo">Os gráficos e os números deste site são carregados por JavaScript. Ative-o para vê-los.</p></noscript>
+
+  <main id="conteudo">
+    <!-- 1. ABERTURA -->
+    <section id="abertura" class="capitulo abertura" aria-labelledby="t-abertura">
+      <div class="cab">
+        <p class="sobretitulo">Capítulo 1 · SIVEP-Gripe · dados públicos · 2022–2026</p>
+        <h1 id="t-abertura">A vacina chega antes do vírus?</h1>
+        <p class="lide">Vacinação contra a gripe e hospitalizações por influenza no Brasil, 2022 a 2026, com dados
+          públicos do SIVEP-Gripe.</p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-fig" aria-describedby="abertura-resumo">
+          <div class="relogio-caixa" id="relogio-abertura"></div>
+          <div class="legenda" id="legenda-abertura" aria-hidden="true"></div>
+          <div class="legenda" id="legenda-pos-abertura" aria-hidden="true"></div>
+          <p class="resumo" id="abertura-resumo"></p>
+          <details class="tabela-alt"><summary>Ver tabela</summary><div id="tabela-abertura"></div></details>
+        </figure>
+        <div class="scrolly-passos">
+          <div class="passo" data-passo="0"><p>Todo ano a gripe dá uma volta no calendário. Este relógio tem 52 semanas.
+            A faixa colorida é a onda de influenza entre pessoas hospitalizadas com síndrome respiratória aguda grave
+            (SRAG) em cada região. Em 2025 o pico veio entre a semana <span data-v="pico_co_2025"></span> (Centro-Oeste)
+            e a semana <span data-v="pico_ne_2025"></span> (Nordeste e Sul).</p></div>
+          <div class="passo" data-passo="1"><p>O traço escuro marca o início oficial da campanha de vacinação. Fora do
+            Norte, em 2025, ela começou em <span data-v="camp_2025"></span>. A vacina leva cerca de duas semanas para
+            proteger: chegar ao braço antes do vírus não basta, tem de chegar com folga.</p></div>
+          <div class="passo" data-passo="2"><p>No Nordeste o vírus costuma chegar primeiro. Em 2026 o pico veio na semana
+            <span data-v="ne_pico_2026"></span>, <span data-v="ne_dias_2026"></span> dias antes do início da campanha, e
+            <span data-v="ne_pct_2026"></span>% dos casos da onda aconteceram antes desse dia.</p></div>
+          <div class="passo" data-passo="3"><p>E quem se vacina fica mais protegido de ser internado por gripe? Entre
+            <span data-v="n_modelo"></span> pessoas hospitalizadas e testadas em 2025 e 2026, a vacinação da campanha
+            esteve associada a uma chance <strong><span data-v="ev"></span>% menor</strong> de a internação ser por
+            influenza.</p></div>
+        </div>
+      </div>
+      <div class="controles controles-abertura">
+        <span class="rotulo-controle" id="rot-temp-abertura">Temporada no relógio:</span>
+        <div role="group" aria-labelledby="rot-temp-abertura" id="temp-abertura"></div>
+      </div>
+    </section>
+
+    <!-- 2. CONTEXTO -->
+    <section id="contexto" class="capitulo" aria-labelledby="t-contexto">
+      <p class="num-cap">Capítulo 2</p>
+      <h2 id="t-contexto">Contexto</h2>
+
+      <h3>O que é SRAG</h3>
+      <p>Síndrome respiratória aguda grave é um quadro gripal com falta de ar, desconforto respiratório, pressão
+        persistente no peito, saturação de oxigênio abaixo de 95% ou lábios e rosto azulados. Todo caso de SRAG
+        hospitalizado, e todo óbito por SRAG, deve ser notificado no SIVEP-Gripe, o sistema nacional de vigilância do
+        Ministério da Saúde. A ficha registra, entre outras coisas, a data dos primeiros sintomas, a idade, as
+        comorbidades, o resultado do exame (RT-PCR) para cada vírus e se a pessoa tomou a vacina da gripe na última
+        campanha, com a data da dose.</p>
+
+      <h3>Quem adoece de forma grave</h3>
+      <p>A influenza grave pesa mais nas duas pontas da vida e em quem tem doença crônica. Um estudo de coorte com o
+        SIVEP-Gripe de 2024 (Sardinha et al., 2026) encontrou que a mortalidade entre hospitalizados por influenza
+        depende sobretudo da idade, das comorbidades e da gravidade na chegada ao hospital. Por isso a campanha começa
+        pelos grupos prioritários: crianças pequenas, idosos, gestantes e pessoas com comorbidades.</p>
+
+      <h3>O que é efetividade da vacina</h3>
+      <p>Eficácia é o que um ensaio clínico mede, com sorteio e acompanhamento controlado. Efetividade é o que a vacina
+        faz no mundo real, com gente de todas as idades, vacinada em datas diferentes, contra o vírus que de fato
+        circulou naquele ano. Uma efetividade de 30% contra hospitalização quer dizer que, entre vacinados, a chance de
+        ser internado por gripe foi 30% menor do que seria sem a vacina. Não quer dizer que 30% dos vacinados ficaram
+        protegidos e 70% não.</p>
+
+      <h3>Por que 2025 foi um ano de decisões</h3>
+      <p>Duas decisões do Ministério da Saúde, em 2025, giraram em torno das mesmas perguntas: quanto a vacina protege
+        os mais velhos contra a hospitalização e quando a proteção precisa estar no lugar.</p>
+      <ul>
+        <li><strong>Vacina de alta dose para 80 anos ou mais: não incorporada ao SUS</strong> (Portaria SECTICS/MS nº 37,
+          de 27/05/2025). O pedido foi da Sanofi Medley; a Conitec recomendou a não incorporação, por unanimidade, em
+          fevereiro de 2025 (Relatório de Recomendação nº 973).</li>
+        <li><strong>Nirsevimabe: incorporado ao SUS</strong> (Portaria SECTICS/MS nº 15, de 28/02/2025), para prevenir
+          infecção respiratória baixa pelo vírus sincicial respiratório (VSR) em bebês prematuros (menos de 37 semanas)
+          e crianças com menos de 2 anos com comorbidades. O nirsevimabe é um anticorpo monoclonal, não uma vacina, e
+          protege por uma temporada: a data de aplicação importa.</li>
+      </ul>
+
+      <figure class="linha-tempo" aria-labelledby="t-linha-tempo">
+        <figcaption id="t-linha-tempo" class="fig-titulo">Campanhas e decisões, 2024–2026</figcaption>
+        <ol>
+          <li><span class="quando" data-v="camp_n_2025"></span><span>Campanha da temporada 2025 começa no Norte, no segundo semestre do ano anterior.</span></li>
+          <li class="destaque"><span class="quando">28/02/2025</span><span>Portaria SECTICS/MS nº 15: nirsevimabe incorporado ao SUS.</span></li>
+          <li><span class="quando" data-v="camp_2025"></span><span>Campanha de 2025 começa nas regiões Nordeste, Centro-Oeste, Sudeste e Sul.</span></li>
+          <li class="destaque"><span class="quando">27/05/2025</span><span>Portaria SECTICS/MS nº 37: vacina de alta dose para 80+ não incorporada.</span></li>
+          <li><span class="quando" data-v="camp_n_2026"></span><span>Campanha da temporada 2026 começa no Norte.</span></li>
+          <li><span class="quando" data-v="camp_2026"></span><span>Campanha de 2026 começa nas outras quatro regiões.</span></li>
+        </ol>
+      </figure>
+
+      <p>Este site não avalia nenhum produto. A base pública não registra o tipo nem o fabricante da vacina da gripe. O
+        que ela permite é medir a proteção da vacinação da campanha, em geral, por idade, e olhar o calendário do vírus
+        em cada região.</p>
+    </section>
+
+    <!-- 3. HIPÓTESES -->
+    <section id="hipoteses" class="capitulo" aria-labelledby="t-hipoteses">
+      <p class="num-cap">Capítulo 3</p>
+      <h2 id="t-hipoteses">Objetivo, pergunta e hipóteses</h2>
+      <h3>Objetivo</h3>
+      <p>Estimar quanto a vacina da campanha protegeu contra hospitalização por influenza confirmada no Brasil e
+        descrever, por região, se a campanha começa antes ou depois da onda do vírus.</p>
+      <h3>Pergunta</h3>
+      <blockquote class="pergunta">Entre pessoas hospitalizadas com SRAG e testadas para influenza no Brasil nas
+        temporadas 2025 e 2026, quem estava vacinado na campanha do ano teve menor chance de ter influenza confirmada?
+        Essa proteção muda com a idade? E a campanha chega antes ou depois do vírus em cada região?</blockquote>
+      <p>O plano original era 2022 a 2025. A auditoria mostrou que, em 2022 e 2023, o campo de vacinação estava
+        ignorado ou vazio em <span data-v="vac_ign_min_2223"></span>% a <span data-v="vac_ign_max_2223"></span>% dos
+        testados de cada faixa etária, acima do limite de 50% fixado antes de olhar os resultados. Por isso o modelo usa
+        2025 e 2026; a temporada 2024 (de junho a dezembro) entra como sensibilidade; e 2022 e 2023 ficam só no
+        calendário do vírus, que não depende do campo de vacinação.</p>
+
+      <h3>Hipóteses</h3>
+      <div class="cartoes-h">
+        <article class="cartao-h"><h4><span class="hid">H1</span>Proteção maior que zero</h4>
+          <p>A efetividade ajustada é maior que zero.</p>
+          <p class="refuta"><strong>O que a refutaria:</strong> um IC 95% que inclua zero ou fique abaixo dele.</p>
+          <p class="selo"><span class="badge" data-veredito="h1"></span></p></article>
+        <article class="cartao-h"><h4><span class="hid">H2</span>Menor nos 80+</h4>
+          <p>A efetividade é menor em 80+ do que em 60–79 (imunossenescência).</p>
+          <p class="refuta"><strong>O que a refutaria:</strong> efetividade igual ou maior em 80+, ou uma diferença que não se separa do acaso.</p>
+          <p class="selo"><span class="badge" data-veredito="h2"></span></p></article>
+        <article class="cartao-h apagado"><h4><span class="hid">H3</span>Tempo desde a dose</h4>
+          <p>A proteção cai com o tempo desde a dose.</p>
+          <p class="selo"><span class="badge neutro"><span aria-hidden="true">–</span>Fora do escopo desta versão</span></p></article>
+        <article class="cartao-h apagado"><h4><span class="hid">H4</span>Subtipo e temporada</h4>
+          <p>A efetividade varia por subtipo e temporada.</p>
+          <p class="selo"><span class="badge neutro"><span aria-hidden="true">–</span>Fora do escopo desta versão</span></p></article>
+        <article class="cartao-h"><h4><span class="hid">H5</span>Calendário do Norte</h4>
+          <p>No Norte o pico vem antes do resto do país, e uma parte maior dos casos acontece antes ou logo depois do início da campanha.</p>
+          <p class="refuta"><strong>O que a refutaria:</strong> pico do Norte junto ou depois das outras regiões; poucos casos antes da campanha.</p>
+          <p class="selo"><span class="badge" data-veredito="h5"></span></p></article>
+        <article class="cartao-h apagado"><h4><span class="hid">H6</span>VSR em menores de 2 anos</h4>
+          <p>A temporada de VSR em menores de 2 anos varia por região.</p>
+          <p class="selo"><span class="badge neutro"><span aria-hidden="true">–</span>Fora do escopo desta versão</span></p></article>
+      </div>
+    </section>
+
+    <!-- 4. DADOS -->
+    <section id="dados" class="capitulo" aria-labelledby="t-dados">
+      <p class="num-cap">Capítulo 4</p>
+      <h2 id="t-dados">Os dados</h2>
+      <h3>Anatomia de uma ficha</h3>
+      <p>O SIVEP-Gripe é publicado como um arquivo por ano no Portal de Dados Abertos do SUS. Os arquivos somam cerca de
+        5 GB; só o de 2025 tem <span data-v="reg_2025"></span> notificações. A auditoria foi feita em SQL (DuckDB)
+        direto nos CSVs, sem carregar tudo na memória.</p>
+
+      <figure class="grafico" aria-labelledby="t-ficha">
+        <figcaption id="t-ficha" class="fig-titulo">Campos usados e preenchimento, 2025</figcaption>
+        <div id="ficha"></div>
+        <p class="resumo">Entre os testados para influenza em 2025, o campo <code>VACINA</code> veio com sim ou não em
+          <span data-v="vacina_simnao_2025"></span>% e o campo de fator de risco em <span data-v="fator_risc_2025"></span>%;
+          <span data-v="testado_2025"></span>% das notificações tiveram RT-PCR com resultado definido para influenza.
+          Sexo e UF de residência: <span data-v="sexo_2025"></span>%. <code>PCR_SARS2</code> (resultado para SARS-CoV-2)
+          é usado na sensibilidade sem controles com COVID-19.</p>
+      </figure>
+
+      <h3>O campo que mudou o plano</h3>
+      <p>O campo <code>VACINA</code> (vacinado contra gripe na última campanha) mudou de qualidade no meio de 2024. Entre
+        os testados de cada faixa etária, a parcela com o campo ignorado ou vazio foi:</p>
+      <ul>
+        <li>2022 e 2023: <span data-v="vac_ign_min_2223"></span>% a <span data-v="vac_ign_max_2223"></span>%</li>
+        <li>2024: <span data-v="vac_ign_min_24"></span>% a <span data-v="vac_ign_max_24"></span>%</li>
+        <li>2025: <span data-v="vac_ign_min_25"></span>% a <span data-v="vac_ign_max_25"></span>%</li>
+        <li>2026: <span data-v="vac_ign_min_26"></span>% a <span data-v="vac_ign_max_26"></span>%</li>
+      </ul>
+      <figure class="grafico" aria-labelledby="t-vfaixa">
+        <figcaption id="t-vfaixa" class="fig-titulo">Campo <code>VACINA</code> ignorado ou vazio entre os testados, por faixa e ano</figcaption>
+        <div class="legenda" id="legenda-vfaixa" aria-hidden="true"></div>
+        <div class="plot" id="g-vfaixa"></div>
+        <p class="resumo">Nas quatro faixas de análise, o campo ficou acima do limite de 50% em 2022 e 2023 e abaixo dele
+          de 2024 em diante.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div id="tb-vfaixa"></div></details>
+      </figure>
+      <p>A virada é visível mês a mês: de janeiro a maio de 2024 o campo vinha ignorado ou vazio em
+        <span data-v="mes24_min"></span>% a <span data-v="mes24_max"></span>% dos testados; em junho, em
+        <span data-v="mes24_jun"></span>%. Uma hipótese é a integração do registro com a base nacional de vacinação, mas
+        não achei documento que confirme. Por isso a sensibilidade de 2024 só usa notificações a partir de junho.</p>
+      <figure class="grafico" aria-labelledby="t-vmes">
+        <figcaption id="t-vmes" class="fig-titulo">Campo <code>VACINA</code> ignorado ou vazio por mês de notificação, 2024</figcaption>
+        <div class="plot" id="g-vmes"></div>
+        <p class="resumo">De janeiro a maio de 2024, entre <span data-v="mes24_min"></span>% e <span data-v="mes24_max"></span>%;
+          em junho, <span data-v="mes24_jun"></span>%. A linha tracejada marca 50%.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div id="tb-vmes"></div></details>
+      </figure>
+      <p>A base não tem campo de tipo nem de fabricante da vacina da gripe. Os campos de fabricante e lote que existem
+        são da vacina contra COVID-19.</p>
+
+      <h3>O funil</h3>
+      <p>Da notificação ao modelo, cada passo exclui alguém, e a soma fecha. Temporada 2025:</p>
+      <ol class="funil-texto">
+        <li><span data-v="f25_0"></span> notificações de SRAG com sintomas na temporada e UF de residência conhecida;</li>
+        <li><span data-v="f25_1"></span> com 6 meses de idade ou mais (idade mínima para a vacina);</li>
+        <li><span data-v="f25_2"></span> com RT-PCR com resultado definido para influenza;</li>
+        <li><span data-v="f25_5"></span> com situação vacinal definida (vacinado há 14 dias ou mais, ou não vacinado);</li>
+        <li><span data-v="f25_6"></span> com sexo informado;</li>
+        <li><span data-v="f25_7"></span> com sintomas numa semana de circulação de influenza na sua região;</li>
+        <li><span data-v="f25_8"></span> nas faixas de análise: <strong><span data-v="f25_casos"></span> casos</strong>
+          (influenza positiva) e <strong><span data-v="f25_controles"></span> controles</strong> (influenza negativa).</li>
+      </ol>
+      <p>Na temporada 2026 o mesmo funil vai de <span data-v="f26_0"></span> notificações a <span data-v="f26_8"></span>
+        pessoas: <span data-v="f26_casos"></span> casos e <span data-v="f26_controles"></span> controles. Somando as duas
+        temporadas, o modelo principal tem <strong><span data-v="n_casos"></span> casos e
+        <span data-v="n_controles"></span> controles</strong>.</p>
+
+      <figure class="grafico" aria-labelledby="t-funil">
+        <figcaption id="t-funil" class="fig-titulo">Funil de seleção</figcaption>
+        <div class="controles"><span class="rotulo-controle" id="rot-temp-funil">Temporada:</span>
+          <div role="group" aria-labelledby="rot-temp-funil" id="temp-funil"></div></div>
+        <div class="plot" id="g-funil"></div>
+        <p class="resumo" id="resumo-funil" aria-live="polite"></p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div id="tb-funil"></div></details>
+      </figure>
+      <p>Quem sai no passo da vacinação: quem tomou a dose há menos de 14 dias (a proteção ainda não se formou), quem
+        tomou depois de começar os sintomas, quem foi marcado como vacinado sem data da dose, quem tinha dose de uma
+        campanha anterior marcada como "vacinado", registros contraditórios e ignorados.</p>
+
+      <details class="tecnico"><summary>Para quem quer o detalhe</summary>
+        <ul>
+          <li>Temporada pela campanha, não pelo ano do arquivo. Fora do Norte, a temporada vai do início oficial da
+            campanha até 31/01 do ano seguinte (em fevereiro o campo <code>VACINA</code> passa a se referir à campanha
+            nova). No Norte, que desde 2024 tem campanha própria no segundo semestre do ano anterior, a temporada vai até
+            a véspera da campanha seguinte.</li>
+          <li>Dose conta como da campanha se foi dada até <span data-v="tol_dose"></span> dias antes do início oficial
+            (as doses sobem duas a três semanas antes do dia oficial, e o documento de 2025 permite começar ao receber as
+            doses).</li>
+          <li>Corte de atraso de notificação: sintomas até <span data-v="corte_atraso"></span>. Depois disso, a parcela
+            de SRAG com RT-PCR definido em 2026 cai abaixo de 95% da mesma semana de 2025.</li>
+          <li>Semana de circulação: positividade para influenza de 5% ou mais na média de 3 semanas, com pelo menos 30
+            testados na janela, por região de residência.</li>
+          <li>Regras de data cobertas por testes automatizados (<code>pytest</code>), que rodam o mesmo SQL sobre
+            registros sintéticos.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 5. MÉTODO -->
+    <section id="metodo" class="capitulo" aria-labelledby="t-metodo">
+      <p class="num-cap">Capítulo 5</p>
+      <h2 id="t-metodo">O método, explicado</h2>
+      <h3>A ideia em 30 segundos</h3>
+      <p>Pegue só quem já foi internado com quadro respiratório grave e fez o exame. Quem deu positivo para influenza é
+        <strong>caso</strong>; quem deu negativo é <strong>controle</strong>. Os dois grupos adoeceram, procuraram o
+        hospital e foram testados. Se a vacina protege, os vacinados vão aparecer menos entre os casos do que entre os
+        controles. Esse é o desenho <strong>teste-negativo</strong>, usado pelas redes de vigilância de vacina da gripe
+        no mundo.</p>
+
+      <figure class="grafico central" aria-labelledby="t-anim">
+        <figcaption id="t-anim" class="fig-titulo">O teste-negativo, passo a passo <span class="etiqueta">ilustração</span></figcaption>
+        <div class="controles"><span class="rotulo-controle" id="rot-fase">Passo:</span>
+          <div role="group" aria-labelledby="rot-fase" id="fases"></div></div>
+        <div class="legenda" id="legenda-metodo" aria-hidden="true"></div>
+        <div class="metodo-grade">
+          <div id="g-metodo" class="plot"></div>
+          <div class="dois-por-dois">
+            <table class="t22" aria-describedby="metodo-resumo">
+              <caption>Tabela 2×2 (números reais, 2025 + 2026)</caption>
+              <thead><tr><th scope="col"><span class="so-leitor">Resultado do teste</span></th><th scope="col" class="num">Vacinados (≥ 14 dias)</th><th scope="col" class="num">Não vacinados</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Casos (influenza +)</th><td class="num" data-fase-min="2"><span data-v="casos_vac"></span></td><td class="num" data-fase-min="2"><span data-v="casos_nao_vac"></span></td></tr>
+                <tr><th scope="row">Controles (influenza −)</th><td class="num" data-fase-min="2"><span data-v="controles_vac"></span></td><td class="num" data-fase-min="2"><span data-v="controles_nao_vac"></span></td></tr>
+              </tbody>
+            </table>
+            <p data-fase-min="3">Chance de estar vacinado: <span data-v="chance_casos"></span> entre os casos e
+              <span data-v="chance_controles"></span> entre os controles.</p>
+            <p data-fase-min="3" class="destaque-or">OR = <span data-v="chance_casos"></span> ÷ <span data-v="chance_controles"></span>
+              = <strong><span data-v="or_bruto"></span></strong><br>EV bruta = (1 − OR) × 100 = <strong><span data-v="ev_bruta"></span>%</strong></p>
+          </div>
+        </div>
+        <p class="resumo" id="metodo-resumo">Entre <span data-v="n_casos"></span> casos, <span data-v="casos_vac"></span>
+          estavam vacinados; entre <span data-v="n_controles"></span> controles, <span data-v="controles_vac"></span>. Os
+          pontos são ilustrativos (1 ponto ≈ 500 pessoas).</p>
+      </figure>
+
+      <h3>A tabela 2×2</h3>
+      <p>Entre os casos, <span data-v="pct_vac_casos"></span>% estavam vacinados. Entre os controles,
+        <span data-v="pct_vac_controles"></span>%. A chance de estar vacinado é <span data-v="chance_casos"></span> entre
+        os casos e <span data-v="chance_controles"></span> entre os controles. A razão entre as duas, a <strong>razão de
+        chances (OR)</strong>, é <span data-v="or_bruto"></span>. A efetividade é (1 − OR) × 100:
+        <strong><span data-v="ev_bruta"></span>%</strong> sem ajuste.</p>
+
+      <h3>Por que ajustar</h3>
+      <p>Esse <span data-v="ev_bruta"></span>% compara grupos diferentes. Vacinados tendem a ser mais velhos e a se
+        vacinar antes do pico, quando quase não há gripe circulando. Se a comparação não levar isso em conta, parte da
+        diferença vem da idade e da semana, não da vacina. O modelo compara pessoas da mesma idade, sexo, UF, semana e
+        comorbidades. Com o ajuste, a OR sobe para <span data-v="or_ajustado"></span> e a efetividade cai para
+        <strong><span data-v="ev"></span>%</strong>.</p>
+
+      <h3>O que o desenho supõe</h3>
+      <ol>
+        <li><strong>Casos e controles vêm da mesma população que procura o hospital.</strong> O teste-negativo foi
+          pensado para isso: quem se vacina mais também procura mais o médico, e isso vale para os dois grupos (Jackson
+          e Nelson, 2013).</li>
+        <li><strong>A vacina da gripe não muda a chance de ter outra infecção respiratória.</strong> Se mudasse, os
+          controles não representariam os vacinados da população. É por isso que controles com COVID-19 preocupam
+          (capítulo 7).</li>
+        <li><strong>O calendário está bem ajustado.</strong> Incluir semanas sem circulação de influenza ou não ajustar a
+          semana distorce a estimativa (Jackson e Nelson, 2013; Sullivan, Tchetgen Tchetgen e Cowling, 2016). Por isso o
+          modelo usa só semanas de circulação e ajusta a semana com uma curva suave.</li>
+        <li><strong>O teste não depende da vacina.</strong> Quem decide testar não deve testar mais ou menos por causa da
+          vacinação. Não dá para verificar isso na base.</li>
+      </ol>
+
+      <details class="tecnico"><summary>Para quem quer o detalhe</summary>
+        <ul>
+          <li>Modelo: regressão logística (GLM binomial, <code>statsmodels</code>):
+            <code>caso ~ vacinado + spline(idade, 5 gl) + sexo + UF + spline(semana, 10 gl) + temporada + 12 comorbidades</code>.
+            Fórmula exata: <code class="formula" id="formula-principal"></code></li>
+          <li>A semana é contada de forma contínua desde 31/12/2023, para que 2025 e 2026 não se misturem (a temporada
+            2026 do Norte começa em novembro de 2025).</li>
+          <li>UF com menos de 10 casos ou 10 controles no estrato é agrupada com as pequenas da mesma região.</li>
+          <li>Erro-padrão robusto (sanduíche HC1); IC 95% de Wald. EV = (1 − OR ajustada) × 100.</li>
+          <li>Exposição: <code>VACINA</code> = sim e dose da campanha <span data-v="janela"></span> dias ou mais antes
+            dos sintomas. Não vacinado: <code>VACINA</code> = não (ou dose de campanha anterior).</li>
+          <li>Estrato com menos de 30 vacinados entre casos ou entre controles seria marcado "impreciso". Nenhum ficou
+            abaixo disso.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 6. EXPLORAÇÃO -->
+    <section id="exploracao" class="capitulo" aria-labelledby="t-exploracao">
+      <p class="num-cap">Capítulo 6</p>
+      <h2 id="t-exploracao">Exploração: quando a gripe circula</h2>
+      <p>Nas hospitalizações por SRAG com RT-PCR, o número de casos de influenza confirmados no Brasil foi
+        <span data-v="flu_2022"></span> em 2022, <span data-v="flu_2023"></span> em 2023, <span data-v="flu_2024"></span>
+        em 2024 e <span data-v="flu_2025"></span> em 2025. Em 2026, até a semana <span data-v="se_max_2026"></span>, foram
+        <span data-v="flu_2026"></span>. Em 2025 a influenza A dominou: <span data-v="flu_a_2025"></span> casos de A
+        contra <span data-v="flu_b_2025"></span> de B.</p>
+      <figure class="grafico" aria-labelledby="t-anuais">
+        <figcaption id="t-anuais" class="fig-titulo">Casos de influenza entre SRAG, Brasil, por ano</figcaption>
+        <div class="legenda" id="legenda-anuais" aria-hidden="true"></div>
+        <div class="plot" id="g-anuais"></div>
+        <p class="resumo">Casos de influenza confirmados: <span data-v="flu_2022"></span> (2022),
+          <span data-v="flu_2023"></span> (2023), <span data-v="flu_2024"></span> (2024), <span data-v="flu_2025"></span>
+          (2025) e <span data-v="flu_2026"></span> (2026, até a SE <span data-v="se_max_2026"></span>).</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div id="tb-anuais"></div></details>
+      </figure>
+      <p>Para conferir a ordem de grandeza, o boletim do Ministério da Saúde sobre 2025 (extração de 16/02/2026) contou
+        26.666 SRAG por influenza A; aqui são <span data-v="flu_a_2025"></span>, cerca de <span data-v="boletim_dif"></span>%
+        a mais, com um banco baixado meses depois e ainda recebendo notificações.</p>
+      <p>Cada temporada tem a sua forma. Em 2025 as cinco regiões tiveram o pico entre abril e maio: Norte na semana
+        <span data-v="pico_n_2025"></span>, Nordeste na <span data-v="pico_ne_2025"></span>, Centro-Oeste na
+        <span data-v="pico_co_2025"></span>, Sudeste na <span data-v="pico_se_2025"></span> e Sul na
+        <span data-v="pico_s_2025"></span>. Em 2026 o Norte teve uma onda longa que começou em novembro de 2025, com pico
+        na semana <span data-v="n_pico_2026"></span>, e o Nordeste teve pico na semana <span data-v="ne_pico_2026"></span>,
+        bem antes das outras regiões.</p>
+      <figure class="grafico" aria-labelledby="t-calor">
+        <figcaption id="t-calor" class="fig-titulo">Positividade semanal para influenza: semana × ano</figcaption>
+        <div class="controles"><span class="rotulo-controle" id="rot-reg-calor">Região:</span>
+          <div role="group" aria-labelledby="rot-reg-calor" id="reg-calor"></div></div>
+        <div class="legenda" id="legenda-calor" aria-hidden="true"></div>
+        <div class="plot" id="g-calor"></div>
+        <p class="resumo" id="resumo-calor" aria-live="polite"></p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div id="tb-calor"></div></details>
+      </figure>
+      <figure class="grafico" aria-labelledby="t-comp">
+        <figcaption id="t-comp" class="fig-titulo">Casos e controles por faixa etária (modelo principal)</figcaption>
+        <div class="legenda" id="legenda-comp" aria-hidden="true"></div>
+        <div class="plot" id="g-comp"></div>
+        <p class="resumo">Crianças de 6 meses a 8 anos são o maior grupo, com <span data-v="fx1_casos"></span> casos e
+          <span data-v="fx1_controles"></span> controles; os 80+ somam <span data-v="fx4_casos"></span> casos e
+          <span data-v="fx4_controles"></span> controles.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div id="tb-comp"></div></details>
+      </figure>
+      <p class="nota">Positividade de SARS-CoV-2 e de VSR não foi exportada nesta versão: o mapa de calor é só de
+        influenza.</p>
+    </section>
+
+    <!-- 7. RESULTADOS -->
+    <section id="resultados" class="capitulo" aria-labelledby="t-resultados">
+      <p class="num-cap">Capítulo 7</p>
+      <h2 id="t-resultados">Resultados</h2>
+      <h3>A resposta principal</h3>
+      <div class="resposta">
+        <p class="rotulo">Efetividade ajustada contra hospitalização por influenza, 2025 e 2026</p>
+        <p class="numero-heroi"><span data-v="ev"></span>%</p>
+        <p class="frase">IC 95% <span data-v="ev_inf"></span> a <span data-v="ev_sup"></span> ·
+          <span data-v="n_casos"></span> casos e <span data-v="n_controles"></span> controles · sensibilidade mais
+          desfavorável: <span data-v="pior_ev"></span>% (<span data-v="pior_inf"></span> a <span data-v="pior_sup"></span>)</p>
+      </div>
+      <p>Em 2025 e 2026, entre <span data-v="n_casos"></span> casos e <span data-v="n_controles"></span> controles, a
+        vacinação da campanha esteve associada a uma chance <strong><span data-v="ev"></span>% menor</strong> de a
+        hospitalização ser por influenza (IC 95% <span data-v="ev_inf"></span> a <span data-v="ev_sup"></span>). O
+        intervalo fica inteiro acima de zero: <strong>H1 confirmada</strong>. A sensibilidade mais desfavorável dá
+        <span data-v="pior_ev"></span>% (<span data-v="pior_inf"></span> a <span data-v="pior_sup"></span>).</p>
+
+      <h3>Por idade</h3>
+      <figure class="grafico central" aria-labelledby="t-floresta">
+        <figcaption id="t-floresta" class="fig-titulo">Efetividade ajustada por faixa etária (IC 95%)</figcaption>
+        <div class="controles"><span class="rotulo-controle" id="rot-temp-fl">Temporada:</span>
+          <div role="group" aria-labelledby="rot-temp-fl" id="temp-floresta"></div></div>
+        <div class="plot" id="g-floresta"></div>
+        <p class="resumo" id="resumo-floresta" aria-live="polite"></p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div id="tb-floresta"></div></details>
+      </figure>
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Efetividade por faixa etária, principal">
+        <table>
+          <caption>Efetividade por faixa etária, 2025 + 2026</caption>
+          <thead><tr><th scope="col">Faixa</th><th scope="col" class="num">Casos</th><th scope="col" class="num">Controles</th><th scope="col" class="num">Efetividade (IC 95%)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">6 meses a 8 anos</th><td class="num" data-v="fx1_casos"></td><td class="num" data-v="fx1_controles"></td><td class="num"><span data-v="fx1_ev"></span>% (<span data-v="fx1_inf"></span> a <span data-v="fx1_sup"></span>)</td></tr>
+            <tr><th scope="row">9 a 59 anos com comorbidade</th><td class="num" data-v="fx2_casos"></td><td class="num" data-v="fx2_controles"></td><td class="num"><span data-v="fx2_ev"></span>% (<span data-v="fx2_inf"></span> a <span data-v="fx2_sup"></span>)</td></tr>
+            <tr><th scope="row">60 a 79 anos</th><td class="num" data-v="fx3_casos"></td><td class="num" data-v="fx3_controles"></td><td class="num"><span data-v="fx3_ev"></span>% (<span data-v="fx3_inf"></span> a <span data-v="fx3_sup"></span>)</td></tr>
+            <tr><th scope="row">80 anos ou mais</th><td class="num" data-v="fx4_casos"></td><td class="num" data-v="fx4_controles"></td><td class="num"><span data-v="fx4_ev"></span>% (<span data-v="fx4_inf"></span> a <span data-v="fx4_sup"></span>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A proteção estimada cai com a idade: é maior nas crianças e menor nos idosos. Os 80+ ficam abaixo dos 60–79 nas
+        estimativas pontuais, mas a diferença não se separa do acaso: no modelo com os dois grupos juntos, a razão entre
+        as OR de 80+ e de 60–79 é <span data-v="h2_razao"></span> (IC 95% <span data-v="h2_inf"></span> a
+        <span data-v="h2_sup"></span>; p = <span data-v="h2_p"></span>). Sem os controles com COVID-19,
+        <span data-v="h2_razao_sem_sars2"></span>. <strong>H2 inconclusiva</strong>: a direção é a esperada, mas os dados
+        não bastam para afirmar que a proteção é menor nos 80+ do que nos 60–79.</p>
+      <figure class="grafico" aria-labelledby="t-h2">
+        <figcaption id="t-h2" class="fig-titulo">H2: razão das OR, 80+ sobre 60–79 (1 = mesma proteção)</figcaption>
+        <div class="plot" id="g-h2"></div>
+        <p class="resumo">Razão das OR <span data-v="h2_razao"></span> (IC 95% <span data-v="h2_inf"></span> a
+          <span data-v="h2_sup"></span>), com <span data-v="h2_n"></span> pessoas de 60 anos ou mais. O intervalo cruza 1:
+          os dados não separam as duas faixas.</p>
+      </figure>
+
+      <h3>Por temporada</h3>
+      <p>A efetividade foi de <span data-v="t25_ev"></span>% (<span data-v="t25_inf"></span> a <span data-v="t25_sup"></span>)
+        em 2025 e de <span data-v="t26_ev"></span>% (<span data-v="t26_inf"></span> a <span data-v="t26_sup"></span>) em
+        2026. Nos 80+, foi de <span data-v="t25_80_ev"></span>% em 2025, com intervalo que cruza zero
+        (<span data-v="t25_80_inf"></span> a <span data-v="t25_80_sup"></span>), e de <span data-v="t26_80_ev"></span>%
+        (<span data-v="t26_80_inf"></span> a <span data-v="t26_80_sup"></span>) em 2026. Nos 60–79,
+        <span data-v="t25_6079"></span>% em 2025 e <span data-v="t26_6079"></span>% em 2026. Sem dados de subtipo nesta
+        versão não dá para dizer por que 2025 foi pior. A temporada 2026 ainda recebe notificações.</p>
+
+      <h3>Sensibilidades: o resultado se mantém?</h3>
+      <figure class="grafico" aria-labelledby="t-sens">
+        <figcaption id="t-sens" class="fig-titulo">Principal e sensibilidades, lado a lado</figcaption>
+        <div class="controles"><span class="rotulo-controle" id="rot-faixa-sens">Faixa etária:</span>
+          <div role="group" aria-labelledby="rot-faixa-sens" id="faixa-sens"></div></div>
+        <div class="legenda" id="legenda-sens" aria-hidden="true"></div>
+        <div class="plot" id="g-sens"></div>
+        <p class="resumo" id="resumo-sens" aria-live="polite"></p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div id="tb-sens"></div></details>
+      </figure>
+      <p>O viés que mais preocupa é o dos <strong>controles com COVID-19</strong>. Quem toma a vacina da gripe também
+        tende a tomar a da COVID-19. Se controles positivos para SARS-CoV-2 entram no grupo de comparação, os não
+        vacinados ficam super-representados entre os controles e a efetividade da vacina da gripe sai subestimada; numa
+        simulação, o viés foi pequeno quando SARS-CoV-2 era até 10% dos controles (Doll et al., 2022). Aqui, os
+        <span data-v="ctrl_sars2"></span> controles com SARS-CoV-2 eram <span data-v="ctrl_sars2_pct"></span>% do total.
+        Sem eles, a estimativa passa de <span data-v="ev"></span>% para <span data-v="s_sars2_ev"></span>%: praticamente
+        nada muda.</p>
+
+      <h3>Como isso se compara</h3>
+      <p>Redes de vigilância que usam o mesmo desenho em hospitais sentinela da América do Sul, incluindo o Brasil,
+        estimaram efetividades mais altas contra hospitalização: 34,5% na estimativa preliminar de 2024 em cinco países
+        (Zeno et al., 2024) e 49,7% na de 2025 em oito países do hemisfério sul (Russ et al., 2025). A estimativa daqui é
+        menor. Possíveis razões, nenhuma testada: a vacinação aqui é a registrada na ficha, não a verificada em carteira;
+        "não vacinado" inclui quem se vacinou em campanhas anteriores; a população é toda SRAG notificada, não só
+        hospitais sentinela; e o ajuste é diferente. As duas leituras concordam no essencial: a vacina reduz
+        hospitalização por gripe, mas longe de 100%.</p>
+      <p class="nota">E-value, imputação múltipla e cenário de erro de classificação: fora do escopo desta versão (ver
+        limitações).</p>
+
+      <details class="tecnico"><summary>Para quem quer o detalhe</summary>
+        <ul>
+          <li>Sem ajuste, a efetividade nas faixas fica entre <span data-v="bruta_faixa_min"></span>% e
+            <span data-v="bruta_faixa_max"></span>%; o ajuste por idade e semana é o que mais pesa.</li>
+          <li>A interação vacinado × 80+ foi estimada num modelo só com 60 anos ou mais (<span data-v="h2_n"></span>
+            pessoas).</li>
+          <li>O modelo principal convergiu, com <span data-v="n_param"></span> parâmetros.</li>
+          <li>Uma checagem extra de especificação (calendário por região × mês no lugar da curva comum) não tem rodada
+            válida e não foi usada.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 8. CALENDÁRIO -->
+    <section id="calendario" class="capitulo" aria-labelledby="t-calendario">
+      <p class="num-cap">Capítulo 8</p>
+      <h2 id="t-calendario">Calendário: a vacina chega antes do vírus?</h2>
+      <p>A hipótese era que o Norte tem o pico de gripe antes do resto do país. Os dados dizem outra coisa.</p>
+      <p><strong>O Norte não vem antes, e agora vacina antes.</strong> Em 2023, 2024 e 2025 o pico do Norte veio em abril
+        e maio, junto com Centro-Oeste, Sudeste e Sul. Só em 2026 ele veio antes (semana <span data-v="n_pico_2026"></span>).
+        Desde 2024 o Norte tem campanha própria no segundo semestre do ano anterior, e <span data-v="n_pct_antes_2024"></span>%
+        dos casos da onda principal aconteceu antes dela em 2024, 2025 e 2026. Em 2023, com a campanha nacional única de
+        abril, <span data-v="n_pct_2023"></span>% dos casos do Norte vieram antes do início. O custo da antecipação é
+        outro: em 2024 o pico chegou <span data-v="n_dias_2024"></span> dias depois do início da campanha, e em 2025,
+        <span data-v="n_dias_2025"></span> dias depois. Se a proteção cai com o tempo (H3, fora do escopo), isso importa.</p>
+
+      <figure class="grafico central" aria-labelledby="t-rel2">
+        <figcaption id="t-rel2" class="fig-titulo">Relógio da temporada por região, com o IC do pico</figcaption>
+        <div class="controles"><span class="rotulo-controle" id="rot-temp-cal">Temporada:</span>
+          <div role="group" aria-labelledby="rot-temp-cal" id="temp-cal"></div>
+          <span class="rotulo-controle" id="rot-reg-cal">Destacar região:</span>
+          <div role="group" aria-labelledby="rot-reg-cal" id="reg-cal"></div></div>
+        <div class="cal-grade">
+          <div class="relogio-caixa" id="relogio-cal"></div>
+          <div>
+            <p class="fig-sub">Casos da onda principal antes do início da campanha (escuro) e antes de 4 semanas após o início (claro)</p>
+            <div class="plot" id="g-antes"></div>
+          </div>
+        </div>
+        <div class="legenda" id="legenda-cal" aria-hidden="true"></div>
+        <div class="legenda" id="legenda-pos-cal" aria-hidden="true"></div>
+        <p class="resumo" id="resumo-cal" aria-live="polite"></p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div id="tb-cal"></div></details>
+      </figure>
+
+      <p><strong>Quem recebe a vacina depois do vírus é o Nordeste.</strong></p>
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Nordeste: pico e campanha por temporada">
+        <table>
+          <caption>Nordeste: onda principal e campanha</caption>
+          <thead><tr><th scope="col">Temporada</th><th scope="col" class="num">Pico (semana)</th><th scope="col" class="num">Início da campanha até o pico</th><th scope="col" class="num">Casos da onda antes do início</th><th scope="col" class="num">Antes de 4 semanas após o início</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2023</th><td class="num" data-v="ne_pico_2023"></td><td class="num"><span data-v="ne_dias_abs_2023"></span> dias <span data-v="ne_dias_rel_2023"></span></td><td class="num"><span data-v="ne_pct_2023"></span>%</td><td class="num"><span data-v="ne_pct4_2023"></span>%</td></tr>
+            <tr><th scope="row">2024</th><td class="num" data-v="ne_pico_2024"></td><td class="num"><span data-v="ne_dias_abs_2024"></span> dias <span data-v="ne_dias_rel_2024"></span></td><td class="num"><span data-v="ne_pct_2024"></span>%</td><td class="num"><span data-v="ne_pct4_2024"></span>%</td></tr>
+            <tr><th scope="row">2025</th><td class="num" data-v="ne_pico_2025"></td><td class="num"><span data-v="ne_dias_abs_2025"></span> dias <span data-v="ne_dias_rel_2025"></span></td><td class="num"><span data-v="ne_pct_2025"></span>%</td><td class="num"><span data-v="ne_pct4_2025"></span>%</td></tr>
+            <tr><th scope="row">2026</th><td class="num" data-v="ne_pico_2026"></td><td class="num"><span data-v="ne_dias_abs_2026"></span> dias <span data-v="ne_dias_rel_2026"></span></td><td class="num"><span data-v="ne_pct_2026"></span>%</td><td class="num"><span data-v="ne_pct4_2026"></span>%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Em três das quatro temporadas, mais de um terço dos casos da onda no Nordeste veio antes do primeiro dia da
+        campanha, e quase todos antes de a vacina ter tido tempo de proteger quem se vacinou no início. 2025 foi a
+        exceção. Nas outras regiões fora do Norte, a parcela antes da campanha ficou entre <span data-v="outras_min"></span>%
+        e <span data-v="outras_max"></span>%.</p>
+      <p><strong>H5: refutada como formulada, com um achado diferente.</strong> Isto é descritivo: mostra quando o vírus e
+        a campanha chegaram, não quantas internações uma campanha mais cedo evitaria.</p>
+      <p class="nota">Uma nota de leitura: no Sul, a onda de 2026 começou em outubro de 2025, emendada na anterior; por
+        isso <span data-v="sul_2026_pct"></span>% dos casos dessa onda aparecem como "antes da campanha".</p>
+      <p class="nota">Bloco VSR em menores de 2 anos (H6): fora do escopo desta versão.</p>
+
+      <details class="tecnico"><summary>Para quem quer o detalhe</summary>
+        <ul>
+          <li>Onda = 3 ou mais semanas seguidas de circulação (positividade suavizada de 5% ou mais). Pico = a semana com
+            a maior média móvel de 3 semanas de casos. A onda vai para a temporada do ano do pico; a principal é a de mais
+            casos.</li>
+          <li>IC do pico por bootstrap (2.000 reamostragens dos casos da onda). Ele mede só o ruído de amostragem, não
+            atraso de notificação nem mudança de testagem.</li>
+          <li>"Antes da campanha" = semana que termina antes do dia oficial de início. Datas oficiais nacionais, não as
+            antecipações de alguns estados.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 9. CONCLUSÃO -->
+    <section id="conclusao" class="capitulo" aria-labelledby="t-conclusao">
+      <p class="num-cap">Capítulo 9</p>
+      <h2 id="t-conclusao">Interpretação e conclusão</h2>
+      <div class="frases-resumo">
+        <div class="frase-resumo"><p class="numero-heroi"><span data-v="ev"></span>%</p><p>menor chance de a internação
+          ser por gripe entre vacinados (IC 95% <span data-v="ev_inf"></span> a <span data-v="ev_sup"></span>)</p></div>
+        <div class="frase-resumo"><p class="numero-heroi"><span data-v="fx1_ev"></span>% → <span data-v="fx4_ev"></span>%</p>
+          <p>de crianças de 6 meses a 8 anos a 80+; 80+ e 60–79 não se separam (razão das OR <span data-v="h2_razao"></span>,
+          IC <span data-v="h2_inf"></span> a <span data-v="h2_sup"></span>)</p></div>
+        <div class="frase-resumo"><p class="numero-heroi"><span data-v="ne_pct_2026"></span>%</p><p>dos casos da onda de
+          2026 no Nordeste vieram antes do início da campanha</p></div>
+      </div>
+      <p><strong>A resposta direta.</strong> Entre pessoas internadas com SRAG e testadas em 2025 e 2026, estar vacinado na
+        campanha do ano esteve associado a uma chance cerca de um quarto menor de a internação ser por gripe:
+        <span data-v="ev"></span>% (IC 95% <span data-v="ev_inf"></span> a <span data-v="ev_sup"></span>). O resultado
+        resiste às quatro sensibilidades, inclusive à retirada dos controles com COVID-19.</p>
+      <p><strong>O que muda com a idade.</strong> A proteção estimada é maior nas crianças (<span data-v="fx1_ev"></span>%) e
+        menor nos idosos (<span data-v="fx3_ev"></span>% em 60–79 e <span data-v="fx4_ev"></span>% em 80+). Os dados não
+        separam 80+ de 60–79. Esse é justamente o grupo em que uma proteção mais baixa pesa mais, e onde estudos com
+        outro desenho e outros dados seriam necessários para qualquer decisão.</p>
+      <p><strong>O que muda com o calendário.</strong> A antecipação da campanha no Norte fez a vacina chegar antes do
+        vírus. No Nordeste, em três de quatro temporadas, a onda começa antes da campanha. A pergunta "a vacina chega
+        antes do vírus?" tem respostas diferentes por região.</p>
+      <p><strong>O que não muda.</strong> A vacina não é perfeita, e este estudo não diz qual vacina é melhor, não mede
+        proteção contra gripe leve e não serve para decisão individual. Vacinar continua sendo a recomendação
+        oficial.</p>
+      <p><strong>O que eu faria com mais dados.</strong> Com doses distribuídas e aplicadas por região e semana, daria
+        para ver se o atraso do Nordeste é de entrega ou de procura. Com a data de cada dose ligada ao registro nacional,
+        daria para medir a perda de proteção com o tempo.</p>
+    </section>
+
+    <!-- 10. LIMITAÇÕES E REFERÊNCIAS -->
+    <section id="limitacoes" class="capitulo" aria-labelledby="t-limitacoes">
+      <p class="num-cap">Capítulo 10</p>
+      <h2 id="t-limitacoes">Limitações, referências e avisos</h2>
+      <h3>Limitações</h3>
+      <ul class="limitacoes">
+        <li><strong>Só hospitalizados.</strong> A estimativa é contra hospitalização por influenza, não contra infecção leve.</li>
+        <li><strong>Vacinação registrada, não verificada.</strong> O campo depende do preenchimento da ficha; mudou de
+          qualidade em junho de 2024. "Não vacinado" inclui quem se vacinou em campanhas anteriores.</li>
+        <li><strong>Período menor que o planejado.</strong> O plano era 2022 a 2025; o modelo usa 2025 e 2026, porque o
+          campo de vacinação era inviável em 2022 e 2023. 2026 ainda recebe notificações.</li>
+        <li><strong>Testagem não aleatória.</strong> Quem é testado depende do hospital, da região e da época.</li>
+        <li><strong>Sem tipo nem fabricante da vacina.</strong> Nenhuma comparação entre vacinas é possível nem foi feita.</li>
+        <li><strong>Confusão residual.</strong> Mesmo ajustado, o resultado é observacional. Diferenças não medidas entre
+          vacinados e não vacinados (fragilidade, cuidado com a saúde) podem sobrar.</li>
+        <li><strong>Mudanças na base.</strong> A semana epidemiológica de 2026 veio deslocada no arquivo e foi
+          recalculada; os códigos mudam de formato entre anos.</li>
+        <li><strong>Sensibilidades não feitas nesta versão:</strong> E-value, imputação múltipla, cenário de erro de
+          classificação da vacinação, variação do limiar de circulação e da janela de 14 dias, tempo desde a dose (H3),
+          subtipo (H4) e VSR (H6).</li>
+        <li><strong>Os resultados não se aplicam a decisões individuais.</strong></li>
+      </ul>
+
+      <h3>Referências</h3>
+      <div class="referencias">
+        <h4>Dados</h4>
+        <ul>
+          <li>Ministério da Saúde. Banco de dados de Síndrome Respiratória Aguda Grave (SRAG), 2019 a 2026. Portal de Dados
+            Abertos do SUS. <a href="https://dadosabertos.saude.gov.br/dataset/srag-2019-a-2026">dadosabertos.saude.gov.br/dataset/srag-2019-a-2026</a>
+            (arquivos baixados em 03/12/2026; 2025 e 2026 na versão de 30/11/2026).</li>
+          <li>Ministério da Saúde. Dicionário de Dados – SRAG Hospitalizado e Ficha de Registro Individual – SRAG
+            Hospitalizado (versão 25/05/2023).</li>
+          <li>Ministério da Saúde. Cenário epidemiológico da covid-19, da influenza e de outros vírus respiratórios no
+            Brasil em 2025. <a href="https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/boletins/epidemiologicos/covid-19/2026/cenario-epidemiologico-da-covid-19-da-influenza-e-de-outros-virus-respiratorios-no-brasil-em-2025">gov.br/saude</a></li>
+          <li>Datas das campanhas (fonte de cada uma):<ul id="fontes-campanhas"></ul></li>
+        </ul>
+        <h4>Decisões de 2025</h4>
+        <ul>
+          <li>Brasil. Portaria SECTICS/MS nº 37, de 27 de maio de 2025 (não incorporação da vacina influenza trivalente de
+            alta dose para 80 anos ou mais). Citada em: Conitec, Relatório de Recomendação nº 973, fevereiro de 2025.
+            <a href="https://www.gov.br/conitec/pt-br/midias/relatorios/2025/relatorio-de-recomendacao-no-973-vacina-influenza-trivalente">gov.br/conitec</a></li>
+          <li>Brasil. Portaria SECTICS/MS nº 15, de 28 de fevereiro de 2025 (incorporação do nirsevimabe). Diário Oficial
+            da União nº 43, 05/03/2025, seção 1.
+            <a href="https://www.gov.br/conitec/pt-br/midias/relatorios/portaria/2025/portaria-sectics-ms-no-15-de-05-de-marco-de-2025.pdf">gov.br/conitec (PDF)</a></li>
+        </ul>
+        <h4>Método</h4>
+        <ul>
+          <li>Jackson ML, Nelson JC. The test-negative design for estimating influenza vaccine effectiveness. Vaccine.
+            2013;31(17):2165-8. <a href="https://doi.org/10.1016/j.vaccine.2013.02.053">doi:10.1016/j.vaccine.2013.02.053</a></li>
+          <li>Sullivan SG, Tchetgen Tchetgen EJ, Cowling BJ. Theoretical basis of the test-negative study design for
+            assessment of influenza vaccine effectiveness. Am J Epidemiol. 2016;184(5):345-53.
+            <a href="https://doi.org/10.1093/aje/kww064">doi:10.1093/aje/kww064</a></li>
+          <li>Doll MK, Pettigrew SM, Ma J, Verma A. Effects of confounding bias in COVID-19 and influenza vaccine
+            effectiveness test-negative designs due to correlated influenza and COVID-19 vaccination behaviors. Clin
+            Infect Dis. 2022;75(1):e564-e571. <a href="https://doi.org/10.1093/cid/ciac234">doi:10.1093/cid/ciac234</a></li>
+        </ul>
+        <h4>Estudos comparáveis</h4>
+        <ul>
+          <li>Zeno EE, Nogareda F, Regan A, et al. Interim effectiveness estimates of 2024 Southern Hemisphere influenza
+            vaccines in preventing influenza-associated hospitalization: REVELAC-i Network, five South American countries,
+            March–July 2024. MMWR. 2024;73(39):861-8. <a href="https://doi.org/10.15585/mmwr.mm7339a1">doi:10.15585/mmwr.mm7339a1</a></li>
+          <li>Russ S, Nogareda F, Regan AK, et al. Interim effectiveness estimates of 2025 Southern Hemisphere influenza
+            vaccines in preventing influenza-associated outpatient and hospitalized illness: eight Southern Hemisphere
+            countries, March–September 2025. MMWR. 2025;74(36):570-8. <a href="https://doi.org/10.15585/mmwr.mm7436a3">doi:10.15585/mmwr.mm7436a3</a></li>
+          <li>Sardinha DM, Neves NMM, Soares TN, et al. Association between COVID-19 booster vaccination and influenza
+            mortality: a nationwide retrospective cohort study using the SIVEP-Gripe database in Brazil. Immunol Res.
+            2026;74(1):62. <a href="https://doi.org/10.1007/s12026-026-09792-0">doi:10.1007/s12026-026-09792-0</a></li>
+        </ul>
+        <h4>Código</h4>
+        <p>Análise em Python (DuckDB, statsmodels) com SQL versionado, testes automatizados e números congelados com hash
+          (<code>manifesto.json</code>). Código disponível sob pedido (o repositório ainda não é público).</p>
+      </div>
+
+      <h3>Avisos</h3>
+      <div class="avisos-fim">
+        <p><strong data-v="aviso_1">Projeto independente de portfólio, com dados públicos. Sem vínculo, patrocínio ou aprovação da Sanofi ou do Ministério da Saúde.</strong></p>
+        <p><strong data-v="aviso_2">Conteúdo educacional. Não substitui orientação médica; siga o calendário oficial de vacinação.</strong></p>
+        <p>Dados agregados; contagens de 1 a 4 suprimidas. Números congelados em <span data-v="congelado_em"></span>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p data-v="aviso_1">Projeto independente de portfólio, com dados públicos. Sem vínculo, patrocínio ou aprovação da Sanofi ou do Ministério da Saúde.</p>
+    <p data-v="aviso_2">Conteúdo educacional. Não substitui orientação médica; siga o calendário oficial de vacinação.</p>
+  </footer>
+
+</body>
+</html>

@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="color-scheme" content="light" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='6' width='12' height='4' rx='2' fill='%23008a6e'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="/lab/ems-farmacia-popular/assets/index-Dj46ixHe.js"></script>
-  <link rel="stylesheet" crossorigin href="/lab/ems-farmacia-popular/assets/index-DmNlbABI.css">
+  <script type="module" crossorigin src="/lab/ems-farmacia-popular/assets/index-cms24bhu.js"></script>
+  <link rel="stylesheet" crossorigin href="/lab/ems-farmacia-popular/assets/index-VjiIJrPf.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -35,6 +35,8 @@
       <li><a href="#metodo">Método</a></li>
       <li><a href="#exploracao">Exploração</a></li>
       <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#equidade">Equidade</a></li>
+      <li><a href="#margem">Quem ficou de fora</a></li>
       <li><a href="#conclusao">Conclusão</a></li>
     </ol>
   </nav>
@@ -177,13 +179,21 @@
           <p><strong>O que derrubaria.</strong> Coeficiente significativo e de tamanho parecido com o de H1.</p>
           <p class="selo" data-selo="H3"><a href="#r-h3">Veredito no capítulo 7: <span data-v="v_H3"></span></a></p>
         </article>
-        <article class="cartao-h apagado">
-          <h4><span class="hid">H4</span> Equidade</h4>
-          <p>Fora do escopo desta versão.</p>
+        <article class="cartao-h">
+          <h4><span class="hid">H4</span> Equidade <span class="etiqueta">extra</span></h4>
+          <p><strong>O que espero.</strong> (a) O alcance per capita é maior nos municípios de renda maior; (b) essa diferença
+            diminuiu depois da gratuidade.</p>
+          <p><strong>O que derrubaria.</strong> (a) Coeficiente da renda negativo e significativo. (b) Mudança de 2023 a 2025
+            positiva e significativa; sem significância, fica inconclusiva.</p>
+          <p class="selo" data-selo="H4"><a href="#r-h4">Veredito no capítulo 8: (a) <span data-v="v_H4a"></span>; (b) <span data-v="v_H4b"></span></a></p>
         </article>
-        <article class="cartao-h apagado">
-          <h4><span class="hid">H5</span> Municípios que saem do zero</h4>
-          <p>Fora do escopo desta versão.</p>
+        <article class="cartao-h">
+          <h4><span class="hid">H5</span> Municípios que saem do zero <span class="etiqueta">extra</span></h4>
+          <p><strong>O que espero.</strong> Os municípios que saem do zero de 2024 para 2025 se concentram em regiões
+            específicas (descritivo).</p>
+          <p><strong>O que derrubaria.</strong> Distribuição por região igual à dos que estavam zerados (qui-quadrado com
+            p ≥ 0,05): fica inconclusiva.</p>
+          <p class="selo" data-selo="H5"><a href="#r-h5">Veredito no capítulo 9: <span data-v="v_H5"></span></a></p>
         </article>
       </div>
       <p class="regra"><strong>A regra para poder falar em efeito.</strong> Só uso a palavra “efeito” se H1, H2 e H3 forem
@@ -576,12 +586,187 @@
         os três testes falham: H1 e H2 refutadas, e o controle negativo também, já que a hipertensão se move quase tanto
         quanto o total. Além disso, em fevereiro de 2025 o credenciamento foi aberto a 758 municípios ao mesmo tempo. Este
         passo não permite nenhuma conclusão sobre o preço.</p>
-      <p class="nota"><strong>Fora do escopo desta versão:</strong> estudo de eventos em painel e placebo por permutação.</p>
+      <h3 id="r-estrategias">7.7 Oito tentativas de recuperar a identificação <span class="etiqueta">extra</span></h3>
+      <p>Depois do MVP, tentei salvar o desenho. Antes de rodar qualquer modelo novo, escrevi e versionei um pré-registro com
+        oito estratégias, a amostra e a regra de decisão. Assim, nenhuma estratégia podia ser escolhida depois de ver o
+        resultado. Todas usam a mesma amostra: <span data-v="id_n"></span> municípios com atendimento em todos os dezembros de
+        2016 a 2024, em <span data-v="id_rs"></span> regiões de saúde.</p>
+      <p>A regra para uma estratégia passar tem três partes. O teste de pré-tendência não pode rejeitar (p ≥ 0,05) nem no
+        conjunto de todas as janelas anteriores nem no das janelas limpas. O mesmo vale para um placebo por permutação: a dose
+        é embaralhada entre municípios parecidos <span data-v="id_sorteios"></span> vezes, e o teste real é comparado com os
+        embaralhados. E o teste precisa ter poder: o intervalo da pré-tendência tem de ser estreito o bastante para enxergar a
+        violação que derrubou a Etapa 2, de <span data-v="limiar_g3"></span> pontos percentuais por ano. Sem isso, uma
+        estratégia poderia passar só por ser imprecisa. Para falar em efeito, o controle negativo (H3) também teria de passar.</p>
+      <p class="regra"><strong>Nenhuma das oito passou.</strong> A conclusão continua a mesma: o efeito causal não é identificado
+        com estes dados.</p>
+
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela: as oito estratégias de identificação" data-tabela="estrategias"></div>
+
+      <h4>A mais próxima: comparar municípios com o mesmo alcance (E2)</h4>
+      <p>A seção 7.3 mostrou que a dose mede o alcance. A E2 compara só municípios do mesmo decil de alcance em dezembro de
+        2023, cada decil com sua própria tendência. Dentro do decil, a correlação de postos entre a dose e o alcance cai de
+        <span data-v="spearman"></span> para <span data-v="sp_decil"></span>: a dose passa a variar por outro motivo que não o
+        tamanho do programa.</p>
+      <p>Com isso, a pré-tendência quase some. Nas janelas limpas, a média é de <span data-v="e2_pre_media"></span> ao ano do p25
+        ao p75, com meia-largura de <span data-v="e2_meia"></span> ponto, bem abaixo do limiar de <span data-v="limiar_g3"></span>.
+        Mas o teste conjunto ainda rejeita nas 4 janelas limpas (<span data-v="E2_pre_p_limpas"></span>; na permutação,
+        <span data-v="E2_perm_p_limpas"></span>), embora não rejeite nas 7 (<span data-v="E2_pre_p_todas"></span>). Uma janela,
+        2018→19, puxa o teste. A regra foi fixada antes, então a E2 reprova. No passo 1, a associação fica em
+        <span data-v="E2_pos"></span>, com <span data-v="E2_pos_p"></span>, e o controle negativo, em <span data-v="E2_H3"></span>.</p>
+      <p class="nota">Leitura para guardar, sem mudar o veredito: quase todo o número negativo da Etapa 2 vem do nível de
+        alcance. Comparando municípios com o mesmo alcance, a dose de copagamento prevê pouco, antes e depois da reforma. Mas
+        não há prova de tendências paralelas.</p>
+
+      <h4>As outras sete</h4>
+      <ul>
+        <li><strong>Base (E1)</strong>, a regressão da Etapa 2 na amostra comum: a pré-tendência rejeita com folga.</li>
+        <li><strong>Fração de copagamento (E3 e E4)</strong>, com e sem decis de alcance: as duas reprovam na pré-tendência.</li>
+        <li><strong>Tendência linear (E5)</strong>: ajustada em 2016–2019, os anos seguintes se desviam dela.</li>
+        <li><strong>Reponderação (E6)</strong>: os pesos zeram a correlação da dose com as covariáveis, mas ficam concentrados
+          (n efetivo de <span data-v="e6_neff"></span> em <span data-v="id_n"></span>), e o intervalo da pré-tendência fica largo
+          demais (meia-largura de <span data-v="e6_meia"></span> pontos) para enxergar a violação.</li>
+        <li><strong>Reponderação com o alcance de 2023 (E7)</strong>: o balanceamento não converge (n efetivo de
+          <span data-v="e7_neff"></span>). Dose e alcance de 2023 são quase a mesma variável.</li>
+        <li><strong>Diferenças-em-diferenças sintético (E8)</strong>, quintis 4–5 contra 1–2: o placebo de 2019 passa
+          (<span data-v="E8_placebo_2019"></span>), mas o de 2022 dá <span data-v="E8_placebo_2022"></span>. Os municípios de dose
+          alta se descolam no ano anterior ao da medição da dose, o que é compatível com seleção no próprio dezembro de 2023, e
+          nenhum pré-teste com base em 2023 descarta isso.</li>
+      </ul>
+
+      <h3 id="r-eventos">7.8 Estudo de eventos <span class="etiqueta">extra</span></h3>
+      <p>O estudo de eventos mostra a mesma história ano a ano. Num painel com efeitos fixos de município e de ano, estimo a
+        associação da dose com o atendimento em cada dezembro de 2016 a 2025, com dezembro de 2023 como referência
+        (<span data-v="ee_n"></span> municípios com atendimento em todos os anos).</p>
+      <p>Sem controle de alcance, os coeficientes anteriores à reforma sobem em escada: <span data-v="ee_2016"></span>% em 2016 e
+        <span data-v="ee_2022"></span>% em 2022, do p25 ao p75, e o teste conjunto rejeita (<span data-v="ee_E1_wald"></span>). Não há
+        linha de base plana antes da reforma. Com tendência por decil de alcance, os anos anteriores ficam todos perto de zero
+        (<span data-v="ee_E2_wald"></span>), e a média de 2024 e 2025 fica em <span data-v="ee_E2_pos"></span>.</p>
+
+      <figure class="grafico" id="fig-eventos" aria-labelledby="fig-eventos-t" aria-describedby="fig-eventos-r">
+        <figcaption id="fig-eventos-t" class="fig-titulo">Estudo de eventos: associação da dose com o atendimento em cada dezembro, do p25 ao p75 da exposição (%, IC 95%; referência dez/2023)</figcaption>
+        <div class="legenda" data-legenda="eventos"></div>
+        <div class="plot" data-grafico="eventos"></div>
+        <p id="fig-eventos-r" class="resumo">Sem controle de alcance, os anos anteriores à reforma vão de <span data-v="ee_2016"></span>% (2016)
+          a <span data-v="ee_2022"></span>% (2022), em escada (<span data-v="ee_E1_wald"></span>). Com decil de alcance, ficam perto de zero
+          (<span data-v="ee_E2_wald"></span>); média de 2024 e 2025: <span data-v="ee_E2_pos"></span>.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div data-tabela="eventos"></div></details>
+      </figure>
+      <p>Este gráfico é uma apresentação, não entra na regra de decisão. A versão em janelas do mesmo desenho (a E2) reprova nas
+        janelas limpas. Por isso o número de 2024 e 2025 continua sendo associação.</p>
     </section>
+
+    <!-- 8. EQUIDADE (extra) -->
+    <section id="equidade" class="capitulo" aria-labelledby="t-equidade">
+      <p class="num-cap">Capítulo 8 <span class="etiqueta">extra</span></p>
+      <h2 id="t-equidade">Interpretação e equidade: o alcance depende da renda?</h2>
+      <p>A H4 tinha duas partes: (a) o alcance per capita é maior nos municípios de renda maior; (b) essa diferença diminuiu
+        depois da gratuidade. As regras também foram escritas antes, no pré-registro da Etapa 7. A densidade de farmácias
+        ficou de fora, porque a base de credenciadas não pôde ser baixada.</p>
+      <h3 id="r-h4">H4a: <span class="badge" data-badge="H4a"></span></h3>
+      <p>Comparando municípios da mesma macrorregião, do mesmo porte e com a mesma condição de capital, os de renda maior
+        atendem um pouco <strong>menos</strong> gente por habitante. Em dezembro de 2023, o coeficiente do log do PIB per
+        capita é de <span data-v="H4a_2023"></span>, com <span data-v="H4a_2023_p"></span>: renda 1% maior está associada a um
+        alcance cerca de <span data-v="h4_elast"></span>% menor. É o contrário do que a hipótese esperava.</p>
+      <h3>H4b: <span class="badge" data-badge="H4b"></span></h3>
+      <p>De 2023 para 2025, esse coeficiente mudou <span data-v="mudanca_2023_2025"></span>, com
+        <span data-v="mudanca_2023_2025_p"></span>. No biênio anterior, de 2021 para 2023, já tinha mudado
+        <span data-v="mudanca_2021_2023"></span>. A diferença entre as duas mudanças tem <span data-v="diferenca_das_mudancas_p"></span>.
+        Não dá para dizer que o gradiente de renda mudou depois da gratuidade.</p>
+
+      <figure class="grafico" id="fig-gradiente" aria-labelledby="fig-gradiente-t" aria-describedby="fig-gradiente-r">
+        <figcaption id="fig-gradiente-t" class="fig-titulo">Coeficiente do log do PIB per capita no alcance, por ano, dentro de região, porte e capital (Poisson, IC 95%)</figcaption>
+        <div class="plot" data-grafico="gradiente"></div>
+        <p id="fig-gradiente-r" class="resumo">Negativo em todos os anos de 2021 a 2025; em 2023, <span data-v="H4a_2023"></span>. A mudança de 2023
+          para 2025 (<span data-v="mudanca_2023_2025"></span>) não se distingue da de 2021 para 2023.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div data-tabela="gradiente"></div></details>
+      </figure>
+
+      <h3>Sem condicionar, o sinal se inverte</h3>
+      <p>O índice de concentração mede se o alcance se concentra nos municípios mais ricos (positivo) ou nos mais pobres
+        (negativo), ponderado pela população. Ele é positivo em todos os anos: <span data-v="ic_2021"></span> em 2021,
+        <span data-v="ic_2023"></span> em 2023 e <span data-v="ic_2025"></span> em 2025. A diferença de 2025 para 2023,
+        <span data-v="dif_ic_2025_2023"></span>, inclui o zero. A série começa mais alta, <span data-v="ic_2016"></span> em 2016,
+        e chega a <span data-v="ic_2020"></span> em 2020.</p>
+
+      <figure class="grafico" id="fig-concentracao" aria-labelledby="fig-concentracao-t" aria-describedby="fig-concentracao-r">
+        <figcaption id="fig-concentracao-t" class="fig-titulo">Índice de concentração do alcance per capita por renda, dezembros de 2016 a 2025 (IC 95% bootstrap em 2021, 2023 e 2025)</figcaption>
+        <div class="plot" data-grafico="concentracao"></div>
+        <p id="fig-concentracao-r" class="resumo">Positivo em todos os anos: <span data-v="ic_2016"></span> em 2016, <span data-v="ic_2020"></span> em 2020,
+          <span data-v="ic_2023"></span> em 2023 e <span data-v="ic_2025"></span> em 2025.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div data-tabela="concentracao"></div></details>
+      </figure>
+      <p>Os dois números não se contradizem. O índice olha o Brasil inteiro, onde a renda anda junto com a região e o porte. O
+        modelo compara municípios dentro da mesma região e do mesmo porte. No país como um todo, o alcance pesa um pouco mais
+        nos municípios ricos. Dentro da mesma região e do mesmo porte, pesa um pouco mais nos pobres.</p>
+      <details class="tecnico">
+        <summary>Para quem quer o detalhe</summary>
+        <p>Poisson das pessoas atendidas em dezembro com offset do log da população, nos 5.570 municípios, dezembros de 2021 a
+          2025 (<span data-v="h4_n"></span> observações), erro agrupado por <span data-v="h4_cl"></span> regiões de saúde.
+          Regressores: ano, macrorregião, capital, log da população de 2023 e log do PIB per capita de 2021 (centrado) com
+          interação por ano. H4b exigia a mudança de 2023 para 2025 negativa e significativa, e mais negativa do que a de 2021
+          para 2023. Índice de concentração com ordenação pelo PIB per capita e IC por bootstrap de
+          <span data-v="h4_boot"></span> sorteios de regiões de saúde.</p>
+      </details>
+    </section>
+
+    <!-- 9. MARGEM EXTENSIVA (extra) -->
+    <section id="margem" class="capitulo" aria-labelledby="t-margem">
+      <p class="num-cap">Capítulo 9 <span class="etiqueta">extra</span></p>
+      <h2 id="t-margem">Quem ficou de fora: municípios que saem do zero</h2>
+      <p>Em dezembro de 2024, <span data-v="zeros_2024"></span> municípios não registraram nenhuma dispensação pelo programa. Em
+        fevereiro de 2025, o credenciamento foi aberto a 758 municípios que não tinham o programa. A H5 pergunta, de forma só
+        descritiva, onde ficam os municípios que saem do zero.</p>
+      <h3>O movimento</h3>
+      <p>De dezembro de 2024 para dezembro de 2025, <span data-v="h5_entraram"></span> municípios saíram do zero,
+        <span data-v="h5_taxa_25"></span>% dos que estavam zerados. Outros <span data-v="h5_sairam"></span> fizeram o caminho
+        inverso, e <span data-v="h5_continuaram"></span> continuaram sem atendimento. A taxa de entrada já tinha subido antes:
+        <span data-v="h5_taxa_24"></span>% de 2023 para 2024, contra uma média de <span data-v="h5_taxa_media"></span>% de 2017 a
+        2024. Ou seja, a subida começa antes da abertura do credenciamento.</p>
+
+      <figure class="grafico" id="fig-entradas" aria-labelledby="fig-entradas-t" aria-describedby="fig-entradas-r">
+        <figcaption id="fig-entradas-t" class="fig-titulo">Taxa de entrada: % dos municípios zerados em dezembro que passam a ter atendimento no dezembro seguinte</figcaption>
+        <div class="plot" data-grafico="entradas"></div>
+        <p id="fig-entradas-r" class="resumo">Média de <span data-v="h5_taxa_media"></span>% de 2017 a 2024; <span data-v="h5_taxa_24"></span>% em 2023→2024 e
+          <span data-v="h5_taxa_25"></span>% em 2024→2025.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div data-tabela="entradas"></div></details>
+      </figure>
+
+      <h3 id="r-h5">Onde: <span class="badge" data-badge="H5"></span> <span class="etiqueta">descritiva</span></h3>
+      <p>Se as entradas seguissem a distribuição regional dos zerados, o Nordeste teria <span data-v="h5_esp_ne"></span> e o
+        Norte, <span data-v="h5_esp_n"></span>. Foram <span data-v="h5_ne"></span> no Nordeste e <span data-v="h5_n"></span> no
+        Norte. A diferença é grande demais para ser acaso (qui-quadrado de <span data-v="h5_chi2"></span>,
+        <span data-v="h5_chi2_p"></span>). O Norte segue com <span data-v="h5_n_continuaram"></span> dos
+        <span data-v="h5_continuaram"></span> municípios que continuaram zerados.</p>
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela: municípios que saem do zero, por região" data-tabela="regioes"></div>
+
+      <figure class="grafico fig-mapa" id="fig-mapa-margem" aria-labelledby="fig-mapa-margem-t" aria-describedby="fig-mapa-margem-r">
+        <figcaption id="fig-mapa-margem-t" class="fig-titulo">De dezembro de 2024 para dezembro de 2025: quem entrou, quem saiu e quem continuou sem atendimento</figcaption>
+        <div class="mapa-caixa">
+          <canvas id="mapa-margem" role="img" aria-label="Mapa dos municípios por situação de 2024 para 2025; os números estão na tabela por região acima"></canvas>
+        </div>
+        <div class="legenda-mapa" id="legenda-margem" aria-hidden="true"></div>
+        <p id="fig-mapa-margem-r" class="resumo"><span data-v="h5_entraram"></span> entraram, <span data-v="h5_sairam"></span> saíram e
+          <span data-v="h5_continuaram"></span> continuaram zerados; os demais tiveram atendimento nos dois dezembros.</p>
+      </figure>
+
+      <h3>Quem</h3>
+      <p>São municípios pequenos. A mediana da população é de <span data-v="h5_pop_entraram"></span> habitantes entre os que
+        entraram e de <span data-v="h5_pop_continuaram"></span> entre os que continuaram zerados. Os que saíram do programa são
+        maiores: mediana de <span data-v="h5_pop_sairam"></span>.</p>
+      <p>Não dá para atribuir as entradas à abertura do credenciamento: sem a base de farmácias credenciadas com data de
+        entrada, não há como ligar cada município a uma farmácia nova.</p>
+      <details class="tecnico">
+        <summary>Para quem quer o detalhe</summary>
+        <p>Entrada = zero em dezembro do ano anterior e positivo em dezembro do ano. Qui-quadrado da distribuição por
+          macrorregião dos <span data-v="h5_entraram"></span> que entraram contra a dos <span data-v="zeros_2024"></span> zerados
+          de dezembro de 2024 (4 graus de liberdade). Regra: sustentada se p &lt; 0,05.</p>
+      </details>
+    </section>
+
 
     <!-- 10. CONCLUSÃO -->
     <section id="conclusao" class="capitulo" aria-labelledby="t-conclusao">
-      <p class="num-cap">Capítulo 8</p>
+      <p class="num-cap">Capítulo 10</p>
       <h2 id="t-conclusao">Conclusão, limitações e referências</h2>
       <h3>A resposta direta</h3>
       <p class="frase" data-v="conclusao"></p>
@@ -593,6 +778,10 @@
               <span data-v="taxa_2025"></span> pessoas por 1.000 habitantes em dezembro de 2023, 2024 e 2025.</li>
             <li>A exposição ao copagamento mede, na prática, o alcance prévio do programa (correlação de <span data-v="spearman"></span>).</li>
             <li>Municípios com alcance baixo crescem mais, antes e depois das reformas.</li>
+            <li>Comparando municípios com o mesmo alcance (E2), a dose de copagamento prevê pouco, antes e depois da reforma.</li>
+            <li>Dentro da mesma região e do mesmo porte, municípios de renda menor têm alcance per capita um pouco maior (H4a), e
+              não há sinal de que esse gradiente tenha mudado depois da gratuidade (H4b).</li>
+            <li>Os municípios que saíram do zero em 2025 estão mais no Nordeste e menos no Norte do que os zerados (H5).</li>
           </ul>
         </div>
         <div>
@@ -601,6 +790,8 @@
             <li>Não dá para afirmar que a gratuidade reduziu o atendimento. O número negativo é associação e se explica pela convergência.</li>
             <li>Também não dá para afirmar que a gratuidade não teve efeito. O desenho não tem força para separar o efeito de
               tudo o que mudou junto. Um resultado nulo ou inconclusivo também é resultado, e está publicado como tal.</li>
+            <li>Nenhuma das oito estratégias pré-registradas recupera a identificação. O estudo de eventos com decil de alcance
+              também é associação.</li>
           </ul>
         </div>
       </div>
@@ -610,7 +801,8 @@
         <li>A base de farmácias credenciadas com data de entrada, para separar o preço da abertura de farmácias.</li>
         <li>Vendas por canal (balcão pago e programa) por município, para saber se a gratuidade trouxe pacientes novos ou só
           mudou o canal de quem já comprava.</li>
-        <li>Um grupo de comparação melhor: municípios com o mesmo alcance prévio e doses diferentes.</li>
+        <li>Um grupo de comparação melhor. Comparar municípios com o mesmo alcance prévio (E2) chegou perto, mas não bastou;
+          dados mensais e a data de credenciamento das farmácias dariam um teste mais forte.</li>
       </ul>
       <h3 id="limitacoes">Limitações</h3>
       <ul class="limitacoes">
@@ -624,8 +816,7 @@
         <li><strong>Revisões.</strong> O portal atualiza os arquivos (<code>dt_atualizacao</code>); os números aqui são da versão baixada em 03/12/2026.</li>
         <li><strong>Farmácias credenciadas.</strong> A base não pôde ser baixada (a API exigiu chave).</li>
       </ul>
-      <p class="nota"><strong>Fora do escopo desta versão:</strong> H4 (equidade com modelos de contagem), H5 (municípios que saem
-        do zero), estudo de eventos em painel, permutação, explorador municipal e versão em inglês.</p>
+      <p class="nota"><strong>Fora do escopo desta versão:</strong> explorador municipal e versão em inglês.</p>
 
       <h3>Referências</h3>
       <ol class="referencias">
@@ -646,6 +837,8 @@
         <li>Callaway, B.; Goodman-Bacon, A.; Sant’Anna, P. H. C. Difference-in-Differences with a Continuous Treatment. arXiv:2107.02637, 2021 (revisado em 2025).
           <a href="https://arxiv.org/abs/2107.02637">arxiv.org/abs/2107.02637</a>.</li>
         <li>Angrist, J. D.; Pischke, J.-S. Mostly Harmless Econometrics. Princeton University Press, 2009.</li>
+        <li>Arkhangelsky, D.; Athey, S.; Hirshberg, D. A.; Imbens, G. W.; Wager, S. Synthetic Difference-in-Differences. American Economic Review, 111(12), 2021.</li>
+        <li>Tübbicke, S. Entropy Balancing for Continuous Treatments. Journal of Econometric Methods, 11(1), 2022.</li>
       </ol>
       <p><strong>Código e outros estudos.</strong> Código da análise (SQL no DuckDB e Python), auditoria e registro de decisões:
         disponível sob pedido (o repositório ainda não é público). Outro estudo do Lab sobre genéricos: <a href="/lab/farma/">/lab/farma</a>.</p>

@@ -144,3 +144,13 @@
 - Site estático em `public/lab/ems-farmacia-popular/` (build Vite; fonte em `D:\GitHub Projects\sites interativos para processos seletivos\EMS\site`, só agregados municipais congelados; o build confere o SHA-256 dos JSON e da malha), card `ems-farmacia-popular` no fim de `content/lab.ts` e capa `public/media/lab-ems-farmacia-popular.webp` (1280 × 800, abertura com o mapa).
 - Não publicado: aguarda ordem do usuário.
 - Verificação: `astro check` 0 erros, `pnpm test` 15/15, `pnpm build` ok (PDFs do CV regerados e descartados). `pnpm auditar --so=ems-farmacia-popular`: 0 falhas e 0 avisos (axe claro/escuro, 1440 e 390 px, sem JS com 22.658 caracteres). Lighthouse desktop 92/100/100/100 (LCP 1,3 s, CLS 0); mobile 56/100/100/100 (servidor local sem gzip). As falhas restantes do `pnpm auditar` são anteriores e fora deste item (`/curato/`, gmt, planta-2d-3d, orcamento-3d).
+
+## 2026-12-03: Lab "Remédio de graça muda o quê?", extras da Etapa 7
+- Novo build do site em `public/lab/ems-farmacia-popular/`: cap. 7 ganha as 8 estratégias pré-registradas de identificação (nenhuma passa; E2, decil de alcance, é a mais próxima), a permutação e o estudo de eventos; cap. 8 (H4, equidade por renda) e cap. 9 (H5, municípios que saem do zero). A conclusão não muda: efeito causal não identificado, linguagem de associação. Três JSON novos congelados (`identificacao`, `equidade`, `margem`), com SHA-256 no manifesto.
+- Não publicado: aguarda ordem do usuário.
+- Verificação: `astro check` 0 erros, `pnpm test` 15/15, `pnpm build` ok (PDFs do CV regerados ficaram fora do commit). `pnpm auditar --so=ems-farmacia-popular`: 1 página, 0 falhas, 0 avisos.
+
+## 2026-12-03: Lab "A vacina chega antes do vírus?" (vacina contra a gripe, teste-negativo, SIVEP-Gripe)
+- Site estático em `public/lab/sanofi-influenza/` (build Vite; fonte em `D:\GitHub Projects\sites interativos para processos seletivos\Sanofi\site`, só agregados congelados, contagens de 1 a 4 suprimidas; o build confere o SHA-256 dos JSON), card `sanofi-influenza` no fim de `content/lab.ts` e capa `public/media/lab-sanofi-influenza.webp` (1280 × 800, relógio da temporada).
+- Não publicado: aguarda ordem do usuário.
+- Verificação: `astro check` 0 erros, `pnpm test` 15/15, `pnpm build` ok (PDFs do CV regerados ficaram fora do commit). `pnpm auditar --so=sanofi-influenza`: 1 página, 0 falhas, 0 avisos (axe claro/escuro, 1440 e 390 px, sem JS). `pnpm auditar --so=lab`: 27 páginas, 36 falhas, todas anteriores e fora deste item (`/curato/`, gmt, planta-2d-3d, orcamento-3d). Lighthouse (local, sem gzip) desktop 100/100/100/100, mobile 91/100/100/100.

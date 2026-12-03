@@ -207,4 +207,15 @@ export const lab: LabItem[] = [
     tecnica: { pt: 'DuckDB SQL · diferenças-em-diferenças · mapa em canvas · D3 · Observable Plot', en: 'DuckDB SQL · difference-in-differences · canvas map · D3 · Observable Plot' },
     status: 'pronto',
   },
+  {
+    slug: 'sanofi-influenza',
+    href: '/lab/sanofi-influenza/',
+    nome: { pt: 'A vacina chega antes do vírus?', en: 'Does the vaccine arrive before the virus?' },
+    frase: {
+      pt: 'Vacinação contra a gripe e hospitalizações por influenza no Brasil, com dados públicos do SIVEP-Gripe: uma estimativa de efetividade pelo desenho teste-negativo e o calendário da gripe por região em relação à campanha.',
+      en: 'Flu vaccination and influenza hospitalisations in Brazil, using public SIVEP-Gripe data: a test-negative estimate of vaccine effectiveness and the regional flu calendar against the campaign start (page in Portuguese).',
+    },
+    tecnica: { pt: 'DuckDB SQL · teste-negativo · regressão logística · relógio radial em D3 · Observable Plot', en: 'DuckDB SQL · test-negative design · logistic regression · D3 radial clock · Observable Plot' },
+    status: 'pronto',
+  },
 ];
