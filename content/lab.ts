@@ -196,4 +196,15 @@ export const lab: LabItem[] = [
     tecnica: { pt: 'DuckDB SQL · ROR/PRR com IC 95% · D3 · Observable Plot', en: 'DuckDB SQL · ROR/PRR with 95% CI · D3 · Observable Plot' },
     status: 'pronto',
   },
+  {
+    slug: 'ems-farmacia-popular',
+    href: '/lab/ems-farmacia-popular/',
+    nome: { pt: 'Remédio de graça muda o quê?', en: 'Does free medicine change anything?' },
+    frase: {
+      pt: 'O Farmácia Popular acabou com o copagamento entre 2024 e 2025. Com dados públicos por município, um desenho de diferenças-em-diferenças com dose e o teste de pré-tendência que mostrou por que o resultado é associação, não efeito causal.',
+      en: 'Brazil’s Farmácia Popular ended co-payments in 2024–2025. Using public municipal data, a dose-response difference-in-differences design and the pre-trend test that showed why the result is association, not a causal effect (page in Portuguese).',
+    },
+    tecnica: { pt: 'DuckDB SQL · diferenças-em-diferenças · mapa em canvas · D3 · Observable Plot', en: 'DuckDB SQL · difference-in-differences · canvas map · D3 · Observable Plot' },
+    status: 'pronto',
+  },
 ];

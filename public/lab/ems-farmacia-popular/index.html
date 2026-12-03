@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Remédio de graça muda o quê? · Farmácia Popular com dados públicos</title>
+  <meta name="description" content="Dados públicos do Farmácia Popular: o fim do copagamento (2024–2025), diferenças-em-diferenças com dose e o teste de pré-tendência que derrubou o desenho." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Remédio de graça muda o quê?" />
+  <meta property="og:description" content="Farmácia Popular, fim do copagamento e por que os dados públicos não identificam o efeito causal." />
+  <meta property="og:url" content="https://lucaskenz.github.io/lab/ems-farmacia-popular/" />
+  <meta property="og:image" content="https://lucaskenz.github.io/lab/ems-farmacia-popular/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='6' width='12' height='4' rx='2' fill='%23008a6e'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="/lab/ems-farmacia-popular/assets/index-Dj46ixHe.js"></script>
+  <link rel="stylesheet" crossorigin href="/lab/ems-farmacia-popular/assets/index-DmNlbABI.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <aside class="aviso-topo" aria-label="Avisos">
+    <p><span data-v="aviso_1">Projeto independente de portfólio, feito com dados públicos. Sem vínculo, patrocínio ou aprovação da EMS ou do Ministério da Saúde.</span>
+      <span data-v="aviso_2">Conteúdo educacional. Não é orientação médica nem de uso de medicamentos.</span></p>
+  </aside>
+
+  <nav class="sumario" aria-label="Capítulos">
+    <ol>
+      <li><a href="#abertura">Abertura</a></li>
+      <li><a href="#contexto">Contexto</a></li>
+      <li><a href="#hipoteses">Hipóteses</a></li>
+      <li><a href="#dados">Dados</a></li>
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#exploracao">Exploração</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#conclusao">Conclusão</a></li>
+    </ol>
+  </nav>
+  <noscript><p class="aviso-topo">Os gráficos e os números deste site são carregados por JavaScript. Ative-o para vê-los.</p></noscript>
+
+  <main id="conteudo">
+    <!-- 1. ABERTURA -->
+    <section id="abertura" class="capitulo abertura" aria-labelledby="t-abertura">
+      <div class="cab">
+        <p class="sobretitulo">Farmácia Popular · dados públicos do SUS e do IBGE · 2016–2025</p>
+        <h1 id="t-abertura">Remédio de graça muda o quê?</h1>
+        <p class="lide">Entre julho de 2024 e fevereiro de 2025, o Farmácia Popular deixou de cobrar qualquer parte
+          do preço dos seus remédios. Este estudo pergunta se os municípios onde mais gente pagava passaram a atender
+          mais pessoas, e mostra por que os dados públicos não conseguem responder isso com segurança.</p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-fig fig-mapa" aria-describedby="abertura-resumo">
+          <div class="mapa-caixa">
+            <canvas id="mapa-abertura" role="img" aria-label="Mapa do Brasil por município: pessoas atendidas pelo Farmácia Popular por 1.000 habitantes em dezembro de 2024"></canvas>
+          </div>
+          <div class="legenda-mapa" id="legenda-abertura" aria-hidden="true"></div>
+          <p id="abertura-resumo" class="resumo">Em dezembro de 2024, a taxa nacional foi de <span data-v="taxa_2024"></span> pessoas
+            atendidas por 1.000 habitantes; <span data-v="zeros_2024"></span> municípios não registraram nenhuma dispensação no mês.</p>
+        </figure>
+        <div class="scrolly-passos">
+          <div class="passo" data-passo="0">
+            <p>Em dezembro de 2023, <strong><span data-v="total_2023"></span></strong> pessoas retiraram remédios pelo
+              Farmácia Popular no Brasil. Em dezembro de 2025 foram <strong><span data-v="total_2025"></span></strong>.
+              No meio desse caminho, o programa tirou o copagamento do balcão: a parte do preço que o paciente ainda
+              pagava em alguns itens.</p>
+            <p class="nota-passo">No mapa, cada município acende com a taxa de pessoas atendidas por 1.000 habitantes em dezembro de 2024.</p>
+          </div>
+          <div class="passo" data-passo="1">
+            <p>Em cinza, os <span data-v="zeros_2024"></span> municípios sem nenhuma dispensação pelo programa em dezembro de 2024.
+              O zero não quer dizer que ninguém ali tem hipertensão: quer dizer que nenhuma farmácia do município dispensou pelo programa no mês.</p>
+          </div>
+          <div class="passo" data-passo="2">
+            <p>A pergunta parece simples: onde mais gente pagava, a gratuidade trouxe mais gente? A resposta honesta,
+              com estes dados, é que <strong>não dá para separar a gratuidade de tudo o mais que estava mudando</strong>.
+              Este site conta como cheguei a essa conclusão, qual teste derrubou a primeira leitura e o que seria preciso
+              para responder de verdade.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="resposta">
+        <p class="rotulo">A resposta em uma frase</p>
+        <p class="frase" data-v="conclusao"></p>
+      </div>
+
+      <details class="lista-uf" id="lista-abertura">
+        <summary>Ver os municípios em lista, por UF</summary>
+        <div class="lista-uf-corpo"></div>
+      </details>
+    </section>
+
+    <!-- 2. CONTEXTO -->
+    <section id="contexto" class="capitulo" aria-labelledby="t-contexto">
+      <p class="num-cap">Capítulo 2</p>
+      <h2 id="t-contexto">Contexto: o que é o Farmácia Popular</h2>
+      <p>O Farmácia Popular do Brasil é um programa do Ministério da Saúde que entrega remédios de uso contínuo em
+        farmácias comuns credenciadas, as que exibem o selo “Aqui Tem Farmácia Popular”. O paciente leva a receita e o
+        documento, e o governo paga a farmácia.</p>
+      <p>Quase todos os itens são remédios para doenças crônicas de atenção primária: hipertensão, diabetes, asma,
+        colesterol alto. São doenças em que o paciente volta todo mês, por anos. É justamente nesse tipo de doença que
+        um preço pequeno, pago todo mês, pode decidir se a pessoa continua o tratamento ou desiste no meio.</p>
+      <p>Durante anos o programa teve duas modalidades. Na <strong>gratuidade</strong>, o remédio sai de graça. No
+        <strong>copagamento</strong>, o governo paga a maior parte e o paciente paga o resto no balcão. Essa diferença
+        acabou em dois passos:</p>
+
+      <figure class="linha-tempo" aria-labelledby="lt-titulo">
+        <figcaption id="lt-titulo" class="fig-titulo">Linha do tempo do programa</figcaption>
+        <ol>
+          <li><span class="quando">2004</span><span class="oque">Criação do programa (Lei 10.858, de 13/04/2004, e Decreto 5.090, de 20/05/2004), com farmácias da rede própria.</span></li>
+          <li><span class="quando">2006</span><span class="oque">Expansão para farmácias privadas credenciadas (“Aqui Tem Farmácia Popular”).</span></li>
+          <li><span class="quando">2011</span><span class="oque">“Saúde Não Tem Preço”: remédios de hipertensão e diabetes passam a ser gratuitos.</span></li>
+          <li><span class="quando">07/06/2023</span><span class="oque">Portaria GM/MS 675: contraceptivos e osteoporose gratuitos; gratuidade total para beneficiários do Bolsa Família.</span></li>
+          <li class="destaque"><span class="quando">04/07/2024</span><span class="oque"><strong>Portaria GM/MS 4.811 (passo 1):</strong> colesterol, Parkinson, glaucoma e rinite passam a ser gratuitos. São 39 dos 41 itens de graça; só a dapagliflozina e a fralda geriátrica seguem em copagamento.</span></li>
+          <li class="destaque"><span class="quando">13/02/2025</span><span class="oque"><strong>Portaria GM/MS 6.613 (passo 2):</strong> os 2 itens restantes ficam gratuitos e o copagamento acaba. O credenciamento é aberto a 758 municípios que não tinham o programa.</span></li>
+        </ol>
+        <p class="fonte">Fontes: página “Legislação” do Farmácia Popular (gov.br/saude); Agência Brasil, 11/07/2024 (“39 dos 41 itens”); Agência Gov, 13/02/2025.</p>
+      </figure>
+
+      <p>O efeito aparece nos próprios dados. Em dezembro de 2023, <span data-v="copag_2023"></span> pessoas estavam no
+        copagamento, 22,7% de todos os atendidos. Em dezembro de 2024, depois do passo 1, eram <span data-v="copag_2024"></span>,
+        ou 5,6%. Em dezembro de 2025 o copagamento já não existia.</p>
+
+      <figure class="grafico" id="fig-copag" aria-labelledby="fig-copag-t" aria-describedby="fig-copag-r">
+        <figcaption id="fig-copag-t" class="fig-titulo">Pessoas atendidas em dezembro: total e quantas estavam no copagamento</figcaption>
+        <div class="plot" data-grafico="copag"></div>
+        <p id="fig-copag-r" class="resumo">Em dezembro de 2023, <span data-v="copag_2023"></span> das <span data-v="total_2023"></span> pessoas
+          atendidas estavam no copagamento; em dezembro de 2024, <span data-v="copag_2024"></span> de <span data-v="total_2024"></span>.
+          Em dezembro de 2025 a modalidade não existia mais.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div data-tabela="copag"></div></details>
+      </figure>
+
+      <h3>Por que isso interessa a quem fabrica genéricos</h3>
+      <p>Os remédios do programa são, na maioria, genéricos de crônicos, e a farmácia credenciada é um canal grande desse
+        volume. Se o preço no balcão segura a demanda, tirar o preço muda onde e quanto o volume cresce. Medir isso com
+        cuidado é o tipo de pergunta que um time de dados de uma farmacêutica precisa saber fazer, e saber quando não dá
+        para responder.</p>
+    </section>
+
+    <!-- 3. HIPÓTESES -->
+    <section id="hipoteses" class="capitulo" aria-labelledby="t-hipoteses">
+      <p class="num-cap">Capítulo 3</p>
+      <h2 id="t-hipoteses">Objetivo, pergunta e hipóteses</h2>
+      <p><strong>Objetivo.</strong> Verificar se os municípios mais expostos ao copagamento passaram a atender mais
+        pessoas depois que o copagamento acabou, com um desenho que pode ser refutado pelos próprios dados.</p>
+      <blockquote class="pergunta"><p>Municípios onde mais gente pagava copagamento em dezembro de 2023 passaram a atender
+        mais pessoas depois da Portaria 4.811 (julho de 2024), em comparação com municípios onde quase ninguém pagava?
+        E o mesmo vale para o segundo passo, de fevereiro de 2025?</p></blockquote>
+      <h3>Por que julho de 2024, e não fevereiro de 2025</h3>
+      <p>A notícia mais conhecida é a de fevereiro de 2025, “100% de gratuidade”. Mas a legislação e os dados mostram que
+        o passo grande veio antes: em julho de 2024, 39 dos 41 itens já estavam de graça. Em fevereiro de 2025 sobraram
+        só 2 itens, e ainda houve a abertura do credenciamento ao mesmo tempo. Por isso o evento principal é julho de
+        2024, e fevereiro de 2025 entra como teste secundário.</p>
+      <h3>As hipóteses, e o que derrubaria cada uma</h3>
+      <p>As regras de veredito foram escritas antes de rodar qualquer modelo.</p>
+      <div class="cartoes-h">
+        <article class="cartao-h">
+          <h4><span class="hid">H1</span> Dose-resposta</h4>
+          <p><strong>O que espero.</strong> Quanto maior a exposição ao copagamento em dez/2023 (pessoas em copagamento por
+            1.000 hab.), maior o crescimento de pessoas atendidas de dez/2023 a dez/2024.</p>
+          <p><strong>O que derrubaria.</strong> Coeficiente negativo e significativo. Sem significância, fica inconclusiva.</p>
+          <p class="selo" data-selo="H1"><a href="#r-h1">Veredito no capítulo 7: <span data-v="v_H1"></span></a></p>
+        </article>
+        <article class="cartao-h">
+          <h4><span class="hid">H2</span> Tendências paralelas</h4>
+          <p><strong>O que espero.</strong> Antes da reforma (dezembros de 2016 a 2023), a mesma exposição <strong>não</strong>
+            prevê o crescimento.</p>
+          <p><strong>O que derrubaria.</strong> Teste conjunto das 7 janelas anteriores (e das 4 “limpas”) com p &lt; 0,05.</p>
+          <p class="selo" data-selo="H2"><a href="#r-h2">Veredito no capítulo 7: <span data-v="v_H2"></span></a></p>
+        </article>
+        <article class="cartao-h">
+          <h4><span class="hid">H3</span> Controle negativo</h4>
+          <p><strong>O que espero.</strong> A exposição prevê pouco ou nada o crescimento de quem retira só remédio de
+            hipertensão, gratuito desde 2011.</p>
+          <p><strong>O que derrubaria.</strong> Coeficiente significativo e de tamanho parecido com o de H1.</p>
+          <p class="selo" data-selo="H3"><a href="#r-h3">Veredito no capítulo 7: <span data-v="v_H3"></span></a></p>
+        </article>
+        <article class="cartao-h apagado">
+          <h4><span class="hid">H4</span> Equidade</h4>
+          <p>Fora do escopo desta versão.</p>
+        </article>
+        <article class="cartao-h apagado">
+          <h4><span class="hid">H5</span> Municípios que saem do zero</h4>
+          <p>Fora do escopo desta versão.</p>
+        </article>
+      </div>
+      <p class="regra"><strong>A regra para poder falar em efeito.</strong> Só uso a palavra “efeito” se H1, H2 e H3 forem
+        sustentadas. Se H2 falhar, o capítulo de resultados passa a se chamar “associação”.</p>
+    </section>
+
+    <!-- 4. DADOS -->
+    <section id="dados" class="capitulo" aria-labelledby="t-dados">
+      <p class="num-cap">Capítulo 4</p>
+      <h2 id="t-dados">Os dados</h2>
+      <p>Tudo vem de bases públicas, baixadas por script, com a data de acesso e uma impressão digital (sha256) de cada
+        arquivo. Antes de qualquer modelo, auditei os arquivos, e três coisas não eram o que pareciam.</p>
+      <ol class="achados">
+        <li><strong>O número de dezembro é do mês, não do ano.</strong> O portal publica um valor por município em
+          dezembro de cada ano. Parece o total do ano, mas não é. Somando o Brasil em dezembro de 2024, dá
+          <span data-v="total_2024"></span> pessoas. O número oficial do ano de 2024 é 24,7 milhões,
+          <span data-v="razao_oficial"></span> vezes mais. Então cada valor é “pessoas atendidas no mês de dezembro”.
+          Comparo sempre dezembro com dezembro, o que ainda tira o efeito da época do ano.</li>
+        <li><strong>A pessoa é contada onde fica a farmácia, não onde mora.</strong> Em dezembro de 2024,
+          <span data-v="zeros_2024"></span> municípios registraram zero atendimento. Se a contagem fosse pelo endereço do
+          paciente, isso seria impossível: há gente com hipertensão em todo município. O zero quer dizer “nenhuma
+          farmácia daqui dispensou pelo programa no mês”. Por isso refiz a análise principal também por
+          <strong>região de saúde</strong> (grupos de municípios vizinhos definidos pelo SUS), onde o vaivém entre cidades pesa menos.</li>
+        <li><strong>A gratuidade veio em dois passos.</strong> É o achado que mudou o desenho (capítulo 3).</li>
+      </ol>
+
+      <div class="cartoes-base">
+        <article class="cartao-base ok">
+          <h3><span class="icone" aria-hidden="true">✓</span> Farmácia Popular: pessoas atendidas</h3>
+          <dl>
+            <dt>Origem</dt><dd>Ministério da Saúde, Portal de Dados Abertos do SUS, “[MGDI] Programa Farmácia Popular do Brasil”</dd>
+            <dt>Recortes</dt><dd>total, gratuidade, copagamento, só hipertensão, só diabetes, hipertensão e diabetes, asma</dd>
+            <dt>Período</dt><dd>dezembros de 2016 a 2025; outubro de 2026 só como descrição</dd>
+            <dt>Nível</dt><dd>município (5.570)</dd>
+            <dt>O que falta</dt><dd>Contagem no município da farmácia. Copagamento só existe em dez/2023, dez/2024 e fev/2025.</dd>
+          </dl>
+        </article>
+        <article class="cartao-base ok">
+          <h3><span class="icone" aria-hidden="true">✓</span> População</h3>
+          <dl>
+            <dt>Origem</dt><dd>IBGE: estimativas (SIDRA 6579) e Censo 2022</dd>
+            <dt>Período</dt><dd>2016 a 2025</dd>
+            <dt>Nível</dt><dd>município</dd>
+            <dt>O que falta</dt><dd>2023 não tem estimativa; usei o ponto médio entre o Censo 2022 e a estimativa de 2024.</dd>
+          </dl>
+        </article>
+        <article class="cartao-base ok">
+          <h3><span class="icone" aria-hidden="true">✓</span> Idade e PIB</h3>
+          <dl>
+            <dt>Origem</dt><dd>IBGE: Censo 2022 (% de 60 anos ou mais) e PIB municipal de 2021</dd>
+            <dt>Período</dt><dd>antes da reforma</dd>
+            <dt>Nível</dt><dd>município</dd>
+          </dl>
+        </article>
+        <article class="cartao-base falta">
+          <h3><span class="icone" aria-hidden="true">✕</span> Farmácias credenciadas</h3>
+          <dl>
+            <dt>Origem</dt><dd>dados.gov.br</dd>
+            <dt>Situação</dt><dd><strong>Não obtida:</strong> a API pediu chave de acesso. Sem ela, a densidade de farmácias fica fora dos controles.</dd>
+          </dl>
+        </article>
+        <article class="cartao-base ok">
+          <h3><span class="icone" aria-hidden="true">✓</span> Malha municipal</h3>
+          <dl>
+            <dt>Origem</dt><dd>IBGE, API de malhas v3 (qualidade mínima), simplificada para o mapa</dd>
+            <dt>Uso</dt><dd>só desenho do mapa; nenhum número vem dela</dd>
+          </dl>
+        </article>
+      </div>
+
+      <p><strong>Licença.</strong> Os dados do portal estão sob Creative Commons Atribuição-SemDerivações 3.0
+        (CC BY-ND 3.0), conforme o rodapé do portal. Este site não redistribui os arquivos: publica só estatísticas
+        calculadas a partir deles, com a fonte citada.</p>
+      <p><strong>Outubro de 2026.</strong> O arquivo mais recente traz outubro de 2026 (<span data-v="out_2026"></span> pessoas).
+        É um mês fora de dezembro, então não entra em nenhuma comparação.</p>
+      <details class="tecnico">
+        <summary>Para quem quer o detalhe</summary>
+        <p>14 recursos do conjunto PFPB, todos com HTTP 200 e sha256 no manifesto. A soma dos municípios passa um pouco
+          do total Brasil em todos os períodos (no máximo 0,61%), porque quem é atendido em dois municípios conta uma vez
+          em cada um. A auditoria e a limpeza estão em SQL no DuckDB (<code>analise/sql/auditoria.sql</code>,
+          <code>pipeline.sql</code>), com verificações que param o pipeline se algo não bater.</p>
+      </details>
+    </section>
+
+    <!-- 5. MÉTODO -->
+    <section id="metodo" class="capitulo" aria-labelledby="t-metodo">
+      <p class="num-cap">Capítulo 5</p>
+      <h2 id="t-metodo">O método, em linguagem simples</h2>
+      <p>Não existe um grupo de municípios que “não recebeu” a gratuidade: a regra mudou para o país inteiro no mesmo
+        dia. Mas a <strong>dose</strong> foi diferente. Num município onde muita gente pagava copagamento, a reforma mudava
+        muita coisa. Num município onde quase ninguém pagava, mudava pouco.</p>
+      <p>A ideia, chamada de <strong>diferenças-em-diferenças com dose</strong>, é comparar o crescimento do atendimento
+        entre municípios com doses diferentes. Se a gratuidade trouxe gente nova, os municípios de dose alta deveriam
+        crescer mais do que os de dose baixa depois da reforma.</p>
+
+      <figure class="grafico" id="fig-ilustra" aria-labelledby="fig-ilustra-t" aria-describedby="fig-ilustra-r">
+        <figcaption id="fig-ilustra-t" class="fig-titulo">Como o desenho funciona <span class="etiqueta">ilustração, não são os dados</span></figcaption>
+        <div class="controles" role="group" aria-label="Modo da ilustração">
+          <button type="button" class="botao" data-ilustra="2" aria-pressed="true">Duas doses</button>
+          <button type="button" class="botao" data-ilustra="5" aria-pressed="false">Cinco faixas de dose</button>
+        </div>
+        <div class="plot" data-grafico="ilustra"></div>
+        <p id="fig-ilustra-r" class="resumo">Ilustração do raciocínio: se a gratuidade trouxe gente nova, as linhas de dose
+          baixa e dose alta andam juntas antes da reforma e se separam depois; com cinco faixas, a separação cresce com a dose.
+          O eixo não tem números de propósito.</p>
+      </figure>
+
+      <p>Meço a dose como <strong>pessoas em copagamento em dezembro de 2023 por 1.000 habitantes</strong>. A mediana
+        entre os municípios com atendimento é <span data-v="exp23_p50"></span>, mas a distribuição é longa: 5% dos
+        municípios passam de <span data-v="exp23_p95"></span>. Só <span data-v="exp23_zeros"></span> dos
+        <span data-v="exp23_n"></span> municípios com atendimento não tinham ninguém em copagamento.</p>
+
+      <figure class="grafico" id="fig-hist23" aria-labelledby="fig-hist23-t" aria-describedby="fig-hist23-r">
+        <figcaption id="fig-hist23-t" class="fig-titulo">A dose: pessoas em copagamento em dez/2023 por 1.000 habitantes (municípios com atendimento)</figcaption>
+        <div class="plot" data-grafico="hist23"></div>
+        <p id="fig-hist23-r" class="resumo">Distribuição de <span data-v="exp23_n"></span> municípios: mediana de
+          <span data-v="exp23_p50"></span>; 5% passam de <span data-v="exp23_p95"></span>. O último intervalo junta tudo a partir de 95.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div data-tabela="hist23"></div></details>
+      </figure>
+
+      <div class="caixa-causal">
+        <h3>O que precisa ser verdade para o número ser causal</h3>
+        <p>Os municípios de dose alta e de dose baixa precisam estar crescendo no mesmo ritmo <strong>antes</strong> da
+          reforma. Se já cresciam em ritmos diferentes, qualquer diferença depois pode ser só a continuação dessa
+          tendência, e não a gratuidade. Isso tem nome (tendências paralelas) e pode ser testado: é a H2. Ela é o teste
+          que pode derrubar o estudo.</p>
+      </div>
+
+      <details class="tecnico">
+        <summary>Para quem quer o detalhe</summary>
+        <p>Primeira diferença em corte transversal: Δlog(atendidos+1) de dez/2023 a dez/2024 = α + β·exposição + γ′X + ε,
+          estimado por MQO em <span data-v="amostra"></span> municípios com atendimento nos dois dezembros. Controles:
+          macrorregião, log da população de 2023, % de 60 anos ou mais (Censo 2022), log do PIB per capita de 2021 e
+          capital. Erro-padrão agrupado por região de saúde (CR1, <span data-v="clusters"></span> clusters). β é relatado por
+          10 pessoas/1.000 hab. e como a variação percentual de ir do p25 (<span data-v="p25"></span>) ao p75
+          (<span data-v="p75"></span>) da exposição. H2: a mesma regressão em cada uma das 7 janelas de dezembro a dezembro
+          de 2016→2017 a 2022→2023, empilhadas num modelo totalmente interagido, com teste de Wald conjunto. As 4 janelas
+          “limpas” excluem a COVID (2019→2020 e 2020→2021) e 2022→2023, que tem a Portaria 675 e termina no mês em que a
+          exposição é medida. H3: a mesma regressão com o desfecho “só hipertensão”. Referência para o desenho com
+          tratamento contínuo: Callaway, Goodman-Bacon e Sant’Anna (2021).</p>
+      </details>
+    </section>
+
+    <!-- 6. EXPLORAÇÃO -->
+    <section id="exploracao" class="capitulo" aria-labelledby="t-exploracao">
+      <p class="num-cap">Capítulo 6</p>
+      <h2 id="t-exploracao">Exploração</h2>
+
+      <h3>6.1 O Brasil em dezembro, de 2016 a 2025</h3>
+      <p>A taxa nacional caiu na pandemia, de <span data-v="taxa_2019"></span> por 1.000 habitantes em dezembro de 2019 para
+        <span data-v="taxa_2020"></span> em dezembro de 2020, e voltou a subir depois. Foi de <span data-v="taxa_2023"></span> em
+        2023 para <span data-v="taxa_2024"></span> em 2024 e <span data-v="taxa_2025"></span> em 2025. O total de pessoas
+        cresceu <span data-v="var_23_24"></span>% de dezembro de 2023 a dezembro de 2024 e <span data-v="var_24_25"></span>% no ano seguinte.</p>
+      <p>Quem retira só remédio de hipertensão, já gratuito desde 2011, seguiu outro caminho: a taxa caiu de
+        <span data-v="hip_2016"></span> por 1.000 em 2016 para <span data-v="hip_2024"></span> em 2024, e foi a
+        <span data-v="hip_2025"></span> em 2025.</p>
+
+      <figure class="grafico" id="fig-serie" aria-labelledby="fig-serie-t" aria-describedby="fig-serie-r">
+        <figcaption id="fig-serie-t" class="fig-titulo">Pessoas atendidas no mês de dezembro por 1.000 habitantes, Brasil</figcaption>
+        <div class="legenda" data-legenda="serie"></div>
+        <div class="plot" data-grafico="serie"></div>
+        <p id="fig-serie-r" class="resumo">Taxa total: <span data-v="taxa_2019"></span> em 2019, <span data-v="taxa_2020"></span> em
+          2020 (pandemia), <span data-v="taxa_2023"></span> em 2023, <span data-v="taxa_2024"></span> em 2024 e
+          <span data-v="taxa_2025"></span> em 2025. Só hipertensão: <span data-v="hip_2016"></span> em 2016,
+          <span data-v="hip_2024"></span> em 2024 e <span data-v="hip_2025"></span> em 2025. Linhas verticais marcam as
+          Portarias 675, 4.811 e 6.613.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div data-tabela="serie"></div></details>
+      </figure>
+      <p>Esse crescimento nacional é real, mas ele sozinho não diz nada sobre a gratuidade: no mesmo período mudaram o
+        credenciamento, a lista de itens e a população atendida.</p>
+
+      <h3>6.2 O mapa de 2024 para 2025</h3>
+      <p>Entre os <span data-v="mapa_pos"></span> municípios com atendimento nos dois dezembros, <span data-v="mapa_subiu"></span>
+        subiram. A variação mediana foi de <span data-v="mapa_mediana"></span> pessoas por 1.000 habitantes. Nas bordas, o
+        movimento vai nos dois sentidos: <span data-v="mapa_saiu"></span> municípios saíram do zero e
+        <span data-v="mapa_voltou"></span> voltaram a ele.</p>
+
+      <figure class="grafico fig-mapa" id="fig-mapa" aria-labelledby="fig-mapa-t" aria-describedby="fig-mapa-r">
+        <figcaption id="fig-mapa-t" class="fig-titulo">Pessoas atendidas por 1.000 habitantes, por município</figcaption>
+        <div class="controles">
+          <label for="mapa-modo" class="rotulo-controle">Mostrar</label>
+          <input id="mapa-modo" type="range" min="0" max="2" step="1" value="0" list="mapa-marcas"
+                 aria-valuetext="dezembro de 2024" />
+          <datalist id="mapa-marcas"><option value="0"></option><option value="1"></option><option value="2"></option></datalist>
+          <span class="mapa-modos" aria-hidden="true"><span>dez/2024</span><span>dez/2025</span><span>variação</span></span>
+          <output id="mapa-modo-saida" for="mapa-modo" class="saida-controle">dez/2024</output>
+        </div>
+        <div class="mapa-caixa">
+          <canvas id="mapa-explora" role="img" aria-label="Mapa coroplético dos municípios; use a lista por UF abaixo para ler os valores"></canvas>
+          <div class="dica" id="dica-mapa" role="status" aria-live="polite" hidden></div>
+        </div>
+        <div class="legenda-mapa" id="legenda-explora" aria-hidden="true"></div>
+        <p id="fig-mapa-r" class="resumo">Dos <span data-v="mapa_pos"></span> municípios com atendimento em dezembro de 2024 e de 2025,
+          <span data-v="mapa_subiu"></span> subiram; variação mediana de <span data-v="mapa_mediana"></span> por 1.000 habitantes.
+          <span data-v="mapa_saiu"></span> saíram do zero e <span data-v="mapa_voltou"></span> voltaram a ele.</p>
+        <details class="lista-uf" id="lista-explora">
+          <summary>Ver os municípios em lista, por UF</summary>
+          <div class="lista-uf-corpo"></div>
+        </details>
+      </figure>
+
+      <h3>6.3 A dose: quem pagava copagamento</h3>
+      <p>Divido os municípios em cinco faixas de exposição de mesmo tamanho (quintis). A faixa mais baixa vai até
+        <span data-v="q1_max"></span> pessoas em copagamento por 1.000 habitantes; a mais alta começa em <span data-v="q5_min"></span>.</p>
+      <p>Aqui aparece a pista que vai importar no capítulo 7. As faixas de exposição não são só faixas de copagamento:
+        são faixas de <strong>alcance do programa</strong>. No quintil mais baixo, a taxa mediana de atendimento em dez/2023
+        era de <span data-v="q1_taxa"></span> por 1.000 habitantes. No mais alto, de <span data-v="q5_taxa"></span>. Onde o
+        programa chegava a pouca gente, também havia pouca gente pagando. O quintil mais baixo concentra ainda
+        <span data-v="q1_zerados"></span> dos municípios que estavam zerados em dezembro de 2022, ou seja, lugares onde o
+        programa tinha acabado de chegar.</p>
+
+      <figure class="grafico" id="fig-quintis" aria-labelledby="fig-quintis-t" aria-describedby="fig-quintis-r">
+        <figcaption id="fig-quintis-t" class="fig-titulo">Faixas de exposição (quintis de dez/2023) e o alcance do programa no mesmo mês</figcaption>
+        <div class="plot" data-grafico="quintis-perfil"></div>
+        <p id="fig-quintis-r" class="resumo">A taxa mediana de atendimento em dez/2023 sobe de <span data-v="q1_taxa"></span> por 1.000
+          habitantes no quintil 1 para <span data-v="q5_taxa"></span> no quintil 5.</p>
+        <div data-tabela="quintis" class="tabela-visivel"></div>
+      </figure>
+
+      <p>A exposição de dezembro de 2024, a dose do passo 2, é bem menor: mediana de <span data-v="exp24_p50"></span> por 1.000
+        habitantes, com <span data-v="exp24_zeros"></span> municípios sem ninguém em copagamento.</p>
+
+      <figure class="grafico" id="fig-hists" aria-labelledby="fig-hists-t" aria-describedby="fig-hists-r">
+        <figcaption id="fig-hists-t" class="fig-titulo">As duas doses lado a lado: copagamento por 1.000 habitantes em dez/2023 e em dez/2024</figcaption>
+        <div class="dois-lados">
+          <div class="plot" data-grafico="hist23b"></div>
+          <div class="plot" data-grafico="hist24"></div>
+        </div>
+        <p id="fig-hists-r" class="resumo">Dez/2023: mediana de <span data-v="exp23_p50"></span>, <span data-v="exp23_zeros"></span> municípios em zero.
+          Dez/2024: mediana de <span data-v="exp24_p50"></span>, <span data-v="exp24_zeros"></span> em zero. Os eixos horizontais têm escalas diferentes.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div data-tabela="hist24"></div></details>
+      </figure>
+    </section>
+
+    <!-- 7. RESULTADOS -->
+    <section id="resultados" class="capitulo" aria-labelledby="t-resultados">
+      <p class="num-cap">Capítulo 7</p>
+      <h2 id="t-resultados" data-v="titulo_resultados">Resultados: associação, não efeito causal</h2>
+      <p>Os três testes foram rodados com as regras fixadas antes. O resumo: o sinal saiu ao contrário do esperado, e o
+        teste de pré-tendência mostra que os municípios já cresciam em ritmos diferentes antes da reforma. Por isso este
+        capítulo fala em associação.</p>
+
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela: vereditos das hipóteses">
+        <table class="vereditos">
+          <caption class="sr-only">Vereditos das hipóteses</caption>
+          <thead><tr><th scope="col">Hipótese</th><th scope="col">Veredito</th><th scope="col">Número</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">H1. Dose-resposta</th><td><span class="badge" data-badge="H1"></span></td><td><span data-v="H1_p25_p75"></span></td></tr>
+            <tr><th scope="row">H2. Tendências paralelas</th><td><span class="badge" data-badge="H2"></span></td><td><span data-v="H2_positivas"></span> janelas positivas; <span data-v="H2_wald7"></span></td></tr>
+            <tr><th scope="row">H3. Controle negativo</th><td><span class="badge" data-badge="H3"></span></td><td><span data-v="H3_p25_p75"></span></td></tr>
+            <tr><th scope="row">Linguagem</th><td><span class="badge neutro">Associação</span></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="r-h1">7.1 H1: o sinal é o contrário do esperado</h3>
+      <p>Ir de um município pouco exposto (<span data-v="p25"></span> pessoas em copagamento por 1.000 hab., o p25) para um muito
+        exposto (<span data-v="p75"></span>, o p75) está associado a um crescimento <strong>menor</strong> do atendimento de
+        dez/2023 a dez/2024: <span data-v="H1_p25_p75"></span>. Sem os controles, <span data-v="H1_sem_controles"></span>%.
+        A hipótese era de um número positivo. H1 está refutada.</p>
+      <p>Isso não quer dizer que a gratuidade afastou pacientes. A próxima seção mostra por quê.</p>
+
+      <figure class="grafico" id="fig-qbrutas" aria-labelledby="fig-qbrutas-t" aria-describedby="fig-qbrutas-r">
+        <figcaption id="fig-qbrutas-t" class="fig-titulo">Crescimento médio do atendimento de dez/2023 a dez/2024 (Δlog), por quintil de exposição, com IC 95%</figcaption>
+        <div class="plot" data-grafico="qbrutas"></div>
+        <p id="fig-qbrutas-r" class="resumo">O crescimento médio em log cai de <span data-v="qd_Q1"></span> no quintil 1 para
+          <span data-v="qd_Q2"></span>, <span data-v="qd_Q3"></span>, <span data-v="qd_Q4"></span> e <span data-v="qd_Q5"></span> no quintil 5.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div data-tabela="qbrutas"></div></details>
+      </figure>
+      <p>O mesmo padrão aparece por faixa: o crescimento médio (em log) cai de <span data-v="qd_Q1"></span> no quintil mais
+        baixo para <span data-v="qd_Q2"></span>, <span data-v="qd_Q3"></span>, <span data-v="qd_Q4"></span> e
+        <span data-v="qd_Q5"></span> no mais alto. Quase todo o contraste está entre o primeiro quintil e os demais.</p>
+
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela: regressão principal (H1)">
+        <table class="regressao">
+          <caption>Regressão principal (H1), passo 1</caption>
+          <tbody>
+            <tr><th scope="row">Desfecho</th><td>Δlog(atendidos + 1), dez/2023 → dez/2024</td></tr>
+            <tr><th scope="row">β por 10 pessoas/1.000 hab.</th><td><span data-v="H1_b"></span></td></tr>
+            <tr><th scope="row">Do p25 ao p75 da exposição</th><td><span data-v="H1_p25_p75"></span></td></tr>
+            <tr><th scope="row">Valor-p</th><td><span data-v="H1_p"></span></td></tr>
+            <tr><th scope="row">Municípios · clusters</th><td><span data-v="amostra"></span> · <span data-v="clusters"></span> regiões de saúde</td></tr>
+            <tr><th scope="row">Controles</th><td>macrorregião, log da pop. 2023, % 60+, log do PIB per capita 2021, capital</td></tr>
+            <tr><th scope="row">Erro-padrão</th><td>agrupado por região de saúde (CR1)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="tecnico">
+        <summary>Para quem quer o detalhe</summary>
+        <p>β = <span data-v="H1_b"></span> por 10 pessoas/1.000 hab., <span data-v="H1_p"></span>, n = <span data-v="amostra"></span>,
+          <span data-v="clusters"></span> clusters. Com controles, os quintis 2 a 5 ficam de <span data-v="qc_total_q2"></span>% a
+          <span data-v="qc_total_q5"></span>% abaixo do quintil 1.</p>
+      </details>
+
+      <h3 id="r-h2">7.2 H2: o teste que poderia derrubar o desenho derrubou</h3>
+      <p>Se o desenho estiver certo, a exposição de 2023 não deveria prever nada <strong>antes</strong> da reforma. Rodei a
+        mesma regressão em cada ano anterior, de dezembro de 2016 a dezembro de 2023.</p>
+      <p>Ela previa. Em <span data-v="H2_positivas"></span> janelas o coeficiente é positivo: municípios com mais copagamento
+        cresciam <strong>mais</strong> antes da reforma. Nas janelas limpas (sem pandemia e sem a Portaria 675), ir do p25 ao
+        p75 estava associado a <span data-v="H2_limpas_p25_p75"></span>% de crescimento a mais por ano. O teste conjunto
+        rejeita tendências paralelas com folga: <span data-v="H2_wald7"></span> nas 7 janelas e <span data-v="H2_wald4"></span>
+        só nas 4 limpas. H2 está refutada.</p>
+
+      <figure class="grafico central" id="fig-janelas" aria-labelledby="fig-janelas-t" aria-describedby="fig-janelas-r">
+        <figcaption id="fig-janelas-t" class="fig-titulo">Inclinação da exposição em cada ano: antes da reforma e no passo 1 (β por 10 pessoas/1.000 hab., IC 95%)</figcaption>
+        <div class="legenda" data-legenda="janelas"></div>
+        <div class="plot" data-grafico="janelas"></div>
+        <p id="fig-janelas-r" class="resumo">Antes da reforma, <span data-v="H2_positivas"></span> das inclinações são positivas; no passo 1 a inclinação fica negativa
+          (<span data-v="H1_b"></span>).</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div data-tabela="janelas"></div></details>
+      </figure>
+
+      <p>O que acontece no passo 1 é que esse sinal se <strong>inverte</strong>. Mas, com tendências diferentes já antes, não
+        há como saber que parte da inversão é gratuidade e que parte é outra coisa.</p>
+      <details class="tecnico">
+        <summary>Para quem quer o detalhe</summary>
+        <p>Inclinações pré de <span data-v="H2_b_min"></span> a <span data-v="H2_b_max"></span> por 10 pessoas/1.000 hab.; média
+          das 4 limpas <span data-v="H2_media_limpas"></span>. Wald conjunto com erro agrupado por região de saúde entre
+          janelas. Por faixa, nas janelas limpas, o contraste com o quintil 1 é positivo e cresce de
+          <span data-v="qc_pre_q2"></span> (quintil 2) a <span data-v="qc_pre_q5"></span> (quintil 5).</p>
+      </details>
+
+      <h3>7.3 Por que isso acontece: a dose mede o alcance</h3>
+      <p>A exposição ao copagamento acompanha quase perfeitamente o alcance prévio do programa: a correlação de postos entre
+        a exposição de 2023 e a taxa de atendimento de 2023 é de <span data-v="spearman"></span>. Medir “quanta gente pagava”
+        é, na prática, medir “quanta gente o programa já atendia”.</p>
+      <p>E municípios onde o programa atendia pouca gente tendem a crescer mais, antes e depois das reformas, porque partem
+        de uma base pequena e têm mais espaço para crescer. Isso é <strong>convergência</strong>, e não tem relação direta com
+        o preço no balcão. O número negativo de H1 é essa convergência aparecendo, não um efeito da gratuidade.</p>
+      <p class="nota">Esta leitura veio depois de ver os resultados e serve para explicar o sinal, não para trocar de modelo.
+        Os vereditos seguem as regras escritas antes.</p>
+      <details class="tecnico">
+        <summary>Para quem quer o detalhe (análise post-hoc)</summary>
+        <p>Controlando o nível de atendimento inicial, o coeficiente vira positivo (do p25 ao p75, <span data-v="posthoc_nivel"></span>%),
+          mas a pré-tendência piora: as 7 janelas ficam positivas e significativas. Com a exposição medida como fração
+          (copagamento/total), cuja correlação com o alcance é bem menor (<span data-v="spearman_frac"></span>),
+          β = <span data-v="frac_b"></span> por 10 p.p. (p = <span data-v="frac_p"></span>), e a pré-tendência também falha.
+          Nenhuma especificação passa no teste de H2.</p>
+      </details>
+
+      <h3 id="r-h3">7.4 H3: o controle negativo passa, mas não salva o desenho</h3>
+      <p>Quem retira só remédio de hipertensão não foi afetado pelo preço, porque esses itens são gratuitos desde 2011. Se a
+        exposição previsse muito o crescimento desse grupo, seria sinal de confusão. Do p25 ao p75, a associação é de
+        <span data-v="H3_p25_p75"></span>; <span data-v="H3_p"></span>. Pela regra, H3 está sustentada.</p>
+      <p>Mas olhando por faixa, a hipertensão repete o padrão do total: os quintis 2 a 5 crescem de <span data-v="qc_hip_max"></span>% a
+        <span data-v="qc_hip_min"></span>% menos do que o quintil 1. A forma linear esconde isso. É mais um sinal de que o
+        que separa os municípios é o nível de alcance, e não a dose de copagamento.</p>
+
+      <figure class="grafico" id="fig-h1h3" aria-labelledby="fig-h1h3-t" aria-describedby="fig-h1h3-r">
+        <figcaption id="fig-h1h3-t" class="fig-titulo">Do p25 ao p75 da exposição: total (H1) e só hipertensão (H3), em %, com IC 95%</figcaption>
+        <div class="plot" data-grafico="h1h3"></div>
+        <p id="fig-h1h3-r" class="resumo">Total: <span data-v="H1_p25_p75"></span>. Só hipertensão: <span data-v="H3_p25_p75"></span>.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div data-tabela="h1h3"></div></details>
+      </figure>
+
+      <figure class="grafico" id="fig-qcontr" aria-labelledby="fig-qcontr-t" aria-describedby="fig-qcontr-r">
+        <figcaption id="fig-qcontr-t" class="fig-titulo">Diferença de cada quintil para o quintil 1, com controles (em log, IC 95%): total e só hipertensão</figcaption>
+        <div class="legenda" data-legenda="qcontr"></div>
+        <div class="plot" data-grafico="qcontr"></div>
+        <p id="fig-qcontr-r" class="resumo">Total: quintis 2 a 5 de <span data-v="qc_total_q2"></span>% a <span data-v="qc_total_q5"></span>% abaixo do quintil 1.
+          Só hipertensão: de <span data-v="qc_hip_max"></span>% a <span data-v="qc_hip_min"></span>%.</p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div data-tabela="qcontr"></div></details>
+      </figure>
+
+      <h3>7.5 Robustez: onde o número some</h3>
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela: especificações alternativas">
+        <table class="robustez">
+          <caption class="sr-only">Especificações alternativas</caption>
+          <thead><tr><th scope="col">Especificação</th><th scope="col">Resultado</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Por região de saúde (<span data-v="rs_regioes"></span> regiões; reduz o vaivém entre vizinhos)</th><td><span data-v="rs_H1"></span> do p25 ao p75; perto de zero</td></tr>
+            <tr><th scope="row">Diferença longa, dez/2022 → dez/2024</th><td>β = <span data-v="longa_b"></span>; zero</td></tr>
+            <tr><th scope="row">Desfecho em variação da taxa por 1.000 hab.</th><td><span data-v="dtaxa_b"></span> por 1.000 (p = <span data-v="dtaxa_p"></span>)</td></tr>
+            <tr><th scope="row">Exposição em fração</th><td>p = <span data-v="frac_p"></span></td></tr>
+            <tr><th scope="row">Exposição winsorizada</th><td><span data-v="wins"></span></td></tr>
+            <tr><th scope="row">Sem capitais</th><td><span data-v="sem_cap"></span></td></tr>
+            <tr><th scope="row">Ponderado pela população</th><td><span data-v="ponderado"></span></td></tr>
+            <tr><th scope="row">Só quem estava apenas no copagamento</th><td>β = <span data-v="so_copag_b"></span> por 10/1.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>As especificações municipais repetem o número negativo, mas as que tiram parte da convergência ou do vaivém entre
+        municípios ficam perto de zero. Por região de saúde, a pré-tendência também falha (p = <span data-v="rs_H2_limpas_p"></span>
+        nas 4 janelas limpas), e o controle negativo dá p = <span data-v="rs_H3_p"></span>.</p>
+
+      <h3>7.6 O segundo passo (fevereiro de 2025), secundário</h3>
+      <p>Repeti o desenho com a exposição de dezembro de 2024 e o crescimento até dezembro de 2025. A dose é pequena (mediana
+        de <span data-v="exp24_p50"></span> por 1.000; <span data-v="p2_zeros"></span> dos <span data-v="p2_n"></span> municípios da amostra sem
+        copagamento). Do p25 ao p75, <span data-v="p2_H1"></span>% no total e <span data-v="p2_H3"></span>% em só hipertensão. Aqui
+        os três testes falham: H1 e H2 refutadas, e o controle negativo também, já que a hipertensão se move quase tanto
+        quanto o total. Além disso, em fevereiro de 2025 o credenciamento foi aberto a 758 municípios ao mesmo tempo. Este
+        passo não permite nenhuma conclusão sobre o preço.</p>
+      <p class="nota"><strong>Fora do escopo desta versão:</strong> estudo de eventos em painel e placebo por permutação.</p>
+    </section>
+
+    <!-- 10. CONCLUSÃO -->
+    <section id="conclusao" class="capitulo" aria-labelledby="t-conclusao">
+      <p class="num-cap">Capítulo 8</p>
+      <h2 id="t-conclusao">Conclusão, limitações e referências</h2>
+      <h3>A resposta direta</h3>
+      <p class="frase" data-v="conclusao"></p>
+      <div class="duas-colunas">
+        <div>
+          <h3>O que dá para dizer</h3>
+          <ul>
+            <li>O atendimento do programa cresceu no período: <span data-v="taxa_2023"></span>, <span data-v="taxa_2024"></span> e
+              <span data-v="taxa_2025"></span> pessoas por 1.000 habitantes em dezembro de 2023, 2024 e 2025.</li>
+            <li>A exposição ao copagamento mede, na prática, o alcance prévio do programa (correlação de <span data-v="spearman"></span>).</li>
+            <li>Municípios com alcance baixo crescem mais, antes e depois das reformas.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>O que não dá para dizer</h3>
+          <ul>
+            <li>Não dá para afirmar que a gratuidade reduziu o atendimento. O número negativo é associação e se explica pela convergência.</li>
+            <li>Também não dá para afirmar que a gratuidade não teve efeito. O desenho não tem força para separar o efeito de
+              tudo o que mudou junto. Um resultado nulo ou inconclusivo também é resultado, e está publicado como tal.</li>
+          </ul>
+        </div>
+      </div>
+      <h3>O que eu faria com mais tempo ou com outros dados</h3>
+      <ul>
+        <li>Dados mensais, não só de dezembro, para olhar o que acontece mês a mês em torno de julho de 2024 e fevereiro de 2025.</li>
+        <li>A base de farmácias credenciadas com data de entrada, para separar o preço da abertura de farmácias.</li>
+        <li>Vendas por canal (balcão pago e programa) por município, para saber se a gratuidade trouxe pacientes novos ou só
+          mudou o canal de quem já comprava.</li>
+        <li>Um grupo de comparação melhor: municípios com o mesmo alcance prévio e doses diferentes.</li>
+      </ul>
+      <h3 id="limitacoes">Limitações</h3>
+      <ul class="limitacoes">
+        <li><strong>Dado ecológico.</strong> A unidade é o município, não a pessoa.</li>
+        <li><strong>Atribuição.</strong> A pessoa é contada no município da farmácia, não no de residência.</li>
+        <li><strong>Fotografia de um mês.</strong> Cada ano é representado por dezembro; não há o acumulado anual nem a sazonalidade dentro do ano.</li>
+        <li><strong>2026 parcial.</strong> Outubro de 2026 só aparece como descrição.</li>
+        <li><strong>Mudanças simultâneas.</strong> Inclusão de itens (2023 e 2024), abertura do credenciamento (2025), campanhas e a recuperação depois da pandemia acontecem ao mesmo tempo que a gratuidade.</li>
+        <li><strong>“Atendido” não é tratamento.</strong> Pessoa atendida não quer dizer adesão ao tratamento nem doença controlada.</li>
+        <li><strong>Sem vendas privadas.</strong> Parte do crescimento pode ser só a migração do balcão pago para o programa.</li>
+        <li><strong>Revisões.</strong> O portal atualiza os arquivos (<code>dt_atualizacao</code>); os números aqui são da versão baixada em 03/12/2026.</li>
+        <li><strong>Farmácias credenciadas.</strong> A base não pôde ser baixada (a API exigiu chave).</li>
+      </ul>
+      <p class="nota"><strong>Fora do escopo desta versão:</strong> H4 (equidade com modelos de contagem), H5 (municípios que saem
+        do zero), estudo de eventos em painel, permutação, explorador municipal e versão em inglês.</p>
+
+      <h3>Referências</h3>
+      <ol class="referencias">
+        <li>Ministério da Saúde. [MGDI] Programa Farmácia Popular do Brasil. Portal de Dados Abertos do SUS.
+          <a href="https://dadosabertos.saude.gov.br/dataset/mgdi-programa-farmacia-popular-do-brasil">dadosabertos.saude.gov.br/dataset/mgdi-programa-farmacia-popular-do-brasil</a>.
+          Licença CC BY-ND 3.0. Acesso em 03/12/2026.</li>
+        <li>Ministério da Saúde. Farmácia Popular: Legislação (Lei 10.858/2004, Decreto 5.090/2004, Portarias GM/MS 675/2023, 4.811/2024 e 6.613/2025).
+          <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao">gov.br/saude</a>.</li>
+        <li>Agência Gov. Ministério da Saúde anuncia 100% de gratuidade no Farmácia Popular e abre credenciamento a todos os
+          municípios do país. 13/02/2025.
+          <a href="https://agenciagov.ebc.com.br/noticias/202502/ministerio-da-saude-anuncia-100-de-gratuidade-no-farmacia-popular-e-abre-credenciamento-a-todos-os-municipios-do-pais">agenciagov.ebc.com.br</a>.</li>
+        <li>Agência Brasil. Farmácia Popular passa a oferecer 39 dos 41 itens de graça. 11/07/2024.</li>
+        <li>IBGE. SIDRA: tabelas 6579 (estimativas de população), 4709 e 9514 (Censo 2022) e 5938 (PIB dos municípios).
+          <a href="https://apisidra.ibge.gov.br/">apisidra.ibge.gov.br</a>. Malha municipal: API de malhas v3
+          (<a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">servicodados.ibge.gov.br</a>).</li>
+        <li>victoroshiro. saude_municipios (semântica dos mesmos arquivos).
+          <a href="https://github.com/victoroshiro/saude_municipios">github.com/victoroshiro/saude_municipios</a>.</li>
+        <li>Callaway, B.; Goodman-Bacon, A.; Sant’Anna, P. H. C. Difference-in-Differences with a Continuous Treatment. arXiv:2107.02637, 2021 (revisado em 2025).
+          <a href="https://arxiv.org/abs/2107.02637">arxiv.org/abs/2107.02637</a>.</li>
+        <li>Angrist, J. D.; Pischke, J.-S. Mostly Harmless Econometrics. Princeton University Press, 2009.</li>
+      </ol>
+      <p><strong>Código e outros estudos.</strong> Código da análise (SQL no DuckDB e Python), auditoria e registro de decisões:
+        disponível sob pedido (o repositório ainda não é público). Outro estudo do Lab sobre genéricos: <a href="/lab/farma/">/lab/farma</a>.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p data-v="aviso_1">Projeto independente de portfólio, feito com dados públicos. Sem vínculo, patrocínio ou aprovação da EMS ou do Ministério da Saúde.</p>
+    <p data-v="aviso_2">Conteúdo educacional. Não é orientação médica nem de uso de medicamentos.</p>
+    <p>Sem rastreamento e sem cookies. Números congelados em 03/12/2026 a partir de dados públicos.</p>
+  </footer>
+
+  <div class="dica-plot" id="dica-global" hidden></div>
+</body>
+</html>

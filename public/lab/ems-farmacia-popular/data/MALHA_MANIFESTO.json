@@ -1,0 +1,24 @@
+{
+  "url": "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?intrarregiao=municipio&qualidade=minima&formato=application/json",
+  "data_acesso": "2026-12-03",
+  "bruto": {
+    "arquivo": "dados/malha/br_municipios_minima.topojson",
+    "bytes": 1428796,
+    "sha256": "b509836495fa76a9adf620a2a5c57b462b745bbb0613e9d98cc1123d494edc21"
+  },
+  "saida": {
+    "arquivo": "site/public/data/malha_municipios.json",
+    "bytes": 983408,
+    "sha256": "a490fc7885bede091e7404a4390f97ac579c65e34d90ca5262e85247d06c8de3"
+  },
+  "parametros": {
+    "fator_grade": 8,
+    "tolerancia_dp": 3.0,
+    "metodo": "Douglas-Peucker por arco (topologia preservada)"
+  },
+  "municipios": 5570,
+  "arcos_antes": 16490,
+  "arcos": 16490,
+  "pontos_antes": 85189,
+  "pontos_depois": 58147
+}

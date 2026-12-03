@@ -139,3 +139,8 @@
 - Site estático em `public/lab/bayer-farmacovigilancia/` (build Vite; fonte em `D:\GitHub Projects\sites interativos para processos seletivos\Bayer\site`, só agregados congelados, células < 3 suprimidas), card `bayer-farmacovigilancia` no fim de `content/lab.ts` e capa `public/media/lab-bayer-farmacovigilancia.webp` (1280 × 800).
 - Não publicado: aguarda ordem do usuário.
 - Verificação: `astro check` 0 erros, `pnpm test` 15/15, `pnpm build` ok (PDFs do CV regerados e descartados). `pnpm auditar`: 0 falhas e 0 avisos em `/lab/bayer-farmacovigilancia/` (axe claro/escuro, 1440 e 390 px, sem JS com 15.574 caracteres). O total ainda tem 36 falhas, todas de antes e fora deste item: link `/curato/` ausente em `dist/` (22), `/lab/gmt/` (5), `/lab/planta-2d-3d/` (7) e `/lab/orcamento-3d/` (2).
+
+## 2026-12-03: Lab "Remédio de graça muda o quê?" (Farmácia Popular, diferenças-em-diferenças)
+- Site estático em `public/lab/ems-farmacia-popular/` (build Vite; fonte em `D:\GitHub Projects\sites interativos para processos seletivos\EMS\site`, só agregados municipais congelados; o build confere o SHA-256 dos JSON e da malha), card `ems-farmacia-popular` no fim de `content/lab.ts` e capa `public/media/lab-ems-farmacia-popular.webp` (1280 × 800, abertura com o mapa).
+- Não publicado: aguarda ordem do usuário.
+- Verificação: `astro check` 0 erros, `pnpm test` 15/15, `pnpm build` ok (PDFs do CV regerados e descartados). `pnpm auditar --so=ems-farmacia-popular`: 0 falhas e 0 avisos (axe claro/escuro, 1440 e 390 px, sem JS com 22.658 caracteres). Lighthouse desktop 92/100/100/100 (LCP 1,3 s, CLS 0); mobile 56/100/100/100 (servidor local sem gzip). As falhas restantes do `pnpm auditar` são anteriores e fora deste item (`/curato/`, gmt, planta-2d-3d, orcamento-3d).
