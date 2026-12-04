@@ -11,7 +11,7 @@ const PORTA = 4334;
 const SAIDA = 'docs/lighthouse';
 const paginas = [
   ['inicio', '/'], ['projetos', '/projetos/'], ['mover', '/projetos/mover/'], ['sobre', '/sobre/'],
-  ['curriculo', '/curriculo/'], ['contato', '/contato/'], ['lab', '/lab/'], ['lab-cidade', '/lab/cidade/'], ['en-inicio', '/en/'],
+  ['curriculo', '/curriculo/'], ['contato', '/contato/'], ['lab', '/lab/'], ['lab-cidade', '/lab/cidade/'], ['lab-boticario-atelie', '/lab/boticario-atelie/'], ['en-inicio', '/en/'],
 ];
 const categorias = ['performance', 'accessibility', 'best-practices', 'seo'];
 

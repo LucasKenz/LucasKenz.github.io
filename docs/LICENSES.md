@@ -12,3 +12,5 @@
 | `content/lab-dados/banco.json` | Banco Central do Brasil — SGS, https://www3.bcb.gov.br/sgspub/ | BCB | dados abertos, com citação da fonte |
 | `content/lab-dados/farma.json` | Anvisa — CMED (lista de preços), dados abertos de medicamentos e SNGPC, https://dados.anvisa.gov.br/dados/ | Anvisa | Creative Commons Atribuição (portal de dados abertos) |
 | `content/lab-dados/energia.json` | ONS — Dados Abertos, curva de carga horária, https://dados.ons.org.br/ · INMET — dados históricos, https://portal.inmet.gov.br/dadoshistoricos | ONS · INMET | dados abertos, com citação da fonte |
+| `public/lab/boticario-atelie/` (build do Ateliê de Fragrâncias) | repositório local `boticario/`; licenças de cada asset em `boticario/docs/LICENCAS.md` | Lucas Kenzo | código e modelos do autor; fotos Pexels (Pexels License, crédito na página); humano MPFB/MakeHuman CC0; fontes DM Sans e Fraunces SIL OFL 1.1; base de perfumes CC BY 4.0 a partir da Wikipedia (CC BY-SA 4.0) |
+| `public/media/lab-boticario-atelie.webp` | pôster da abertura do Ateliê (foto Pexels 6037111, Milada Vigerova, com frasco 3D próprio) | Lucas Kenzo / Milada Vigerova | Pexels License + do autor |

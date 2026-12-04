@@ -1,0 +1,29 @@
+{
+ "quadros": {
+  "alto": 120,
+  "leve": 60
+ },
+ "tamanho": {
+  "alto": [
+   1280,
+   827
+  ],
+  "leve": [
+   640,
+   414
+  ]
+ },
+ "bytes": {
+  "alto": 2605414,
+  "leve": 534478
+ },
+ "poster": {
+  "quadro": 1,
+  "bytes": 19022
+ },
+ "poster_borrifo": {
+  "quadro": 60,
+  "bytes": 18720
+ },
+ "fundo_bytes": 36860
+}

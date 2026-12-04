@@ -218,4 +218,15 @@ export const lab: LabItem[] = [
     tecnica: { pt: 'DuckDB SQL · teste-negativo · regressão logística · relógio radial em D3 · Observable Plot', en: 'DuckDB SQL · test-negative design · logistic regression · D3 radial clock · Observable Plot' },
     status: 'pronto',
   },
+  {
+    slug: 'boticario-atelie',
+    href: '/lab/boticario-atelie/',
+    nome: { pt: 'Ateliê de Fragrâncias', en: 'Fragrance Atelier' },
+    frase: {
+      pt: 'Componha um perfume nota a nota, veja-o evaporar no frasco e numa loja em miniatura, com dados de 75 perfumes reais. Projeto independente, sem vínculo com a marca.',
+      en: 'Compose a perfume note by note and watch it evaporate in the bottle and in a miniature shop, using data from 75 real perfumes. Independent, unaffiliated (page in Portuguese).',
+    },
+    tecnica: { pt: 'React Three Fiber · partículas GPGPU · vidro e líquido em GLSL · DuckDB SQL · lift', en: 'React Three Fiber · GPGPU particles · GLSL glass and liquid · DuckDB SQL · lift' },
+    status: 'pronto',
+  },
 ];
