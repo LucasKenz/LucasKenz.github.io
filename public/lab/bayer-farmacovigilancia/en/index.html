@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What spontaneous reports say (and what they don't)</title>
+  <meta name="description" content="Safety signals in FAERS spontaneous reports for oral anticoagulants: method, validation with controls and the limits of report-based pharmacovigilance." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="What spontaneous reports say (and what they don't)" />
+  <meta property="og:description" content="Pharmacovigilance with public FAERS data: oral anticoagulants, validation controls, age, dose and reporter type." />
+  <meta property="og:image" content="https://lucaskenz.github.io/lab/bayer-farmacovigilancia/og.png" />
+  <meta property="og:url" content="https://lucaskenz.github.io/lab/bayer-farmacovigilancia/en/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="alternate" hreflang="pt-BR" href="https://lucaskenz.github.io/lab/bayer-farmacovigilancia/" />
+  <link rel="alternate" hreflang="en" href="https://lucaskenz.github.io/lab/bayer-farmacovigilancia/en/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%2300a888'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="/lab/bayer-farmacovigilancia/assets/main-BRrWnPZN.js"></script>
+  <link rel="stylesheet" crossorigin href="/lab/bayer-farmacovigilancia/assets/main-Cfr1CEC1.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Skip to content</a>
+
+  <nav class="sumario" aria-label="Chapters">
+    <ol>
+      <li><a href="#abertura">Opening</a></li>
+      <li><a href="#contexto">Context</a></li>
+      <li><a href="#hipoteses">Hypotheses</a></li>
+      <li><a href="#dados">Data</a></li>
+      <li><a href="#metodo">Method</a></li>
+      <li><a href="#validacao">Validation</a></li>
+      <li><a href="#exploracao">Exploration</a></li>
+      <li><a href="#resultados">Results</a></li>
+      <li><a href="#conclusao">Conclusion</a></li>
+      <li><a href="#limites">Limitations</a></li>
+      <li class="idioma"><a href="../" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+    </ol>
+  </nav>
+
+  <aside class="aviso-topo" aria-label="Notice">
+    <p><strong>Notice.</strong> <span data-v="aviso_1">Independent portfolio project using public data from the FDA and Anvisa. No affiliation with, sponsorship by or approval from Bayer, the FDA or Anvisa.</span> <span data-v="aviso_2">Spontaneous reports do not prove causation or measure risk. Educational content. Do not change any treatment without medical advice.</span></p>
+  </aside>
+  <noscript><p class="aviso-topo">The charts, tables and numbers on this site are loaded with JavaScript. Please enable it to see the results.</p></noscript>
+
+  <main id="conteudo">
+    <!-- 1. OPENING -->
+    <section id="abertura" class="capitulo abertura" aria-labelledby="t-abertura">
+      <div class="abertura-cab">
+        <p class="sobretitulo">Pharmacovigilance with public data · FAERS <span data-v="periodo"></span></p>
+        <h1 id="t-abertura">What spontaneous reports say <span class="leve">(and what they don't)</span></h1>
+        <p class="lide">A spontaneous report is someone saying: “I took this medicine and this happened”.
+          Together, millions of them form the main early-warning system for drug safety after approval.
+          This study uses those reports to look at oral anticoagulants and shows, with data, how far they can take us.</p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-fig" aria-describedby="abertura-resumo">
+          <canvas id="mar" role="img" aria-label="Dots representing reports of oral anticoagulants"></canvas>
+          <p id="abertura-resumo" class="sr-only" data-v="abertura_resumo"></p>
+          <p class="legenda-mar" aria-hidden="true">Each dot ≈ <span class="por-ponto">100</span> cases · colour = drug · in step 3, grey = no bleeding mentioned</p>
+        </figure>
+        <div class="scrolly-passos">
+          <div class="passo" data-passo="0">
+            <p>Each dot stands for about <span class="por-ponto">100</span> cases in which an oral anticoagulant was the <strong>primary suspect</strong>.
+              That is <span data-v="n_anticoag_ps"></span> cases received by the FDA over 20 quarters.</p>
+          </div>
+          <div class="passo" data-passo="1">
+            <p>Split by drug: apixaban, rivaroxaban, dabigatran, edoxaban and warfarin.
+              The size of each group depends on how much each drug is used <em>and</em> how much it is reported. It is not risk.</p>
+          </div>
+          <div class="passo" data-passo="2">
+            <p>Lit up: the cases that mention at least one <strong>bleeding</strong> term from the approved list
+              (<span data-v="n_pts"></span> MedDRA terms).</p>
+          </div>
+          <div class="passo" data-passo="3">
+            <p class="pergunta">Does the excess of bleeding reports change with age? And how much of it survives
+              once we account for <em>who</em> reported it?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CONTEXT -->
+    <section id="contexto" class="capitulo" aria-labelledby="t-contexto">
+      <p class="num-cap">2</p>
+      <h2 id="t-contexto">Context</h2>
+      <div class="texto">
+        <p><strong>Pharmacovigilance</strong> is monitoring the safety of a medicine after it reaches the market.
+          Clinical trials have thousands of selected patients; real-world use has millions, older, with more diseases and more drugs at the same time.</p>
+        <p>The cheapest and fastest source is <strong>spontaneous reporting</strong>: doctors, pharmacists, patients,
+          lawyers and the manufacturers themselves report an event they suspect is related to a medicine.
+          In the US, these reports go to <strong>FAERS</strong>, the FDA's adverse event database, published every quarter.</p>
+        <p><strong>Oral anticoagulants</strong> (the direct ones, called DOACs: apixaban, rivaroxaban, dabigatran and edoxaban; and the older warfarin)
+          are taken long term, mostly by older people with atrial fibrillation or thrombosis. Their typical adverse event, bleeding,
+          depends on age, dose and kidney function. It is the class where the limits of spontaneous reporting show most clearly.</p>
+        <p class="destaque">A report does not say how many people took the medicine. Without that denominator, nothing here is a rate, incidence or risk:
+          these are <strong>proportions of reports</strong>.</p>
+      </div>
+    </section>
+
+    <!-- 3. OBJECTIVE, QUESTION, HYPOTHESES -->
+    <section id="hipoteses" class="capitulo" aria-labelledby="t-hipoteses">
+      <p class="num-cap">3</p>
+      <h2 id="t-hipoteses">Objective, question and hypotheses</h2>
+      <div class="texto">
+        <p><strong>Objective.</strong> Build a reproducible signal-detection pipeline on FAERS, validate it with known controls
+          and measure how the bleeding signal for oral anticoagulants varies with age, dose, reporter type and period.</p>
+        <blockquote class="pergunta-bloco">In spontaneous reports of oral anticoagulants, does the relative excess of bleeding reports
+          change with age and reported dose, and how much of that signal survives when the reporter type is taken into account?</blockquote>
+        <p>The decision criteria were written down and committed <strong>before</strong> any number was computed
+          (H1 in commit <code>dfb15cb</code>; H2 and H4 in <code>57607a7</code>; H3, H5, BCPNN/EBGM and regression in <code>06a5332</code>).
+          H3 and H5 came in a second round, after the main version.</p>
+      </div>
+      <div class="cartoes" id="cartoes-hipoteses"></div>
+    </section>
+
+    <!-- 4. DATA -->
+    <section id="dados" class="capitulo" aria-labelledby="t-dados">
+      <p class="num-cap">4</p>
+      <h2 id="t-dados">Data</h2>
+      <div class="texto">
+        <p>Source: the FAERS quarterly files (<a href="https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html">FDA, Quarterly Data Extract</a>),
+          20 quarters from <span data-v="periodo"></span>. Everything was joined and cleaned with <strong>SQL in DuckDB</strong> and Python, with automated tests.</p>
+        <h3>Anatomy of a case</h3>
+        <p>A FAERS case is spread across several tables linked by the report identifier (<code>primaryid</code>):</p>
+      </div>
+      <div class="anatomia" role="list">
+        <div class="tab-faers" role="listitem"><strong>DEMO</strong><span>who and when: age, sex, country, <code>occp_cod</code> (who reported), dates, case version</span></div>
+        <div class="tab-faers" role="listitem"><strong>DRUG</strong><span>the drugs and the role of each: primary suspect (PS), secondary suspect (SS), concomitant (C); name, active ingredient, dose</span></div>
+        <div class="tab-faers" role="listitem"><strong>REAC</strong><span>the reactions, as MedDRA preferred terms (PT)</span></div>
+        <div class="tab-faers" role="listitem"><strong>OUTC · INDI · THER</strong><span>outcome, indication and therapy dates</span></div>
+      </div>
+      <div class="texto">
+        <h3>A dirty database: the cleaning funnel</h3>
+        <p>The same case shows up in several versions (each follow-up adds a new row), the FDA deletes cases,
+          and identical reports arrive through more than one route. Following FDA guidance, I kept the latest version
+          of each case, dropped deleted cases, removed duplicates (same age, sex, country, event date, drugs and reactions)
+          and left out follow-ups of cases first received before the window.</p>
+      </div>
+      <figure class="grafico" id="g-funil">
+        <figcaption><span class="g-titulo">From raw rows to the analysis database</span>
+          <span class="g-sub">Cases left after each cleaning step</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p>Drug names arrive typed by hand (“XARELTO 20MG”, “eliquis”, foreign brands). I used the active ingredient
+          supplied by the FDA (<code>prod_ai</code>) and, when it is missing, my own versioned and tested dictionary.
+          “Bleeding” is my own list of <span data-v="n_pts"></span> MedDRA terms (out of <span data-v="n_candidatos"></span> candidates),
+          reviewed one by one and approved before any calculation; the list is at the end of the page.</p>
+        <h3>What is missing from the fields</h3>
+        <p>The age analysis only uses cases with an age. Across the whole database, age is filled in for <span data-v="pct_idade_base"></span> of cases.</p>
+      </div>
+      <figure class="grafico" id="g-completude">
+        <figcaption><span class="g-titulo">Field completeness by drug</span>
+          <span class="g-sub">% of cases (drug as PS or SS) with the field filled in</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <figure class="grafico" id="g-notificador-base">
+        <figcaption><span class="g-titulo">Who reports, across the database</span>
+          <span class="g-sub">Cases in the main database by reporter type</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+    </section>
+
+    <!-- 5. METHOD -->
+    <section id="metodo" class="capitulo" aria-labelledby="t-metodo">
+      <p class="num-cap">5</p>
+      <h2 id="t-metodo">Method: the 2×2 table</h2>
+      <div class="texto">
+        <p>Without a denominator of exposed patients, pharmacovigilance compares <strong>proportions within the reports</strong>.
+          For each drug–event pair, we count how many cases fall into each cell:</p>
+        <ul>
+          <li><strong>a</strong>: with the drug and with the event; <strong>b</strong>: with the drug, without the event;</li>
+          <li><strong>c</strong>: without the drug, with the event; <strong>d</strong>: neither.</li>
+        </ul>
+        <p>The <strong>ROR</strong> (reporting odds ratio) is (a/b)/(c/d); the <strong>PRR</strong> is a/(a+b) divided by c/(c+d).
+          A ROR of 3 means: among the drug's reports, the odds that a report mentions the event are 3 times those of the other reports.
+          It does <strong>not</strong> mean 3 times the risk.</p>
+        <p>Main signal criterion: lower bound of the ROR 95% CI above 1, with a ≥ 3.
+          Secondary, classic criterion (Evans): PRR ≥ 2, Yates-corrected χ² ≥ 4 and a ≥ 3.</p>
+        <p><strong>The Bayesian version.</strong> With few reports, the ROR jumps around: 3 cases where 0.5 were expected give a huge ROR.
+          Bayesian methods <strong>shrink</strong> the estimate towards “nothing special” until there is enough data.
+          <strong>BCPNN</strong> measures the IC (information component), the log2 of observed over expected with half a case added
+          to both sides; there is a signal if its lower bound, IC025, is above 0. <strong>EBGM</strong> (MGPS) learns a prior
+          from <span data-v="mgps_pares"></span> drug–term pairs of the database itself and uses the geometric mean of the posterior; there is a signal if EB05 ≥ 2.
+          Both were checked against reference R packages (PhViD and openEBGM).</p>
+      </div>
+
+      <div class="dois-por-dois" id="i-2x2">
+        <div class="presets" role="group" aria-label="Real examples">
+          <span class="rot">Examples from the study:</span>
+        </div>
+        <div class="grade-2x2">
+          <div class="vazio"></div>
+          <div class="cab">With the event</div>
+          <div class="cab">Without the event</div>
+          <div class="cab lado">With the drug</div>
+          <label class="cel"><span>a</span><input type="number" min="0" step="1" data-cel="a" aria-label="Cell a: with the drug and with the event" /></label>
+          <label class="cel"><span>b</span><input type="number" min="0" step="1" data-cel="b" aria-label="Cell b: with the drug, without the event" /></label>
+          <div class="cab lado">Without the drug</div>
+          <label class="cel"><span>c</span><input type="number" min="0" step="1" data-cel="c" aria-label="Cell c: without the drug, with the event" /></label>
+          <label class="cel"><span>d</span><input type="number" min="0" step="1" data-cel="d" aria-label="Cell d: without the drug and without the event" /></label>
+        </div>
+        <div class="controle-a">
+          <label for="slider-a">Drag cell <strong>a</strong> (b, c and d stay fixed):</label>
+          <input id="slider-a" type="range" min="0" max="600" step="1" />
+        </div>
+        <div class="saida-2x2" aria-live="polite"></div>
+        <figure class="grafico mini" id="g-2x2">
+          <figcaption><span class="g-titulo">ROR with 95% CI, on a log scale</span>
+            <span class="g-sub">The vertical line is ROR = 1 (no disproportionality)</span></figcaption>
+          <div class="area"></div>
+        </figure>
+        <p class="nota">This calculator works in the browser only to show how the method responds to the counts.
+          The study's numbers come from the frozen files; when you pick an example, the frozen value appears alongside for checking.
+          The BCPNN IC is shown next to the unshrunk log2 of observed/expected: lower cell <strong>a</strong> and watch them drift apart.
+          EBGM depends on the prior fitted on the whole database and is not recomputed here; for the examples, the frozen value is shown.</p>
+      </div>
+    </section>
+
+    <!-- 6. VALIDATION -->
+    <section id="validacao" class="capitulo" aria-labelledby="t-validacao">
+      <p class="num-cap">6</p>
+      <h2 id="t-validacao">Validation: does the method get right what we already know?</h2>
+      <div class="texto">
+        <p>A ROR always returns a number. Before interpreting any new signal, I tested whether the method separates pairs
+          <strong>known to be associated</strong> (positive controls) from pairs <strong>with no association</strong> (negative controls).
+          The panel has <span data-v="n_pos"></span> positives and <span data-v="n_neg"></span> negatives: 3 chosen from the product labels
+          (finerenone–hyperkalaemia, warfarin–INR increased, dabigatran–dyspepsia) and the rest from the OMOP and EU-ADR
+          reference sets, with upper gastrointestinal bleeding (UGIB) as the event.</p>
+      </div>
+      <div class="kpis" id="kpis-h1"></div>
+      <div class="filtros" role="group" aria-label="Validation analysis variant">
+        <label>Drug role
+          <select id="f-val-papel"><option value="PS">Primary suspect (PS)</option><option value="PS+SS">PS + secondary (PS+SS)</option></select></label>
+        <label>Event definition
+          <select id="f-val-evento"><option value="estrita">Narrow (main)</option><option value="ampla">Broad</option></select></label>
+        <label>Signal criterion
+          <select id="f-val-crit">
+            <optgroup label="Frequentist"><option value="ror">ROR 95% CI &gt; 1 (main)</option><option value="evans">Evans (PRR ≥ 2, χ² ≥ 4)</option></optgroup>
+            <optgroup label="Bayesian"><option value="bcpnn">BCPNN (IC025 &gt; 0)</option><option value="ebgm">EBGM (EB05 ≥ 2)</option></optgroup>
+          </select></label>
+      </div>
+      <figure class="grafico" id="g-validacao">
+        <figcaption><span class="g-titulo">Positive and negative controls</span>
+          <span class="g-sub">ROR and 95% CI, log scale. Highlighted: pairs meeting the chosen criterion</span></figcaption>
+        <div class="legenda" aria-hidden="true">
+          <span><i class="mk mk-sinal"></i> meets the criterion</span>
+          <span><i class="mk mk-nao"></i> does not</span>
+          <span><i class="mk mk-sup"></i> a &lt; 3: suppressed</span>
+        </div>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <h3>The errors, in plain sight</h3>
+        <p><strong>False negative: fluoxetine–UGIB.</strong> <span data-v="fluox_a"></span> cases, ROR <span data-v="fluox_ror"></span>
+          (95% CI <span data-v="fluox_ic"></span>): the interval touches 1 and the criterion does not flag it.</p>
+        <p><strong>False positive: acarbose–UGIB.</strong> <span data-v="acarb_a"></span> cases, ROR <span data-v="acarb_ror"></span>
+          (95% CI <span data-v="acarb_ic"></span>). In the Stage 2 audit, all of these cases came from China, sent by the manufacturer.
+          The hypothesis is geographic and source concentration; I did not investigate the cause.</p>
+        <p><strong>A calibration bias.</strong> If the method were neutral, the negatives would have a ROR around 1.
+          The median of the <span data-v="neg_ror_def"></span> negatives with a defined ROR is <span data-v="neg_mediana"></span>, and only
+          <span data-v="neg_ic1"></span> of the intervals contain 1. There is a <strong>downward</strong> bias. The simplest hypothesis:
+          the “all other reports” background is full of drugs with many bleeding reports (antithrombotics, anti-inflammatories).
+          Every ROR against the overall background is read with this caveat.</p>
+        <p class="nota">Of the <span data-v="n_neg"></span> negatives, only <span data-v="neg_aval"></span> have 3 or more cases.
+          With fewer than 3, a pair can never signal and specificity would be trivial; so the deciding specificity is that of the evaluable ones.
+          Counts below 3 are shown as suppressed.</p>
+        <p class="veredito"><span class="selo selo-ok">H1 <span data-v="veredito_H1"></span></span>
+          The 3 project positives were detected, sensitivity was <span data-v="sens"></span> and specificity in evaluable negatives,
+          <span data-v="espec"></span>: above the pre-registered thresholds (0.70 and 0.75). The method can be used, with the errors and bias stated above.</p>
+        <h3>And with the Bayesian criteria?</h3>
+        <p>Switch the criterion in the selector above. <strong>BCPNN</strong> matches the ROR: sensitivity <span data-v="bcpnn_sens"></span>,
+          specificity in evaluable negatives <span data-v="bcpnn_espec"></span>, with the same false negative and the same false positive.
+          <strong>EBGM</strong> with EB05 ≥ 2 is more conservative: sensitivity <span data-v="ebgm_sens"></span> (specificity
+          <span data-v="ebgm_espec"></span>). It misses modest, known effects such as dabigatran–dyspepsia (EBGM <span data-v="dabi_ebgm"></span>,
+          EB05 <span data-v="dabi_eb05"></span>; with BCPNN, IC025 <span data-v="dabi_ic025"></span>). That is not a flaw: EBGM sits on the
+          observed/expected scale, like the PRR, and the threshold of 2 asks for a large excess. The Bayesian criteria are secondary; the ROR decides H1.</p>
+      </div>
+    </section>
+
+    <!-- 7. EXPLORATION -->
+    <section id="exploracao" class="capitulo" aria-labelledby="t-exploracao">
+      <p class="num-cap">7</p>
+      <h2 id="t-exploracao">Exploration: reports over time</h2>
+      <div class="texto">
+        <p>Each case enters in the quarter the FDA first received it. A spike in the series does not mean more events:
+          it may be a company sending a batch, a news alert or a lawsuit.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Drug for the series">
+        <label>Drug <select id="f-serie-farmaco"></select></label>
+      </div>
+      <figure class="grafico" id="g-serie-casos">
+        <figcaption><span class="g-titulo">Cases per quarter</span>
+          <span class="g-sub">Drug as primary suspect; quarter of first appearance</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="duas-col">
+        <figure class="grafico" id="g-serie-hem">
+          <figcaption><span class="g-titulo">% of cases mentioning bleeding</span>
+            <span class="g-sub">Per quarter</span></figcaption>
+          <div class="area"></div>
+          <p class="resumo"></p>
+        </figure>
+        <figure class="grafico" id="g-serie-prof">
+          <figcaption><span class="g-titulo">% of cases reported by health professionals</span>
+            <span class="g-sub">Physician, pharmacist or other health professional</span></figcaption>
+          <div class="area"></div>
+          <p class="resumo"></p>
+        </figure>
+      </div>
+      <div class="texto">
+        <h3>The two rivaroxaban spikes</h3>
+        <p>Rivaroxaban has two spikes, in 2022 Q1 and 2023 Q2. In those quarters the sender is almost entirely the same manufacturer:
+          <span data-v="pico1_jj"></span> and <span data-v="pico2_jj"></span> of cases, against <span data-v="outros_jj"></span> in the other 18 quarters.
+          In 2023 Q2, the share of cases with bleeding drops to <span data-v="pico2_hem"></span> (<span data-v="outros_hem"></span> in the other quarters).
+          The hypothesis is a batch submission; this is a descriptive picture, with no cause investigated.</p>
+        <p class="nota">External events (approvals, generics, regulatory alerts) only enter the series with a checked source.
+          In this version, annotations come from the data alone.</p>
+      </div>
+    </section>
+
+    <!-- 8. RESULTS -->
+    <section id="resultados" class="capitulo" aria-labelledby="t-resultados">
+      <p class="num-cap">8</p>
+      <h2 id="t-resultados">Results</h2>
+      <div class="texto">
+        <p class="destaque">The drugs appear side by side only to save space. Volume, countries and who reports vary a lot between them:
+          comparing one drug with another here does <strong>not</strong> tell which is safer.</p>
+        <p>Database: <span data-v="n_base"></span> cases; <span data-v="casos_hem"></span> of them mention bleeding.
+          Main analysis with the drug as primary suspect (PS).</p>
+        <div class="filtros" role="group" aria-label="Drug role in the results">
+          <label>Drug role
+            <select id="f-res-papel"><option value="PS">Primary suspect (PS)</option><option value="PS+SS">PS + secondary (sensitivity)</option></select></label>
+        </div>
+
+        <h3>H2. Age</h3>
+        <p>Within each drug, does the share of reports mentioning bleeding rise with age? Cochran-Armitage trend test, α = 0.01 per drug.</p>
+      </div>
+      <figure class="grafico" id="g-idade">
+        <figcaption><span class="g-titulo">% of cases mentioning bleeding, by age band</span>
+          <span class="g-sub">Wilson 95% CI. The grey line is the background: cases of other drugs in the same band</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p class="veredito"><span class="selo selo-ok">H2 <span data-v="veredito_H2"></span></span>
+          Increase with age in <span data-v="h2_aumento"></span> evaluable drugs (criterion: at least 4).
+          The trend test does not guarantee a rise at every step: warfarin peaks at 65–79, edoxaban dips before rising and apixaban is flat between 65–79 and 80+.
+          In the background the gradient barely exists, so the increase belongs to the anticoagulants, not to the database. Even so, adjusting the ROR for age hardly moves it (adjustment table below).</p>
+        <h3>Disproportionality by stratum</h3>
+        <p>Bleeding disproportionality in each stratum, always against the background of the same stratum.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Forest plot stratum and measure">
+        <label>Stratify by <select id="f-floresta-estrato">
+          <option value="idade">Age band</option><option value="sexo">Sex</option><option value="ano">Year received</option></select></label>
+        <label>Measure and criterion <select id="f-floresta-medida">
+          <optgroup label="Frequentist"><option value="ror">ROR (95% CI &gt; 1)</option></optgroup>
+          <optgroup label="Bayesian"><option value="bcpnn">BCPNN (IC025 &gt; 0)</option><option value="ebgm">EBGM (EB05 ≥ 2)</option></optgroup></select></label>
+      </div>
+      <figure class="grafico" id="g-floresta">
+        <figcaption><span class="g-titulo">Bleeding disproportionality by stratum</span>
+          <span class="g-sub">Estimate and interval for the chosen measure, grouped by drug; in orange, strata meeting the criterion</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p>Frequentist and Bayesian almost always agree here, because the counts are large and shrinkage barely acts.
+          Across the <span data-v="bayes_estratos"></span> strata (age, sex, reporter and year, in PS and PS+SS), the ROR signals in
+          <span data-v="sinais_ror"></span>, BCPNN in <span data-v="sinais_bcpnn"></span> and EBGM in <span data-v="sinais_ebgm"></span>.
+          The disagreements are EBGM's alone: apixaban among consumers and edoxaban with no sex reported, the strata with the smallest excess.</p>
+
+        <h3>H4. Who reports</h3>
+        <p>The same calculation, redone in three universes: all reporters; health professionals only (physician, pharmacist, other professional);
+          consumers only. Each universe has its own background.</p>
+      </div>
+      <figure class="grafico" id="g-notificador">
+        <figcaption><span class="g-titulo">Bleeding ROR: all × professionals × consumers</span>
+          <span class="g-sub">95% CI, log scale</span></figcaption>
+        <div class="legenda" id="leg-notif" aria-hidden="true"></div>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p class="veredito"><span class="selo selo-ok">H4 <span data-v="veredito_H4"></span></span>
+          The ROR changes between professionals and consumers in <span data-v="h4_mudam"></span> of the 5 drugs (criterion: at least 3; z test, α = 0.01)
+          and the signal survives in all 5. The direction is the opposite of what is usually assumed: restricting to professionals <strong>raises</strong> the ROR.
+          Consumer reports about anticoagulants rarely mention bleeding; in the background, the share of bleeding is almost the same for
+          professionals (<span data-v="fundo_prof"></span>) and consumers (<span data-v="fundo_cons"></span>).</p>
+        <p>Part of this change comes from the background, not the drug: the median ROR of the negative controls rises from
+          <span data-v="cal_todos"></span> (all) to <span data-v="cal_prof"></span> (professionals) and <span data-v="cal_cons"></span> (consumers).
+          So the ratio between the RORs cannot be attributed entirely to the drug.</p>
+      </div>
+      <figure class="grafico" id="g-calibracao">
+        <figcaption><span class="g-titulo">Calibration of negative controls by universe</span>
+          <span class="g-sub">Median ROR of negatives with a defined ROR; ideally 1</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+
+      <div class="texto">
+        <h3>Adjustments: does the ROR change when controlling for age, sex, reporter and year?</h3>
+        <p>Mantel-Haenszel ROR: combines the strata and returns an “adjusted” ROR, one factor at a time or all together.</p>
+      </div>
+      <figure class="grafico" id="g-mh">
+        <figcaption><span class="g-titulo">Crude and adjusted ROR (Mantel-Haenszel)</span>
+          <span class="g-sub">95% CI, log scale</span></figcaption>
+        <div class="legenda" id="leg-mh" aria-hidden="true"></div>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p>Single-factor adjustments move the ROR only a little. Adjusting for the reporter also moves it little: the large effect appears
+          when the universe is <em>restricted</em>, not when the strata are pooled.</p>
+
+        <h3>Adjustment by logistic regression</h3>
+        <p>Mantel-Haenszel adjusts for a few factors at a time. Logistic regression adjusts for everything at once, as in the “adjusted ROR” literature:
+          bleeding ~ drug + age + sex + reporter + year + number of concomitant drugs, one model per drug against the background
+          (the <span data-v="n_base"></span> cases in the database).</p>
+      </div>
+      <figure class="grafico" id="g-regressao">
+        <figcaption><span class="g-titulo">Bleeding ROR: crude, Mantel-Haenszel and logistic regression</span>
+          <span class="g-sub">95% CI, log scale, drug as PS</span></figcaption>
+        <div class="legenda" id="leg-reg" aria-hidden="true"></div>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p>The adjustment moves little for all 5: no adjusted ROR leaves the range of 0.8 to 1.25 times the crude one, and the regression agrees with Mantel-Haenszel.
+          Within the <span data-v="reg_n"></span> anticoagulant reports (<span data-v="reg_hem"></span> with bleeding), the covariates
+          say more about the reporting than about the patient: consumer reports have an OR of <span data-v="reg_or_cons"></span> of mentioning bleeding
+          (vs professionals), and age 80+, an OR of <span data-v="reg_or80"></span> (vs 18–64).</p>
+        <p class="destaque">The table also shows the within-class OR against warfarin. It does <strong>not</strong> compare safety:
+          warfarin as primary suspect is a small, selected group, and the indication is unknown in
+          <span data-v="reg_ind_desc"></span> reports. Without a denominator of exposed patients, none of these numbers says which drug bleeds less.</p>
+
+        <h3>H3. Dose</h3>
+        <p>The dose comes from the primary-suspect row, in mg per intake, classified as <strong>reduced</strong> or <strong>standard</strong>
+          according to each DOAC's label (e.g. apixaban 2.5 vs 5 mg; rivaroxaban 15 vs 20 mg). Warfarin, dosed by INR, is left out.
+          Many reports have no dose: the analysis uses only those that do.</p>
+      </div>
+      <figure class="grafico" id="g-h3a">
+        <figcaption><span class="g-titulo">H3a. % on a reduced dose, by age band</span>
+          <span class="g-sub">Among cases with a reduced or standard dose; Wilson 95% CI</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <figure class="grafico" id="g-h3b">
+        <figcaption><span class="g-titulo">H3b. Bleeding with reduced vs standard dose</span>
+          <span class="g-sub">Within-drug odds ratio, 95% CI, log scale</span></figcaption>
+        <div class="legenda" id="leg-h3b" aria-hidden="true"></div>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p class="veredito"><span class="selo selo-ok">H3 <span data-v="veredito_H3"></span></span>
+          (a) Reduced doses become more common with age in <span data-v="h3a_aumento"></span> DOACs (apixaban: <span data-v="apix_red_jovem"></span>
+          at 18–64 and <span data-v="apix_red_80"></span> at 80+). (b) The share of reports with bleeding differs between doses in
+          <span data-v="h3b_difere"></span> DOACs; in those three, the share is higher with the reduced dose.</p>
+        <p class="destaque">This does <strong>not</strong> mean the reduced dose causes bleeding. It is prescribed to people who are older,
+          weigh less or have worse kidney function, and FAERS has neither weight nor kidney function. For apixaban, the difference (OR <span data-v="apix_h3b_or"></span>)
+          nearly disappears when adjusting for age alone: <span data-v="apix_h3b_mh"></span>.</p>
+
+        <h3>H5. Replication in Brazil (VigiMed)</h3>
+        <p>VigiMed is Anvisa's reporting database. I redid the calculation on <span data-v="vig_n"></span> reports
+          (<span data-v="vig_hem"></span> with bleeding), with a list of <span data-v="vig_pts"></span> terms in Portuguese,
+          mapped one to one to the FAERS list and approved before the calculation. VigiMed does not separate primary from secondary suspects
+          and has a different background (dominated by vaccines), so the comparison is about <strong>direction</strong> only, not size.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Reporter universe in VigiMed">
+        <label>Reporter in VigiMed <select id="f-h5-universo">
+          <option value="todos">All</option><option value="profissionais">Health professionals only</option><option value="consumidores">Consumers only</option></select></label>
+      </div>
+      <figure class="grafico" id="g-h5">
+        <figcaption><span class="g-titulo">Bleeding ROR: FAERS × VigiMed</span>
+          <span class="g-sub">95% CI, log scale; in orange, those meeting the criterion. VigiMed follows the selector, FAERS stays fixed</span></figcaption>
+        <div class="legenda" id="leg-h5" aria-hidden="true"></div>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p class="veredito"><span class="selo selo-ok">H5 <span data-v="veredito_H5"></span></span>
+          The direction repeats in <span data-v="h5_replicam"></span> evaluable drugs: warfarin <span data-v="vig_varf"></span>,
+          rivaroxaban <span data-v="vig_riva"></span> and apixaban <span data-v="vig_apix"></span>. The positive control warfarin–INR increased
+          also shows up (<span data-v="vig_inr_a"></span> reports, ROR <span data-v="vig_inr_ror"></span>).
+          And the reporter effect points the same way as in FAERS: for apixaban, the ROR is <span data-v="vig_apix_prof"></span> among professionals
+          and <span data-v="vig_apix_cons"></span> among consumers.</p>
+        <p class="nota">Out of scope in this version: H4b (rivaroxaban litigation period), which would require quarters before the 5-year window.</p>
+      </div>
+    </section>
+
+    <!-- 9. CONCLUSION -->
+    <section id="conclusao" class="capitulo" aria-labelledby="t-conclusao">
+      <p class="num-cap">9</p>
+      <h2 id="t-conclusao">Interpretation and conclusion</h2>
+      <div class="texto">
+        <p class="frase-final"><strong>Who reports changes the size of the signal more than age does.</strong></p>
+        <p>The method was validated before being used: it gets the known controls right, misses one positive and one negative, and has a downward bias
+          against the overall background. With it, bleeding reports for the 5 oral anticoagulants are disproportionate in every stratum.
+          The share of reports with bleeding rises with age for all 5, but adjusting the ROR for age hardly changes it.
+          Restricting to health professionals, however, raises the ROR (apixaban: <span data-v="apix_todos"></span> for all,
+          <span data-v="apix_prof"></span> for professionals, <span data-v="apix_cons"></span> for consumers), and part of that comes from the change of background.</p>
+        <p>The extras do not change the story. BCPNN agrees with the ROR; EBGM is stricter and only disagrees where the excess is smallest.
+          Logistic regression barely moves the ROR. Reduced doses are more common among older patients, and the bleeding differences by dose
+          carry the confounding by age and kidney function. In VigiMed, the direction repeats, including the reporter effect.</p>
+        <p>For a safety team, the practical lesson is that <strong>the size of a signal depends on who reports</strong>:
+          a ROR computed over all reporters mixes two populations that describe events differently.</p>
+        <p class="destaque">A report is not risk. The denominator here is reports, not exposed patients.
+          No number on this page measures how often bleeding happens, compares the safety of the drugs or should guide treatment.</p>
+      </div>
+    </section>
+
+    <!-- 10. LIMITATIONS AND REFERENCES -->
+    <section id="limites" class="capitulo" aria-labelledby="t-limites">
+      <p class="num-cap">10</p>
+      <h2 id="t-limites">Limitations and references</h2>
+      <div class="texto">
+        <h3>Limitations</h3>
+        <ul class="lista-limites">
+          <li><strong>No denominator of exposed patients.</strong> There is no rate, incidence or risk; only proportions of reports.</li>
+          <li><strong>Under-reporting and stimulated reporting.</strong> Only a fraction of events is reported, and the fraction changes with news, lawsuits and batch submissions.</li>
+          <li><strong>Residual duplicates.</strong> Deduplication needs complete age, sex, date and country; incomplete cases may remain duplicated.</li>
+          <li><strong>Free-text drug names.</strong> The dictionary covers the study drugs and the controls; rare misspellings may slip through.</li>
+          <li><strong>Incomplete age and dose.</strong> Age is filled in for <span data-v="pct_idade_base"></span> of cases in the database and for only <span data-v="pct_idade_riva"></span> of rivaroxaban cases; structured dose is also often missing (Data chapter). The dose analysis (H3) uses only cases with a dose, and the dose does not say why it was reduced.</li>
+          <li><strong>No kidney function, INR, weight or comorbidities.</strong> Precisely the factors that weigh most on bleeding.</li>
+          <li><strong>FAERS is mostly from the US</strong> (<span data-v="pct_us"></span> of cases): prescribing, doses and access differ from Brazil.</li>
+          <li><strong>Own list of terms</strong>, not the official MedDRA SMQ (licensed).</li>
+          <li><strong>VigiMed</strong>: no split between primary and secondary suspect, no deduplication beyond the identifier, a background dominated by vaccines; good for direction, not size.</li>
+          <li><strong>Regression</strong>: the indication is unknown for most anticoagulant cases, and the model has no kidney function, weight or INR.</li>
+          <li><strong>Reference controls</strong> (OMOP, EU-ADR) were built for health records and claims, not spontaneous reports; some negatives are not independent (lamivudine and abacavir; fluticasone and salmeterol).</li>
+          <li><strong>Downward calibration bias</strong> against the overall background (median of negatives <span data-v="neg_mediana"></span>).</li>
+          <li><strong>Drop in reports from professionals</strong> in the database in 2026 Q2; I did not investigate the cause.</li>
+          <li><strong>Counts below 3 are suppressed</strong> throughout the page, to protect privacy.</li>
+          <li>The results are <strong>not fit for clinical decisions</strong>.</li>
+        </ul>
+
+        <h3>References</h3>
+        <ol class="refs">
+          <li>FDA. FAERS Quarterly Data Extract Files. <a href="https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html">fis.fda.gov</a>.</li>
+          <li>openFDA, drug/event (count checks). <a href="https://open.fda.gov/apis/drug/event/">open.fda.gov</a>.</li>
+          <li>Evans SJW, Waller PC, Davis S. Use of proportional reporting ratios (PRRs) for signal generation from spontaneous adverse drug reaction reports. <em>Pharmacoepidemiol Drug Saf</em> 2001;10(6):483–6.</li>
+          <li>Bland JM, Altman DG. The odds ratio. <em>BMJ</em> 2000;320:1468 (example used in the ROR tests).</li>
+          <li>Ryan PB et al. Defining a reference set to support methodological research in drug safety. <em>Drug Saf</em> 2013;36 Suppl 1:S33–S47 (OMOP).</li>
+          <li>Coloma PM et al. A reference standard for evaluation of methods for drug safety signal detection using electronic healthcare record databases. <em>Drug Saf</em> 2013;36(1):13–23 (EU-ADR).</li>
+          <li>Labels (USPI, DailyMed): Kerendia (finerenone), warfarin sodium (Teva), Pradaxa (dabigatran), cited in the control panel.</li>
+          <li>Bate A et al. A Bayesian neural network method for adverse drug reaction signal generation. <em>Eur J Clin Pharmacol</em> 1998;54:315–21 (BCPNN).</li>
+          <li>Norén GN, Hopstadius J, Bate A. Shrinkage observed-to-expected ratios for robust and transparent large-scale pattern discovery. <em>Stat Methods Med Res</em> 2013;22(1):57–69 (closed-form IC).</li>
+          <li>DuMouchel W. Bayesian data mining in large frequency tables, with an application to the FDA spontaneous reporting system. <em>Am Stat</em> 1999;53(3):177–90 (MGPS/EBGM).</li>
+          <li>R packages used for checking only: PhViD 1.0.8 and openEBGM 0.11.0 (CRAN).</li>
+          <li>Anvisa. Open pharmacovigilance data (VigiMed) and data dictionary. <a href="https://dados.anvisa.gov.br/dados/Documentacao_e_Dicionario_de_Dados_Farmacovigilancia.pdf">dados.anvisa.gov.br</a>.</li>
+          <li>FAERS disproportionality studies of anticoagulants: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6775265">PMC6775265</a>; <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12232983/">PMC12232983</a>.</li>
+        </ol>
+
+        <h3>Bleeding terms used</h3>
+        <p>Own list, approved before the calculations: <span data-v="n_pts"></span> terms included out of <span data-v="n_candidatos"></span> candidates.
+          Counts are cases in the main database. For VigiMed, the Portuguese list has <span data-v="vig_pts"></span> included terms,
+          also approved before the calculation (counts are reports). The “reason” column was written in Portuguese during the review and is kept as approved.</p>
+      </div>
+      <div class="pts-busca">
+        <label>List <select id="pts-lista"><option value="faers">FAERS (English)</option><option value="vigimed">VigiMed (Portuguese)</option></select></label>
+        <label for="busca-pts">Filter terms</label>
+        <input id="busca-pts" type="search" placeholder="e.g. haemorrhage, gastrointestinal" autocomplete="off" />
+        <label class="chk"><input type="checkbox" id="pts-so-incluidos" checked /> included only</label>
+      </div>
+      <div class="tabela-rolagem pts" tabindex="0" role="region" aria-label="Bleeding terms">
+        <table id="tabela-pts"></table>
+      </div>
+      <div class="texto">
+        <h3>Code and reproducibility</h3>
+        <p>Pipeline in Python and SQL (DuckDB), with <code>pytest</code> tests for deduplication, names and formulas. Numbers frozen on
+          <span data-v="congelado_em"></span> (analysis commit <code data-v="commit"></code>); the site only reads those files, checked by SHA-256 at build time.
+          <span id="link-codigo">Code repository: available on request.</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p data-v="aviso_1">Independent portfolio project using public data from the FDA and Anvisa. No affiliation with, sponsorship by or approval from Bayer, the FDA or Anvisa.</p>
+    <p data-v="aviso_2">Spontaneous reports do not prove causation or measure risk. Educational content. Do not change any treatment without medical advice.</p>
+    <p>Lucas Kenzo · <a href="/lab/">Lab</a></p>
+  </footer>
+
+</body>
+</html>

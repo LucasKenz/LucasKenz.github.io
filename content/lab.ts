@@ -190,10 +190,10 @@ export const lab: LabItem[] = [
     href: '/lab/bayer-farmacovigilancia/',
     nome: { pt: 'O que as notificações dizem', en: 'What adverse event reports say' },
     frase: {
-      pt: 'Farmacovigilância com dados públicos do FAERS: sinais de hemorragia nos anticoagulantes orais, validação com controles e como idade e tipo de notificador mudam o que se vê. Notificação não mede risco.',
-      en: 'Pharmacovigilance with public FAERS data: bleeding signals for oral anticoagulants, validation with control pairs, and how age and reporter type change what you see. Reports do not measure risk (page in Portuguese).',
+      pt: 'Farmacovigilância com dados públicos do FAERS: sinais de hemorragia nos anticoagulantes orais, validação com controles, frequentista e bayesiano lado a lado, e como idade, dose e tipo de notificador mudam o que se vê, com replicação no VigiMed. Notificação não mede risco.',
+      en: 'Pharmacovigilance with public FAERS data: bleeding signals for oral anticoagulants, validation with control pairs, frequentist and Bayesian side by side, and how age, dose and reporter type change what you see, replicated in VigiMed (Brazil). Reports do not measure risk (English version available on the page).',
     },
-    tecnica: { pt: 'DuckDB SQL · ROR/PRR com IC 95% · D3 · Observable Plot', en: 'DuckDB SQL · ROR/PRR with 95% CI · D3 · Observable Plot' },
+    tecnica: { pt: 'DuckDB SQL · ROR/PRR · BCPNN/EBGM · regressão logística · D3 · WebGL', en: 'DuckDB SQL · ROR/PRR · BCPNN/EBGM · logistic regression · D3 · WebGL' },
     status: 'pronto',
   },
   {
@@ -202,7 +202,7 @@ export const lab: LabItem[] = [
     nome: { pt: 'Remédio de graça muda o quê?', en: 'Does free medicine change anything?' },
     frase: {
       pt: 'O Farmácia Popular acabou com o copagamento entre 2024 e 2025. Com dados públicos por município, um desenho de diferenças-em-diferenças com dose e o teste de pré-tendência que mostrou por que o resultado é associação, não efeito causal.',
-      en: 'Brazil’s Farmácia Popular ended co-payments in 2024–2025. Using public municipal data, a dose-response difference-in-differences design and the pre-trend test that showed why the result is association, not a causal effect (page in Portuguese).',
+      en: 'Brazil’s Farmácia Popular ended co-payments in 2024–2025. Using public municipal data, a dose-response difference-in-differences design and the pre-trend test that showed why the result is association, not a causal effect (English version available on the page).',
     },
     tecnica: { pt: 'DuckDB SQL · diferenças-em-diferenças · mapa em canvas · D3 · Observable Plot', en: 'DuckDB SQL · difference-in-differences · canvas map · D3 · Observable Plot' },
     status: 'pronto',

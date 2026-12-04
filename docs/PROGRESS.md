@@ -154,3 +154,19 @@
 - Site estático em `public/lab/sanofi-influenza/` (build Vite; fonte em `D:\GitHub Projects\sites interativos para processos seletivos\Sanofi\site`, só agregados congelados, contagens de 1 a 4 suprimidas; o build confere o SHA-256 dos JSON), card `sanofi-influenza` no fim de `content/lab.ts` e capa `public/media/lab-sanofi-influenza.webp` (1280 × 800, relógio da temporada).
 - Não publicado: aguarda ordem do usuário.
 - Verificação: `astro check` 0 erros, `pnpm test` 15/15, `pnpm build` ok (PDFs do CV regerados ficaram fora do commit). `pnpm auditar --so=sanofi-influenza`: 1 página, 0 falhas, 0 avisos (axe claro/escuro, 1440 e 390 px, sem JS). `pnpm auditar --so=lab`: 27 páginas, 36 falhas, todas anteriores e fora deste item (`/curato/`, gmt, planta-2d-3d, orcamento-3d). Lighthouse (local, sem gzip) desktop 100/100/100/100, mobile 91/100/100/100.
+
+## 2026-12-03: Lab "Remédio de graça muda o quê?", extra explorador municipal
+- Novo build do site em `public/lab/ems-farmacia-popular/`: seção "Explorador municipal" (busca acessível por teclado → cartão com série de dez/2016 a dez/2025 contra o Brasil, posição na UF, exposição ao copagamento e o perfil do quintil, com a etiqueta "associação"). Um JSON novo congelado (`explorador.json`), com SHA-256 no manifesto. A conclusão não muda: efeito causal não identificado.
+- Não publicado: aguarda ordem do usuário.
+- Verificação: `astro check` 0 erros, `pnpm test` 15/15, `pnpm build` ok (PDFs do CV regerados ficaram fora do commit). `pnpm auditar --so=ems-farmacia-popular`: 1 página, 0 falhas, 0 avisos.
+
+## 2026-12-03: Lab "O que as notificações dizem", extras (Etapa 7)
+- Novo build em `public/lab/bayer-farmacovigilancia/`: H3 (dose) e H5 (replicação no VigiMed) com veredito, ROR ajustado por regressão logística, seletor frequentista × bayesiano (BCPNN/EBGM) na validação e nos estratos, abertura em WebGL (fallback canvas 2D) e versão em inglês em `/lab/bayer-farmacovigilancia/en/`. Um JSON congelado novo (`extras.json`), com SHA-256 no manifesto; os 7 anteriores não mudaram.
+- `content/lab.ts`: frase e técnica do item atualizadas (EN não diz mais "page in Portuguese").
+- Não publicado: aguarda ordem do usuário.
+- Verificação: `pnpm build` ok (PDFs do CV e relatório da auditoria regerados ficaram fora do commit). `pnpm auditar`: 45 páginas, 0 falhas e 0 avisos nas duas páginas Bayer; as 36 falhas são as antigas (curato, gmt, planta-2d-3d, orcamento-3d).
+
+## 2026-12-04: Lab "Remédio de graça muda o quê?", extra versão EN
+- Novo build do site em `public/lab/ems-farmacia-popular/`, agora com `en/index.html`: versão em inglês do site inteiro (capítulos 1 a 10 e o explorador municipal), com seletor pt-BR/EN, sobre os mesmos JSON congelados. A conclusão não muda: causal effect not identified.
+- `content/lab.ts`: a frase em EN não diz mais "page in Portuguese".
+- Verificação: suíte do EMS 347/347 (inclui os números e o axe da página em inglês, 1440 e 390 px). As verificações do portfólio não foram rodadas de novo, a pedido do usuário.

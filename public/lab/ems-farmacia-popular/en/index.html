@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Does free medicine change anything? · Farmácia Popular, public data</title>
+  <meta name="description" content="Public data on Brazil's Farmácia Popular: the end of co-payments (2024–2025), a dose-response difference-in-differences and the pre-trend test that sank it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Does free medicine change anything?" />
+  <meta property="og:description" content="Farmácia Popular, the end of co-payments and why public data do not identify the causal effect." />
+  <meta property="og:url" content="https://lucaskenz.github.io/lab/ems-farmacia-popular/en/" />
+  <meta property="og:image" content="https://lucaskenz.github.io/lab/ems-farmacia-popular/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="color-scheme" content="light" />
+  <link rel="alternate" hreflang="pt-BR" href="https://lucaskenz.github.io/lab/ems-farmacia-popular/" />
+  <link rel="alternate" hreflang="en" href="https://lucaskenz.github.io/lab/ems-farmacia-popular/en/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='6' width='12' height='4' rx='2' fill='%23008a6e'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="/lab/ems-farmacia-popular/assets/main-BYIVEafN.js"></script>
+  <link rel="stylesheet" crossorigin href="/lab/ems-farmacia-popular/assets/main-DwZVCrYx.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Skip to content</a>
+
+  <aside class="aviso-topo" aria-label="Notices">
+    <p><span data-v="aviso_1">Independent portfolio project built with public data. No affiliation with, sponsorship by or endorsement from EMS or the Brazilian Ministry of Health.</span>
+      <span data-v="aviso_2">Educational content. Not medical advice or guidance on the use of medicines.</span></p>
+  </aside>
+
+  <nav class="sumario" aria-label="Chapters">
+    <ol>
+      <li><a href="#abertura">Opening</a></li>
+      <li><a href="#contexto">Context</a></li>
+      <li><a href="#hipoteses">Hypotheses</a></li>
+      <li><a href="#dados">Data</a></li>
+      <li><a href="#metodo">Method</a></li>
+      <li><a href="#exploracao">Exploration</a></li>
+      <li><a href="#resultados">Results</a></li>
+      <li><a href="#equidade">Equity</a></li>
+      <li><a href="#margem">Who was left out</a></li>
+      <li><a href="#explorador">Explorer</a></li>
+      <li><a href="#conclusao">Conclusion</a></li>
+      <li class="idioma"><a href="../" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+    </ol>
+  </nav>
+  <noscript><p class="aviso-topo">The charts and numbers on this site are loaded with JavaScript. Please enable it to see them.</p></noscript>
+
+  <main id="conteudo">
+    <!-- 1. OPENING -->
+    <section id="abertura" class="capitulo abertura" aria-labelledby="t-abertura">
+      <div class="cab">
+        <p class="sobretitulo">Farmácia Popular · public data from SUS and IBGE · 2016–2025</p>
+        <h1 id="t-abertura">Does free medicine change anything?</h1>
+        <p class="lide">Between July 2024 and February 2025, Brazil’s Farmácia Popular (People’s Pharmacy) programme stopped
+          charging any part of the price of its medicines. This study asks whether the municipalities where more people used
+          to pay started serving more people, and shows why public data cannot answer that with confidence.</p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-fig fig-mapa" aria-describedby="abertura-resumo">
+          <div class="mapa-caixa">
+            <canvas id="mapa-abertura" role="img" aria-label="Map of Brazil by municipality: people served by Farmácia Popular per 1,000 inhabitants in December 2024"></canvas>
+          </div>
+          <div class="legenda-mapa" id="legenda-abertura" aria-hidden="true"></div>
+          <p id="abertura-resumo" class="resumo">In December 2024, the national rate was <span data-v="taxa_2024"></span> people
+            served per 1,000 inhabitants; <span data-v="zeros_2024"></span> municipalities recorded no dispensing at all in the month.</p>
+        </figure>
+        <div class="scrolly-passos">
+          <div class="passo" data-passo="0">
+            <p>In December 2023, <strong><span data-v="total_2023"></span></strong> people collected medicines through
+              Farmácia Popular in Brazil. In December 2025 there were <strong><span data-v="total_2025"></span></strong>.
+              Along the way, the programme removed the co-payment at the counter: the part of the price that patients still
+              paid for some items.</p>
+            <p class="nota-passo">On the map, each municipality lights up with the rate of people served per 1,000 inhabitants in December 2024.</p>
+          </div>
+          <div class="passo" data-passo="1">
+            <p>In grey, the <span data-v="zeros_2024"></span> municipalities with no dispensing through the programme in December 2024.
+              Zero does not mean nobody there has hypertension: it means no pharmacy in the municipality dispensed through the programme in that month.</p>
+          </div>
+          <div class="passo" data-passo="2">
+            <p>The question looks simple: where more people paid, did free dispensing bring in more people? The honest answer,
+              with these data, is that <strong>free dispensing cannot be separated from everything else that was changing</strong>.
+              This site explains how I reached that conclusion, which test knocked down the first reading and what it would
+              take to really answer it.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="resposta">
+        <p class="rotulo">The answer in one sentence</p>
+        <p class="frase" data-v="conclusao"></p>
+      </div>
+
+      <details class="lista-uf" id="lista-abertura">
+        <summary>Show the municipalities as a list, by state</summary>
+        <div class="lista-uf-corpo"></div>
+      </details>
+    </section>
+
+    <!-- 2. CONTEXT -->
+    <section id="contexto" class="capitulo" aria-labelledby="t-contexto">
+      <p class="num-cap">Chapter 2</p>
+      <h2 id="t-contexto">Context: what Farmácia Popular is</h2>
+      <p>Farmácia Popular do Brasil is a Ministry of Health programme that provides long-term medicines through ordinary
+        accredited pharmacies, the ones displaying the “Aqui Tem Farmácia Popular” sign. The patient brings the prescription
+        and an ID document, and the government pays the pharmacy.</p>
+      <p>Almost all items are medicines for chronic primary-care conditions: hypertension, diabetes, asthma, high
+        cholesterol. These are conditions for which the patient comes back every month, for years. It is precisely for
+        this kind of condition that a small price, paid every month, can decide whether a person keeps up the treatment or
+        gives up halfway.</p>
+      <p>For years the programme had two modalities. Under <strong>free dispensing</strong>, the medicine costs nothing. Under
+        <strong>co-payment</strong>, the government pays most of it and the patient pays the rest at the counter. That
+        difference ended in two steps:</p>
+
+      <figure class="linha-tempo" aria-labelledby="lt-titulo">
+        <figcaption id="lt-titulo" class="fig-titulo">Programme timeline</figcaption>
+        <ol>
+          <li><span class="quando">2004</span><span class="oque">Programme created (Law 10,858 of 13 April 2004 and Decree 5,090 of 20 May 2004), with the programme’s own pharmacies.</span></li>
+          <li><span class="quando">2006</span><span class="oque">Expansion to accredited private pharmacies (“Aqui Tem Farmácia Popular”).</span></li>
+          <li><span class="quando">2011</span><span class="oque">“Saúde Não Tem Preço” (Health Has No Price): hypertension and diabetes medicines become free.</span></li>
+          <li><span class="quando">7 Jun 2023</span><span class="oque">Ordinance GM/MS 675: contraceptives and osteoporosis medicines free; everything free for Bolsa Família beneficiaries.</span></li>
+          <li class="destaque"><span class="quando">4 Jul 2024</span><span class="oque"><strong>Ordinance GM/MS 4,811 (step 1):</strong> cholesterol, Parkinson’s, glaucoma and rhinitis medicines become free. That makes 39 of the 41 items free; only dapagliflozin and adult diapers remain under co-payment.</span></li>
+          <li class="destaque"><span class="quando">13 Feb 2025</span><span class="oque"><strong>Ordinance GM/MS 6,613 (step 2):</strong> the 2 remaining items become free and co-payment ends. Accreditation is opened to 758 municipalities that did not have the programme.</span></li>
+        </ol>
+        <p class="fonte">Sources: Farmácia Popular “Legislação” page (gov.br/saude); Agência Brasil, 11 Jul 2024 (“39 of the 41 items”); Agência Gov, 13 Feb 2025.</p>
+      </figure>
+
+      <p>The change shows up in the data themselves. In December 2023, <span data-v="copag_2023"></span> people were under
+        co-payment, 22.7% of everyone served. In December 2024, after step 1, there were <span data-v="copag_2024"></span>,
+        or 5.6%. By December 2025 co-payment no longer existed.</p>
+
+      <figure class="grafico" id="fig-copag" aria-labelledby="fig-copag-t" aria-describedby="fig-copag-r">
+        <figcaption id="fig-copag-t" class="fig-titulo">People served in December: total and how many were under co-payment</figcaption>
+        <div class="plot" data-grafico="copag"></div>
+        <p id="fig-copag-r" class="resumo">In December 2023, <span data-v="copag_2023"></span> of the <span data-v="total_2023"></span> people
+          served were under co-payment; in December 2024, <span data-v="copag_2024"></span> of <span data-v="total_2024"></span>.
+          By December 2025 the modality no longer existed.</p>
+        <details class="tabela-alt"><summary>Show table</summary><div data-tabela="copag"></div></details>
+      </figure>
+
+      <h3>Why this matters to a generics manufacturer</h3>
+      <p>Most of the programme’s medicines are generics for chronic conditions, and accredited pharmacies are a large channel
+        for that volume. If the price at the counter holds demand back, removing it changes where and how much volume grows.
+        Measuring this carefully is the kind of question a pharmaceutical data team needs to know how to ask, and to know
+        when it cannot be answered.</p>
+    </section>
+
+    <!-- 3. HYPOTHESES -->
+    <section id="hipoteses" class="capitulo" aria-labelledby="t-hipoteses">
+      <p class="num-cap">Chapter 3</p>
+      <h2 id="t-hipoteses">Objective, question and hypotheses</h2>
+      <p><strong>Objective.</strong> To check whether the municipalities most exposed to co-payment started serving more
+        people after co-payment ended, with a design that the data themselves can refute.</p>
+      <blockquote class="pergunta"><p>Did municipalities where more people paid co-payments in December 2023 start serving
+        more people after Ordinance 4,811 (July 2024), compared with municipalities where almost nobody paid? And does the
+        same hold for the second step, in February 2025?</p></blockquote>
+      <h3>Why July 2024, and not February 2025</h3>
+      <p>The best-known news is from February 2025, “100% free”. But the legislation and the data show that the big step came
+        earlier: in July 2024, 39 of the 41 items were already free. In February 2025 only 2 items were left, and
+        accreditation was opened at the same time. That is why the main event is July 2024, and February 2025 is a
+        secondary test.</p>
+      <h3>The hypotheses, and what would knock down each one</h3>
+      <p>The verdict rules were written before running any model.</p>
+      <div class="cartoes-h">
+        <article class="cartao-h">
+          <h4><span class="hid">H1</span> Dose-response</h4>
+          <p><strong>What I expect.</strong> The higher the exposure to co-payment in Dec 2023 (people under co-payment per
+            1,000 pop.), the larger the growth in people served from Dec 2023 to Dec 2024.</p>
+          <p><strong>What would knock it down.</strong> A negative, significant coefficient. Without significance, it is inconclusive.</p>
+          <p class="selo" data-selo="H1"><a href="#r-h1">Verdict in chapter 7: <span data-v="v_H1"></span></a></p>
+        </article>
+        <article class="cartao-h">
+          <h4><span class="hid">H2</span> Parallel trends</h4>
+          <p><strong>What I expect.</strong> Before the reform (Decembers from 2016 to 2023), the same exposure does <strong>not</strong>
+            predict growth.</p>
+          <p><strong>What would knock it down.</strong> A joint test of the 7 earlier windows (and of the 4 “clean” ones) with p &lt; 0.05.</p>
+          <p class="selo" data-selo="H2"><a href="#r-h2">Verdict in chapter 7: <span data-v="v_H2"></span></a></p>
+        </article>
+        <article class="cartao-h">
+          <h4><span class="hid">H3</span> Negative control</h4>
+          <p><strong>What I expect.</strong> Exposure predicts little or nothing of the growth among people who collect only
+            hypertension medicines, free since 2011.</p>
+          <p><strong>What would knock it down.</strong> A significant coefficient of similar size to H1’s.</p>
+          <p class="selo" data-selo="H3"><a href="#r-h3">Verdict in chapter 7: <span data-v="v_H3"></span></a></p>
+        </article>
+        <article class="cartao-h">
+          <h4><span class="hid">H4</span> Equity <span class="etiqueta">extra</span></h4>
+          <p><strong>What I expect.</strong> (a) Per capita reach is higher in higher-income municipalities; (b) that gap
+            narrowed after free dispensing.</p>
+          <p><strong>What would knock it down.</strong> (a) A negative, significant income coefficient. (b) A positive, significant
+            change from 2023 to 2025; without significance, it is inconclusive.</p>
+          <p class="selo" data-selo="H4"><a href="#r-h4">Verdict in chapter 8: (a) <span data-v="v_H4a"></span>; (b) <span data-v="v_H4b"></span></a></p>
+        </article>
+        <article class="cartao-h">
+          <h4><span class="hid">H5</span> Municipalities leaving zero <span class="etiqueta">extra</span></h4>
+          <p><strong>What I expect.</strong> Municipalities that leave zero from 2024 to 2025 are concentrated in specific
+            regions (descriptive).</p>
+          <p><strong>What would knock it down.</strong> A regional distribution equal to that of the municipalities at zero
+            (chi-square with p ≥ 0.05): inconclusive.</p>
+          <p class="selo" data-selo="H5"><a href="#r-h5">Verdict in chapter 9: <span data-v="v_H5"></span></a></p>
+        </article>
+      </div>
+      <p class="regra"><strong>The rule for being allowed to speak of an effect.</strong> I only use the word “effect” if H1, H2
+        and H3 are supported. If H2 fails, the results chapter is renamed “association”.</p>
+    </section>
+
+    <!-- 4. DATA -->
+    <section id="dados" class="capitulo" aria-labelledby="t-dados">
+      <p class="num-cap">Chapter 4</p>
+      <h2 id="t-dados">The data</h2>
+      <p>Everything comes from public databases, downloaded by script, with the access date and a fingerprint (sha256) of
+        each file. Before any model, I audited the files, and three things were not what they seemed.</p>
+      <ol class="achados">
+        <li><strong>The December figure is for the month, not the year.</strong> The portal publishes one value per
+          municipality in December of each year. It looks like the annual total, but it is not. Adding up Brazil in
+          December 2024 gives <span data-v="total_2024"></span> people. The official figure for the year 2024 is 24.7 million,
+          <span data-v="razao_oficial"></span> times more. So each value is “people served in the month of December”.
+          I always compare December with December, which also removes seasonality.</li>
+        <li><strong>People are counted where the pharmacy is, not where they live.</strong> In December 2024,
+          <span data-v="zeros_2024"></span> municipalities recorded zero people served. If the count were by the patient’s
+          address, this would be impossible: there are people with hypertension in every municipality. Zero means “no
+          pharmacy here dispensed through the programme that month”. That is why I also redid the main analysis by
+          <strong>health region</strong> (groups of neighbouring municipalities defined by SUS), where travel between towns matters less.</li>
+        <li><strong>Free dispensing came in two steps.</strong> This is the finding that changed the design (chapter 3).</li>
+      </ol>
+
+      <div class="cartoes-base">
+        <article class="cartao-base ok">
+          <h3><span class="icone" aria-hidden="true">✓</span> Farmácia Popular: people served</h3>
+          <dl>
+            <dt>Source</dt><dd>Ministry of Health, SUS Open Data Portal, “[MGDI] Programa Farmácia Popular do Brasil”</dd>
+            <dt>Breakdowns</dt><dd>total, free dispensing, co-payment, hypertension only, diabetes only, hypertension and diabetes, asthma</dd>
+            <dt>Period</dt><dd>Decembers from 2016 to 2025; October 2026 for description only</dd>
+            <dt>Level</dt><dd>municipality (5,570)</dd>
+            <dt>What is missing</dt><dd>Counted in the pharmacy’s municipality. Co-payment only exists for Dec 2023, Dec 2024 and Feb 2025.</dd>
+          </dl>
+        </article>
+        <article class="cartao-base ok">
+          <h3><span class="icone" aria-hidden="true">✓</span> Population</h3>
+          <dl>
+            <dt>Source</dt><dd>IBGE: estimates (SIDRA 6579) and the 2022 Census</dd>
+            <dt>Period</dt><dd>2016 to 2025</dd>
+            <dt>Level</dt><dd>municipality</dd>
+            <dt>What is missing</dt><dd>2023 has no estimate; I used the midpoint between the 2022 Census and the 2024 estimate.</dd>
+          </dl>
+        </article>
+        <article class="cartao-base ok">
+          <h3><span class="icone" aria-hidden="true">✓</span> Age and GDP</h3>
+          <dl>
+            <dt>Source</dt><dd>IBGE: 2022 Census (% aged 60 or over) and municipal GDP for 2021</dd>
+            <dt>Period</dt><dd>before the reform</dd>
+            <dt>Level</dt><dd>municipality</dd>
+          </dl>
+        </article>
+        <article class="cartao-base falta">
+          <h3><span class="icone" aria-hidden="true">✕</span> Accredited pharmacies</h3>
+          <dl>
+            <dt>Source</dt><dd>dados.gov.br</dd>
+            <dt>Status</dt><dd><strong>Not obtained:</strong> the API asked for an access key. Without it, pharmacy density is left out of the controls.</dd>
+          </dl>
+        </article>
+        <article class="cartao-base ok">
+          <h3><span class="icone" aria-hidden="true">✓</span> Municipal boundaries</h3>
+          <dl>
+            <dt>Source</dt><dd>IBGE, boundaries API v3 (minimum quality), simplified for the map</dd>
+            <dt>Use</dt><dd>drawing the map only; no number comes from it</dd>
+          </dl>
+        </article>
+      </div>
+
+      <p><strong>Licence.</strong> The portal’s data are under Creative Commons Attribution-NoDerivatives 3.0
+        (CC BY-ND 3.0), according to the portal footer. This site does not redistribute the files: it publishes only
+        statistics calculated from them, with the source cited.</p>
+      <p><strong>October 2026.</strong> The most recent file includes October 2026 (<span data-v="out_2026"></span> people).
+        It is a month other than December, so it does not enter any comparison.</p>
+      <details class="tecnico">
+        <summary>For those who want the detail</summary>
+        <p>14 resources from the PFPB dataset, all with HTTP 200 and sha256 in the manifest. The sum of the municipalities
+          slightly exceeds the Brazil total in every period (at most 0.61%), because someone served in two municipalities is
+          counted once in each. The audit and cleaning are in SQL on DuckDB (<code>analise/sql/auditoria.sql</code>,
+          <code>pipeline.sql</code>), with checks that stop the pipeline if anything does not match.</p>
+      </details>
+    </section>
+
+    <!-- 5. METHOD -->
+    <section id="metodo" class="capitulo" aria-labelledby="t-metodo">
+      <p class="num-cap">Chapter 5</p>
+      <h2 id="t-metodo">The method, in plain language</h2>
+      <p>There is no group of municipalities that “did not get” free dispensing: the rule changed for the whole country on
+        the same day. But the <strong>dose</strong> was different. In a municipality where many people paid co-payments, the
+        reform changed a lot. In a municipality where almost nobody paid, it changed little.</p>
+      <p>The idea, called <strong>dose-response difference-in-differences</strong>, is to compare growth in the number of
+        people served across municipalities with different doses. If free dispensing brought in new people, high-dose
+        municipalities should grow more than low-dose ones after the reform.</p>
+
+      <figure class="grafico" id="fig-ilustra" aria-labelledby="fig-ilustra-t" aria-describedby="fig-ilustra-r">
+        <figcaption id="fig-ilustra-t" class="fig-titulo">How the design works <span class="etiqueta">illustration, not the data</span></figcaption>
+        <div class="controles" role="group" aria-label="Illustration mode">
+          <button type="button" class="botao" data-ilustra="2" aria-pressed="true">Two doses</button>
+          <button type="button" class="botao" data-ilustra="5" aria-pressed="false">Five dose bands</button>
+        </div>
+        <div class="plot" data-grafico="ilustra"></div>
+        <p id="fig-ilustra-r" class="resumo">Illustration of the reasoning: if free dispensing brought in new people, the low-dose
+          and high-dose lines move together before the reform and diverge afterwards; with five bands, the gap grows with the dose.
+          The axis has no numbers on purpose.</p>
+      </figure>
+
+      <p>I measure the dose as <strong>people under co-payment in December 2023 per 1,000 inhabitants</strong>. The median
+        among municipalities with dispensing is <span data-v="exp23_p50"></span>, but the distribution has a long tail: 5% of
+        municipalities exceed <span data-v="exp23_p95"></span>. Only <span data-v="exp23_zeros"></span> of the
+        <span data-v="exp23_n"></span> municipalities with dispensing had nobody under co-payment.</p>
+
+      <figure class="grafico" id="fig-hist23" aria-labelledby="fig-hist23-t" aria-describedby="fig-hist23-r">
+        <figcaption id="fig-hist23-t" class="fig-titulo">The dose: people under co-payment in Dec 2023 per 1,000 inhabitants (municipalities with dispensing)</figcaption>
+        <div class="plot" data-grafico="hist23"></div>
+        <p id="fig-hist23-r" class="resumo">Distribution of <span data-v="exp23_n"></span> municipalities: median of
+          <span data-v="exp23_p50"></span>; 5% exceed <span data-v="exp23_p95"></span>. The last bin groups everything from 95 upwards.</p>
+        <details class="tabela-alt"><summary>Show table</summary><div data-tabela="hist23"></div></details>
+      </figure>
+
+      <div class="caixa-causal">
+        <h3>What has to be true for the number to be causal</h3>
+        <p>High-dose and low-dose municipalities need to be growing at the same pace <strong>before</strong> the reform. If
+          they were already growing at different paces, any difference afterwards may just be that trend continuing, and
+          not free dispensing. This has a name (parallel trends) and it can be tested: it is H2. It is the test that can
+          knock down the study.</p>
+      </div>
+
+      <details class="tecnico">
+        <summary>For those who want the detail</summary>
+        <p>Cross-sectional first difference: Δlog(served+1) from Dec 2023 to Dec 2024 = α + β·exposure + γ′X + ε,
+          estimated by OLS on <span data-v="amostra"></span> municipalities with dispensing in both Decembers. Controls:
+          macro-region, log of 2023 population, % aged 60 or over (2022 Census), log of 2021 GDP per capita and
+          state capital. Standard errors clustered by health region (CR1, <span data-v="clusters"></span> clusters). β is reported per
+          10 people/1,000 pop. and as the percentage change from going from the p25 (<span data-v="p25"></span>) to the p75
+          (<span data-v="p75"></span>) of exposure. H2: the same regression in each of the 7 December-to-December windows
+          from 2016→2017 to 2022→2023, stacked in a fully interacted model, with a joint Wald test. The 4 “clean”
+          windows exclude COVID (2019→2020 and 2020→2021) and 2022→2023, which contains Ordinance 675 and ends in the month in
+          which exposure is measured. H3: the same regression with the “hypertension only” outcome. Reference for the design
+          with continuous treatment: Callaway, Goodman-Bacon and Sant’Anna (2021).</p>
+      </details>
+    </section>
+
+    <!-- 6. EXPLORATION -->
+    <section id="exploracao" class="capitulo" aria-labelledby="t-exploracao">
+      <p class="num-cap">Chapter 6</p>
+      <h2 id="t-exploracao">Exploration</h2>
+
+      <h3>6.1 Brazil in December, from 2016 to 2025</h3>
+      <p>The national rate fell during the pandemic, from <span data-v="taxa_2019"></span> per 1,000 inhabitants in December 2019 to
+        <span data-v="taxa_2020"></span> in December 2020, and rose again afterwards. It went from <span data-v="taxa_2023"></span> in
+        2023 to <span data-v="taxa_2024"></span> in 2024 and <span data-v="taxa_2025"></span> in 2025. The total number of people
+        grew <span data-v="var_23_24"></span>% from December 2023 to December 2024 and <span data-v="var_24_25"></span>% the following year.</p>
+      <p>People who collect only hypertension medicines, already free since 2011, followed a different path: the rate fell from
+        <span data-v="hip_2016"></span> per 1,000 in 2016 to <span data-v="hip_2024"></span> in 2024, and reached
+        <span data-v="hip_2025"></span> in 2025.</p>
+
+      <figure class="grafico" id="fig-serie" aria-labelledby="fig-serie-t" aria-describedby="fig-serie-r">
+        <figcaption id="fig-serie-t" class="fig-titulo">People served in the month of December per 1,000 inhabitants, Brazil</figcaption>
+        <div class="legenda" data-legenda="serie"></div>
+        <div class="plot" data-grafico="serie"></div>
+        <p id="fig-serie-r" class="resumo">Total rate: <span data-v="taxa_2019"></span> in 2019, <span data-v="taxa_2020"></span> in
+          2020 (pandemic), <span data-v="taxa_2023"></span> in 2023, <span data-v="taxa_2024"></span> in 2024 and
+          <span data-v="taxa_2025"></span> in 2025. Hypertension only: <span data-v="hip_2016"></span> in 2016,
+          <span data-v="hip_2024"></span> in 2024 and <span data-v="hip_2025"></span> in 2025. Vertical lines mark
+          Ordinances 675, 4,811 and 6,613.</p>
+        <details class="tabela-alt"><summary>Show table</summary><div data-tabela="serie"></div></details>
+      </figure>
+      <p>This national growth is real, but on its own it says nothing about free dispensing: over the same period,
+        accreditation, the list of items and the population served all changed.</p>
+
+      <h3>6.2 The map from 2024 to 2025</h3>
+      <p>Among the <span data-v="mapa_pos"></span> municipalities with dispensing in both Decembers, <span data-v="mapa_subiu"></span>
+        went up. The median change was <span data-v="mapa_mediana"></span> people per 1,000 inhabitants. At the edges, movement
+        goes both ways: <span data-v="mapa_saiu"></span> municipalities left zero and
+        <span data-v="mapa_voltou"></span> went back to it.</p>
+
+      <figure class="grafico fig-mapa" id="fig-mapa" aria-labelledby="fig-mapa-t" aria-describedby="fig-mapa-r">
+        <figcaption id="fig-mapa-t" class="fig-titulo">People served per 1,000 inhabitants, by municipality</figcaption>
+        <div class="controles">
+          <label for="mapa-modo" class="rotulo-controle">Show</label>
+          <input id="mapa-modo" type="range" min="0" max="2" step="1" value="0" list="mapa-marcas"
+                 aria-valuetext="December 2024" />
+          <datalist id="mapa-marcas"><option value="0"></option><option value="1"></option><option value="2"></option></datalist>
+          <span class="mapa-modos" aria-hidden="true"><span>Dec 2024</span><span>Dec 2025</span><span>change</span></span>
+          <output id="mapa-modo-saida" for="mapa-modo" class="saida-controle">Dec 2024</output>
+        </div>
+        <div class="mapa-caixa">
+          <canvas id="mapa-explora" role="img" aria-label="Choropleth map of municipalities; use the list by state below to read the values"></canvas>
+          <div class="dica" id="dica-mapa" role="status" aria-live="polite" hidden></div>
+        </div>
+        <div class="legenda-mapa" id="legenda-explora" aria-hidden="true"></div>
+        <p id="fig-mapa-r" class="resumo">Of the <span data-v="mapa_pos"></span> municipalities with dispensing in December 2024 and 2025,
+          <span data-v="mapa_subiu"></span> went up; median change of <span data-v="mapa_mediana"></span> per 1,000 inhabitants.
+          <span data-v="mapa_saiu"></span> left zero and <span data-v="mapa_voltou"></span> went back to it.</p>
+        <details class="lista-uf" id="lista-explora">
+          <summary>Show the municipalities as a list, by state</summary>
+          <div class="lista-uf-corpo"></div>
+        </details>
+      </figure>
+
+      <h3>6.3 The dose: who paid co-payments</h3>
+      <p>I split the municipalities into five exposure bands of equal size (quintiles). The lowest band goes up to
+        <span data-v="q1_max"></span> people under co-payment per 1,000 inhabitants; the highest starts at <span data-v="q5_min"></span>.</p>
+      <p>This is where the clue that will matter in chapter 7 appears. The exposure bands are not just co-payment bands:
+        they are bands of <strong>programme reach</strong>. In the lowest quintile, the median rate of people served in Dec 2023
+        was <span data-v="q1_taxa"></span> per 1,000 inhabitants. In the highest, <span data-v="q5_taxa"></span>. Where the
+        programme reached few people, few people were paying. The lowest quintile also holds
+        <span data-v="q1_zerados"></span> of the municipalities that were at zero in December 2022, that is, places where the
+        programme had only just arrived.</p>
+
+      <figure class="grafico" id="fig-quintis" aria-labelledby="fig-quintis-t" aria-describedby="fig-quintis-r">
+        <figcaption id="fig-quintis-t" class="fig-titulo">Exposure bands (Dec 2023 quintiles) and programme reach in the same month</figcaption>
+        <div class="plot" data-grafico="quintis-perfil"></div>
+        <p id="fig-quintis-r" class="resumo">The median rate of people served in Dec 2023 rises from <span data-v="q1_taxa"></span> per 1,000
+          inhabitants in quintile 1 to <span data-v="q5_taxa"></span> in quintile 5.</p>
+        <div data-tabela="quintis" class="tabela-visivel"></div>
+      </figure>
+
+      <p>Exposure in December 2024, the step 2 dose, is much smaller: median of <span data-v="exp24_p50"></span> per 1,000
+        inhabitants, with <span data-v="exp24_zeros"></span> municipalities with nobody under co-payment.</p>
+
+      <figure class="grafico" id="fig-hists" aria-labelledby="fig-hists-t" aria-describedby="fig-hists-r">
+        <figcaption id="fig-hists-t" class="fig-titulo">The two doses side by side: co-payment per 1,000 inhabitants in Dec 2023 and in Dec 2024</figcaption>
+        <div class="dois-lados">
+          <div class="plot" data-grafico="hist23b"></div>
+          <div class="plot" data-grafico="hist24"></div>
+        </div>
+        <p id="fig-hists-r" class="resumo">Dec 2023: median of <span data-v="exp23_p50"></span>, <span data-v="exp23_zeros"></span> municipalities at zero.
+          Dec 2024: median of <span data-v="exp24_p50"></span>, <span data-v="exp24_zeros"></span> at zero. The horizontal axes have different scales.</p>
+        <details class="tabela-alt"><summary>Show table</summary><div data-tabela="hist24"></div></details>
+      </figure>
+    </section>
+
+    <!-- 7. RESULTS -->
+    <section id="resultados" class="capitulo" aria-labelledby="t-resultados">
+      <p class="num-cap">Chapter 7</p>
+      <h2 id="t-resultados" data-v="titulo_resultados">Results: association, not a causal effect</h2>
+      <p>The three tests were run with the rules fixed in advance. In short: the sign came out the opposite of what was
+        expected, and the pre-trend test shows that municipalities were already growing at different paces before the reform.
+        That is why this chapter speaks of association.</p>
+
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Table: hypothesis verdicts">
+        <table class="vereditos">
+          <caption class="sr-only">Hypothesis verdicts</caption>
+          <thead><tr><th scope="col">Hypothesis</th><th scope="col">Verdict</th><th scope="col">Number</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">H1. Dose-response</th><td><span class="badge" data-badge="H1"></span></td><td><span data-v="H1_p25_p75"></span></td></tr>
+            <tr><th scope="row">H2. Parallel trends</th><td><span class="badge" data-badge="H2"></span></td><td><span data-v="H2_positivas"></span> windows positive; <span data-v="H2_wald7"></span></td></tr>
+            <tr><th scope="row">H3. Negative control</th><td><span class="badge" data-badge="H3"></span></td><td><span data-v="H3_p25_p75"></span></td></tr>
+            <tr><th scope="row">Language</th><td><span class="badge neutro">Association</span></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="r-h1">7.1 H1: the sign is the opposite of what was expected</h3>
+      <p>Going from a lightly exposed municipality (<span data-v="p25"></span> people under co-payment per 1,000 pop., the p25) to a
+        heavily exposed one (<span data-v="p75"></span>, the p75) is associated with <strong>smaller</strong> growth in people served
+        from Dec 2023 to Dec 2024: <span data-v="H1_p25_p75"></span>. Without controls, <span data-v="H1_sem_controles"></span>%.
+        The hypothesis was a positive number. H1 is refuted.</p>
+      <p>This does not mean free dispensing drove patients away. The next section shows why.</p>
+
+      <figure class="grafico" id="fig-qbrutas" aria-labelledby="fig-qbrutas-t" aria-describedby="fig-qbrutas-r">
+        <figcaption id="fig-qbrutas-t" class="fig-titulo">Mean growth in people served from Dec 2023 to Dec 2024 (Δlog), by exposure quintile, with 95% CI</figcaption>
+        <div class="plot" data-grafico="qbrutas"></div>
+        <p id="fig-qbrutas-r" class="resumo">Mean growth in logs falls from <span data-v="qd_Q1"></span> in quintile 1 to
+          <span data-v="qd_Q2"></span>, <span data-v="qd_Q3"></span>, <span data-v="qd_Q4"></span> and <span data-v="qd_Q5"></span> in quintile 5.</p>
+        <details class="tabela-alt"><summary>Show table</summary><div data-tabela="qbrutas"></div></details>
+      </figure>
+      <p>The same pattern appears by band: mean growth (in logs) falls from <span data-v="qd_Q1"></span> in the lowest
+        quintile to <span data-v="qd_Q2"></span>, <span data-v="qd_Q3"></span>, <span data-v="qd_Q4"></span> and
+        <span data-v="qd_Q5"></span> in the highest. Almost all of the contrast is between the first quintile and the rest.</p>
+
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Table: main regression (H1)">
+        <table class="regressao">
+          <caption>Main regression (H1), step 1</caption>
+          <tbody>
+            <tr><th scope="row">Outcome</th><td>Δlog(served + 1), Dec 2023 → Dec 2024</td></tr>
+            <tr><th scope="row">β per 10 people/1,000 pop.</th><td><span data-v="H1_b"></span></td></tr>
+            <tr><th scope="row">From p25 to p75 of exposure</th><td><span data-v="H1_p25_p75"></span></td></tr>
+            <tr><th scope="row">p-value</th><td><span data-v="H1_p"></span></td></tr>
+            <tr><th scope="row">Municipalities · clusters</th><td><span data-v="amostra"></span> · <span data-v="clusters"></span> health regions</td></tr>
+            <tr><th scope="row">Controls</th><td>macro-region, log of 2023 pop., % 60+, log of 2021 GDP per capita, state capital</td></tr>
+            <tr><th scope="row">Standard error</th><td>clustered by health region (CR1)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="tecnico">
+        <summary>For those who want the detail</summary>
+        <p>β = <span data-v="H1_b"></span> per 10 people/1,000 pop., <span data-v="H1_p"></span>, n = <span data-v="amostra"></span>,
+          <span data-v="clusters"></span> clusters. With controls, quintiles 2 to 5 sit between <span data-v="qc_total_q2"></span>% and
+          <span data-v="qc_total_q5"></span>% below quintile 1.</p>
+      </details>
+
+      <h3 id="r-h2">7.2 H2: the test that could knock down the design did knock it down</h3>
+      <p>If the design is right, 2023 exposure should predict nothing <strong>before</strong> the reform. I ran the same
+        regression for each earlier year, from December 2016 to December 2023.</p>
+      <p>It did predict. In <span data-v="H2_positivas"></span> windows the coefficient is positive: municipalities with more
+        co-payment were growing <strong>more</strong> before the reform. In the clean windows (no pandemic and no Ordinance 675),
+        going from p25 to p75 was associated with <span data-v="H2_limpas_p25_p75"></span>% more growth per year. The joint test
+        rejects parallel trends comfortably: <span data-v="H2_wald7"></span> across the 7 windows and <span data-v="H2_wald4"></span>
+        across the 4 clean ones alone. H2 is refuted.</p>
+
+      <figure class="grafico central" id="fig-janelas" aria-labelledby="fig-janelas-t" aria-describedby="fig-janelas-r">
+        <figcaption id="fig-janelas-t" class="fig-titulo">Slope of exposure in each year: before the reform and in step 1 (β per 10 people/1,000 pop., 95% CI)</figcaption>
+        <div class="legenda" data-legenda="janelas"></div>
+        <div class="plot" data-grafico="janelas"></div>
+        <p id="fig-janelas-r" class="resumo">Before the reform, <span data-v="H2_positivas"></span> slopes are positive; in step 1 the slope turns negative
+          (<span data-v="H1_b"></span>).</p>
+        <details class="tabela-alt"><summary>Show table</summary><div data-tabela="janelas"></div></details>
+      </figure>
+
+      <p>What happens in step 1 is that this sign <strong>flips</strong>. But with trends already different beforehand, there
+        is no way of knowing which part of the flip is free dispensing and which part is something else.</p>
+      <details class="tecnico">
+        <summary>For those who want the detail</summary>
+        <p>Pre-reform slopes from <span data-v="H2_b_min"></span> to <span data-v="H2_b_max"></span> per 10 people/1,000 pop.; mean
+          of the 4 clean ones <span data-v="H2_media_limpas"></span>. Joint Wald test with errors clustered by health region across
+          windows. By band, in the clean windows, the contrast with quintile 1 is positive and grows from
+          <span data-v="qc_pre_q2"></span> (quintile 2) to <span data-v="qc_pre_q5"></span> (quintile 5).</p>
+      </details>
+
+      <h3>7.3 Why this happens: the dose measures reach</h3>
+      <p>Exposure to co-payment tracks the programme’s prior reach almost perfectly: the rank correlation between 2023
+        exposure and the 2023 rate of people served is <span data-v="spearman"></span>. Measuring “how many people paid” is, in
+        practice, measuring “how many people the programme already served”.</p>
+      <p>And municipalities where the programme served few people tend to grow more, before and after the reforms, because
+        they start from a small base and have more room to grow. This is <strong>convergence</strong>, and it has no direct
+        link to the price at the counter. H1’s negative number is this convergence showing up, not an effect of free dispensing.</p>
+      <p class="nota">This reading came after seeing the results and serves to explain the sign, not to switch models.
+        The verdicts follow the rules written beforehand.</p>
+      <details class="tecnico">
+        <summary>For those who want the detail (post-hoc analysis)</summary>
+        <p>Controlling for the initial level of people served, the coefficient turns positive (from p25 to p75, <span data-v="posthoc_nivel"></span>%),
+          but the pre-trend gets worse: all 7 windows become positive and significant. With exposure measured as a share
+          (co-payment/total), whose correlation with reach is much lower (<span data-v="spearman_frac"></span>),
+          β = <span data-v="frac_b"></span> per 10 p.p. (p = <span data-v="frac_p"></span>), and the pre-trend fails too.
+          No specification passes the H2 test.</p>
+      </details>
+
+      <h3 id="r-h3">7.4 H3: the negative control passes, but does not save the design</h3>
+      <p>People who collect only hypertension medicines were not affected by the price, because those items have been free
+        since 2011. If exposure strongly predicted growth in this group, it would be a sign of confounding. From p25 to p75, the
+        association is <span data-v="H3_p25_p75"></span>; <span data-v="H3_p"></span>. By the rule, H3 is supported.</p>
+      <p>But looking by band, hypertension repeats the pattern of the total: quintiles 2 to 5 grow between <span data-v="qc_hip_max"></span>% and
+        <span data-v="qc_hip_min"></span>% less than quintile 1. The linear form hides this. It is one more sign that what
+        separates the municipalities is the level of reach, not the co-payment dose.</p>
+
+      <figure class="grafico" id="fig-h1h3" aria-labelledby="fig-h1h3-t" aria-describedby="fig-h1h3-r">
+        <figcaption id="fig-h1h3-t" class="fig-titulo">From p25 to p75 of exposure: total (H1) and hypertension only (H3), in %, with 95% CI</figcaption>
+        <div class="plot" data-grafico="h1h3"></div>
+        <p id="fig-h1h3-r" class="resumo">Total: <span data-v="H1_p25_p75"></span>. Hypertension only: <span data-v="H3_p25_p75"></span>.</p>
+        <details class="tabela-alt"><summary>Show table</summary><div data-tabela="h1h3"></div></details>
+      </figure>
+
+      <figure class="grafico" id="fig-qcontr" aria-labelledby="fig-qcontr-t" aria-describedby="fig-qcontr-r">
+        <figcaption id="fig-qcontr-t" class="fig-titulo">Difference of each quintile from quintile 1, with controls (in logs, 95% CI): total and hypertension only</figcaption>
+        <div class="legenda" data-legenda="qcontr"></div>
+        <div class="plot" data-grafico="qcontr"></div>
+        <p id="fig-qcontr-r" class="resumo">Total: quintiles 2 to 5 between <span data-v="qc_total_q2"></span>% and <span data-v="qc_total_q5"></span>% below quintile 1.
+          Hypertension only: from <span data-v="qc_hip_max"></span>% to <span data-v="qc_hip_min"></span>%.</p>
+        <details class="tabela-alt"><summary>Show table</summary><div data-tabela="qcontr"></div></details>
+      </figure>
+
+      <h3>7.5 Robustness: where the number disappears</h3>
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Table: alternative specifications">
+        <table class="robustez">
+          <caption class="sr-only">Alternative specifications</caption>
+          <thead><tr><th scope="col">Specification</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">By health region (<span data-v="rs_regioes"></span> regions; reduces travel between neighbours)</th><td><span data-v="rs_H1"></span> from p25 to p75; close to zero</td></tr>
+            <tr><th scope="row">Long difference, Dec 2022 → Dec 2024</th><td>β = <span data-v="longa_b"></span>; zero</td></tr>
+            <tr><th scope="row">Outcome as change in the rate per 1,000 pop.</th><td><span data-v="dtaxa_b"></span> per 1,000 (p = <span data-v="dtaxa_p"></span>)</td></tr>
+            <tr><th scope="row">Exposure as a share</th><td>p = <span data-v="frac_p"></span></td></tr>
+            <tr><th scope="row">Winsorized exposure</th><td><span data-v="wins"></span></td></tr>
+            <tr><th scope="row">Excluding state capitals</th><td><span data-v="sem_cap"></span></td></tr>
+            <tr><th scope="row">Weighted by population</th><td><span data-v="ponderado"></span></td></tr>
+            <tr><th scope="row">Only people who were in co-payment alone</th><td>β = <span data-v="so_copag_b"></span> per 10/1,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The municipal specifications repeat the negative number, but those that remove part of the convergence or of the
+        travel between municipalities end up close to zero. By health region, the pre-trend also fails (p = <span data-v="rs_H2_limpas_p"></span>
+        in the 4 clean windows), and the negative control gives p = <span data-v="rs_H3_p"></span>.</p>
+
+      <h3>7.6 The second step (February 2025), secondary</h3>
+      <p>I repeated the design with December 2024 exposure and growth up to December 2025. The dose is small (median
+        of <span data-v="exp24_p50"></span> per 1,000; <span data-v="p2_zeros"></span> of the <span data-v="p2_n"></span> municipalities in the sample with no
+        co-payment). From p25 to p75, <span data-v="p2_H1"></span>% in the total and <span data-v="p2_H3"></span>% in hypertension only. Here
+        all three tests fail: H1 and H2 refuted, and the negative control too, since hypertension moves almost as much
+        as the total. On top of that, in February 2025 accreditation was opened to 758 municipalities at the same time. This
+        step allows no conclusion about price.</p>
+      <h3 id="r-estrategias">7.7 Eight attempts to recover identification <span class="etiqueta">extra</span></h3>
+      <p>After the MVP, I tried to rescue the design. Before running any new model, I wrote and committed a pre-registration
+        with eight strategies, the sample and the decision rule. That way, no strategy could be chosen after seeing the
+        result. They all use the same sample: <span data-v="id_n"></span> municipalities with dispensing in every December from
+        2016 to 2024, in <span data-v="id_rs"></span> health regions.</p>
+      <p>The rule for a strategy to pass has three parts. The pre-trend test must not reject (p ≥ 0.05), neither in the set
+        of all earlier windows nor in the set of clean windows. The same holds for a permutation placebo: the dose is
+        shuffled among similar municipalities <span data-v="id_sorteios"></span> times, and the real test is compared with the
+        shuffled ones. And the test must have power: the pre-trend interval has to be narrow enough to detect the violation
+        that sank Stage 2, of <span data-v="limiar_g3"></span> percentage points per year. Without this, a strategy could pass
+        just by being imprecise. To speak of an effect, the negative control (H3) would also have to pass.</p>
+      <p class="regra"><strong>None of the eight passed.</strong> The conclusion stays the same: the causal effect is not
+        identified with these data.</p>
+
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Table: the eight identification strategies" data-tabela="estrategias"></div>
+
+      <h4>The closest: comparing municipalities with the same reach (E2)</h4>
+      <p>Section 7.3 showed that the dose measures reach. E2 compares only municipalities in the same reach decile in
+        December 2023, each decile with its own trend. Within the decile, the rank correlation between dose and reach drops from
+        <span data-v="spearman"></span> to <span data-v="sp_decil"></span>: the dose now varies for a reason other than the
+        size of the programme.</p>
+      <p>With this, the pre-trend almost disappears. In the clean windows, the mean is <span data-v="e2_pre_media"></span> per year from p25
+        to p75, with a half-width of <span data-v="e2_meia"></span> point, well below the threshold of <span data-v="limiar_g3"></span>.
+        But the joint test still rejects in the 4 clean windows (<span data-v="E2_pre_p_limpas"></span>; in the permutation,
+        <span data-v="E2_perm_p_limpas"></span>), although it does not reject across the 7 (<span data-v="E2_pre_p_todas"></span>). One window,
+        2018→19, drives the test. The rule was fixed beforehand, so E2 fails. In step 1, the association is
+        <span data-v="E2_pos"></span>, with <span data-v="E2_pos_p"></span>, and the negative control is <span data-v="E2_H3"></span>.</p>
+      <p class="nota">A reading worth keeping, without changing the verdict: almost all of Stage 2’s negative number comes from the
+        level of reach. Comparing municipalities with the same reach, the co-payment dose predicts little, before and after
+        the reform. But there is no proof of parallel trends.</p>
+
+      <h4>The other seven</h4>
+      <ul>
+        <li><strong>Baseline (E1)</strong>, the Stage 2 regression on the common sample: the pre-trend rejects comfortably.</li>
+        <li><strong>Co-payment share (E3 and E4)</strong>, with and without reach deciles: both fail the pre-trend.</li>
+        <li><strong>Linear trend (E5)</strong>: fitted over 2016–2019, the later years depart from it.</li>
+        <li><strong>Reweighting (E6)</strong>: the weights remove the correlation of the dose with the covariates, but they are
+          concentrated (effective n of <span data-v="e6_neff"></span> out of <span data-v="id_n"></span>), and the pre-trend interval is too
+          wide (half-width of <span data-v="e6_meia"></span> points) to detect the violation.</li>
+        <li><strong>Reweighting with 2023 reach (E7)</strong>: the balancing does not converge (effective n of
+          <span data-v="e7_neff"></span>). Dose and 2023 reach are almost the same variable.</li>
+        <li><strong>Synthetic difference-in-differences (E8)</strong>, quintiles 4–5 against 1–2: the 2019 placebo passes
+          (<span data-v="E8_placebo_2019"></span>), but the 2022 one gives <span data-v="E8_placebo_2022"></span>. High-dose
+          municipalities pull away in the year before the dose is measured, which is consistent with selection in December 2023
+          itself, and no pre-test based on 2023 can rule that out.</li>
+      </ul>
+
+      <h3 id="r-eventos">7.8 Event study <span class="etiqueta">extra</span></h3>
+      <p>The event study tells the same story year by year. In a panel with municipality and year fixed effects, I estimate
+        the association of the dose with people served in each December from 2016 to 2025, with December 2023 as the reference
+        (<span data-v="ee_n"></span> municipalities with dispensing in every year).</p>
+      <p>Without a reach control, the pre-reform coefficients climb like a staircase: <span data-v="ee_2016"></span>% in 2016 and
+        <span data-v="ee_2022"></span>% in 2022, from p25 to p75, and the joint test rejects (<span data-v="ee_E1_wald"></span>). There is no
+        flat baseline before the reform. With a trend by reach decile, the earlier years all sit close to zero
+        (<span data-v="ee_E2_wald"></span>), and the mean for 2024 and 2025 is <span data-v="ee_E2_pos"></span>.</p>
+
+      <figure class="grafico" id="fig-eventos" aria-labelledby="fig-eventos-t" aria-describedby="fig-eventos-r">
+        <figcaption id="fig-eventos-t" class="fig-titulo">Event study: association of the dose with people served in each December, from p25 to p75 of exposure (%, 95% CI; reference Dec 2023)</figcaption>
+        <div class="legenda" data-legenda="eventos"></div>
+        <div class="plot" data-grafico="eventos"></div>
+        <p id="fig-eventos-r" class="resumo">Without a reach control, the pre-reform years go from <span data-v="ee_2016"></span>% (2016)
+          to <span data-v="ee_2022"></span>% (2022), like a staircase (<span data-v="ee_E1_wald"></span>). With the reach decile, they sit close to zero
+          (<span data-v="ee_E2_wald"></span>); mean for 2024 and 2025: <span data-v="ee_E2_pos"></span>.</p>
+        <details class="tabela-alt"><summary>Show table</summary><div data-tabela="eventos"></div></details>
+      </figure>
+      <p>This chart is a presentation; it is not part of the decision rule. The window version of the same design (E2) fails
+        in the clean windows. That is why the 2024 and 2025 number is still an association.</p>
+    </section>
+
+    <!-- 8. EQUITY (extra) -->
+    <section id="equidade" class="capitulo" aria-labelledby="t-equidade">
+      <p class="num-cap">Chapter 8 <span class="etiqueta">extra</span></p>
+      <h2 id="t-equidade">Interpretation and equity: does reach depend on income?</h2>
+      <p>H4 had two parts: (a) per capita reach is higher in higher-income municipalities; (b) that gap narrowed after
+        free dispensing. The rules were also written beforehand, in the Stage 7 pre-registration. Pharmacy density was left
+        out, because the accredited pharmacies database could not be downloaded.</p>
+      <h3 id="r-h4">H4a: <span class="badge" data-badge="H4a"></span></h3>
+      <p>Comparing municipalities in the same macro-region, of the same size and with the same state-capital status, the
+        higher-income ones serve slightly <strong>fewer</strong> people per inhabitant. In December 2023, the coefficient on log
+        GDP per capita is <span data-v="H4a_2023"></span>, with <span data-v="H4a_2023_p"></span>: 1% higher income is associated with
+        reach about <span data-v="h4_elast"></span>% lower. This is the opposite of what the hypothesis expected.</p>
+      <h3>H4b: <span class="badge" data-badge="H4b"></span></h3>
+      <p>From 2023 to 2025, this coefficient changed by <span data-v="mudanca_2023_2025"></span>, with
+        <span data-v="mudanca_2023_2025_p"></span>. In the previous two years, from 2021 to 2023, it had already changed by
+        <span data-v="mudanca_2021_2023"></span>. The difference between the two changes has <span data-v="diferenca_das_mudancas_p"></span>.
+        It cannot be said that the income gradient changed after free dispensing.</p>
+
+      <figure class="grafico" id="fig-gradiente" aria-labelledby="fig-gradiente-t" aria-describedby="fig-gradiente-r">
+        <figcaption id="fig-gradiente-t" class="fig-titulo">Coefficient on log GDP per capita in reach, by year, within region, size and state capital (Poisson, 95% CI)</figcaption>
+        <div class="plot" data-grafico="gradiente"></div>
+        <p id="fig-gradiente-r" class="resumo">Negative in every year from 2021 to 2025; in 2023, <span data-v="H4a_2023"></span>. The change from 2023
+          to 2025 (<span data-v="mudanca_2023_2025"></span>) cannot be told apart from the change from 2021 to 2023.</p>
+        <details class="tabela-alt"><summary>Show table</summary><div data-tabela="gradiente"></div></details>
+      </figure>
+
+      <h3>Without conditioning, the sign flips</h3>
+      <p>The concentration index measures whether reach is concentrated in richer municipalities (positive) or in poorer ones
+        (negative), weighted by population. It is positive in every year: <span data-v="ic_2021"></span> in 2021,
+        <span data-v="ic_2023"></span> in 2023 and <span data-v="ic_2025"></span> in 2025. The difference from 2023 to 2025,
+        <span data-v="dif_ic_2025_2023"></span>, includes zero. The series starts higher, <span data-v="ic_2016"></span> in 2016,
+        and reaches <span data-v="ic_2020"></span> in 2020.</p>
+
+      <figure class="grafico" id="fig-concentracao" aria-labelledby="fig-concentracao-t" aria-describedby="fig-concentracao-r">
+        <figcaption id="fig-concentracao-t" class="fig-titulo">Concentration index of per capita reach by income, Decembers from 2016 to 2025 (95% bootstrap CI in 2021, 2023 and 2025)</figcaption>
+        <div class="plot" data-grafico="concentracao"></div>
+        <p id="fig-concentracao-r" class="resumo">Positive in every year: <span data-v="ic_2016"></span> in 2016, <span data-v="ic_2020"></span> in 2020,
+          <span data-v="ic_2023"></span> in 2023 and <span data-v="ic_2025"></span> in 2025.</p>
+        <details class="tabela-alt"><summary>Show table</summary><div data-tabela="concentracao"></div></details>
+      </figure>
+      <p>The two numbers do not contradict each other. The index looks at Brazil as a whole, where income goes together with
+        region and size. The model compares municipalities within the same region and of the same size. Across the country
+        as a whole, reach weighs slightly more in rich municipalities. Within the same region and size, it weighs slightly
+        more in poor ones.</p>
+      <details class="tecnico">
+        <summary>For those who want the detail</summary>
+        <p>Poisson model of people served in December with an offset for log population, across the 5,570 municipalities,
+          Decembers from 2021 to 2025 (<span data-v="h4_n"></span> observations), errors clustered by <span data-v="h4_cl"></span> health regions.
+          Regressors: year, macro-region, state capital, log of 2023 population and log of 2021 GDP per capita (centred) interacted
+          with year. H4b required the change from 2023 to 2025 to be negative and significant, and more negative than the change
+          from 2021 to 2023. Concentration index ranked by GDP per capita, with a bootstrap CI of
+          <span data-v="h4_boot"></span> draws of health regions.</p>
+      </details>
+    </section>
+
+    <!-- 9. EXTENSIVE MARGIN (extra) -->
+    <section id="margem" class="capitulo" aria-labelledby="t-margem">
+      <p class="num-cap">Chapter 9 <span class="etiqueta">extra</span></p>
+      <h2 id="t-margem">Who was left out: municipalities that leave zero</h2>
+      <p>In December 2024, <span data-v="zeros_2024"></span> municipalities recorded no dispensing through the programme. In
+        February 2025, accreditation was opened to 758 municipalities that did not have the programme. H5 asks, in a purely
+        descriptive way, where the municipalities that leave zero are.</p>
+      <h3>The movement</h3>
+      <p>From December 2024 to December 2025, <span data-v="h5_entraram"></span> municipalities left zero,
+        <span data-v="h5_taxa_25"></span>% of those at zero. Another <span data-v="h5_sairam"></span> went the opposite
+        way, and <span data-v="h5_continuaram"></span> remained with no dispensing. The entry rate had already risen before:
+        <span data-v="h5_taxa_24"></span>% from 2023 to 2024, against an average of <span data-v="h5_taxa_media"></span>% from 2017 to
+        2024. In other words, the rise starts before accreditation was opened.</p>
+
+      <figure class="grafico" id="fig-entradas" aria-labelledby="fig-entradas-t" aria-describedby="fig-entradas-r">
+        <figcaption id="fig-entradas-t" class="fig-titulo">Entry rate: % of municipalities at zero in December that have dispensing the following December</figcaption>
+        <div class="plot" data-grafico="entradas"></div>
+        <p id="fig-entradas-r" class="resumo">Average of <span data-v="h5_taxa_media"></span>% from 2017 to 2024; <span data-v="h5_taxa_24"></span>% in 2023→2024 and
+          <span data-v="h5_taxa_25"></span>% in 2024→2025.</p>
+        <details class="tabela-alt"><summary>Show table</summary><div data-tabela="entradas"></div></details>
+      </figure>
+
+      <h3 id="r-h5">Where: <span class="badge" data-badge="H5"></span> <span class="etiqueta">descriptive</span></h3>
+      <p>If entries followed the regional distribution of the municipalities at zero, the Northeast would have <span data-v="h5_esp_ne"></span> and the
+        North <span data-v="h5_esp_n"></span>. There were <span data-v="h5_ne"></span> in the Northeast and <span data-v="h5_n"></span> in the
+        North. The difference is too large to be chance (chi-square of <span data-v="h5_chi2"></span>,
+        <span data-v="h5_chi2_p"></span>). The North still has <span data-v="h5_n_continuaram"></span> of the
+        <span data-v="h5_continuaram"></span> municipalities that stayed at zero.</p>
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Table: municipalities leaving zero, by region" data-tabela="regioes"></div>
+
+      <figure class="grafico fig-mapa" id="fig-mapa-margem" aria-labelledby="fig-mapa-margem-t" aria-describedby="fig-mapa-margem-r">
+        <figcaption id="fig-mapa-margem-t" class="fig-titulo">From December 2024 to December 2025: who entered, who exited and who stayed with no dispensing</figcaption>
+        <div class="mapa-caixa">
+          <canvas id="mapa-margem" role="img" aria-label="Map of municipalities by status from 2024 to 2025; the numbers are in the table by region above"></canvas>
+        </div>
+        <div class="legenda-mapa" id="legenda-margem" aria-hidden="true"></div>
+        <p id="fig-mapa-margem-r" class="resumo"><span data-v="h5_entraram"></span> entered, <span data-v="h5_sairam"></span> exited and
+          <span data-v="h5_continuaram"></span> stayed at zero; the rest had dispensing in both Decembers.</p>
+      </figure>
+
+      <h3>Who</h3>
+      <p>They are small municipalities. The median population is <span data-v="h5_pop_entraram"></span> inhabitants among those
+        that entered and <span data-v="h5_pop_continuaram"></span> among those that stayed at zero. Those that left the programme are
+        larger: median of <span data-v="h5_pop_sairam"></span>.</p>
+      <p>The entries cannot be attributed to the opening of accreditation: without the accredited pharmacies database with
+        entry dates, there is no way to link each municipality to a new pharmacy.</p>
+      <details class="tecnico">
+        <summary>For those who want the detail</summary>
+        <p>Entry = zero in December of the previous year and positive in December of the year. Chi-square test of the
+          macro-region distribution of the <span data-v="h5_entraram"></span> that entered against that of the <span data-v="zeros_2024"></span> at zero
+          in December 2024 (4 degrees of freedom). Rule: supported if p &lt; 0.05.</p>
+      </details>
+    </section>
+
+
+    <!-- MUNICIPAL EXPLORER (extra) -->
+    <section id="explorador" class="capitulo" aria-labelledby="t-explorador">
+      <p class="num-cap">Explorer <span class="etiqueta">extra</span></p>
+      <h2 id="t-explorador">Municipal explorer</h2>
+      <p>Search for a municipality by name to see its card: the series of people served in December, per 1,000
+        inhabitants, from 2016 to 2025, next to Brazil’s rate; its rank in the state in December 2024 and 2025; exposure to
+        co-payment in December 2023 and the quintile of that exposure.</p>
+      <p>The card also shows what happened, on average, to municipalities in the same quintile: growth from December 2023
+        to December 2024, the difference from quintile 1 with controls (the chapter 7 number) and the same difference in the
+        clean windows before the reform. That interval describes the profile, not the municipality. Because the pre-trend test
+        failed, the causal effect of free dispensing was not identified: the interval is an association, and the “before the
+        reform” line shows why. It is not clinical or individual advice.</p>
+
+      <div class="busca" role="search" aria-label="Search for a municipality">
+        <label for="busca-mun" class="rotulo-controle">Municipality</label>
+        <div class="combo">
+          <input id="busca-mun" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+            aria-controls="busca-lista" aria-describedby="busca-ajuda" autocomplete="off" spellcheck="false"
+            placeholder="Type the name, for example Recife" />
+          <ul id="busca-lista" role="listbox" aria-label="Municipality suggestions" hidden></ul>
+        </div>
+        <p id="busca-ajuda" class="nota">Type at least 2 letters (accents are optional). Arrow keys to choose, Enter to
+          open the card, Esc to close the list.</p>
+        <p class="controles">Examples:
+          <button type="button" class="botao" data-exemplo="2611606">Recife (PE)</button>
+          <button type="button" class="botao" data-exemplo="1302603">Manaus (AM)</button>
+          <button type="button" class="botao" data-exemplo="4314902">Porto Alegre (RS)</button>
+        </p>
+        <p id="busca-status" class="sr-only" role="status" aria-live="polite"></p>
+      </div>
+      <div id="cartao-mun" class="cartao-mun" aria-labelledby="cartao-t" role="region" hidden></div>
+
+      <details class="tecnico">
+        <summary>For those who want the detail</summary>
+        <p>The rate is people served in the month of December per 1,000 inhabitants (pharmacy’s municipality), the same
+          definition as in the rest of the site. The rank in the state is just the order of that rate among the state’s
+          municipalities (1 = highest; ties share the rank). The profile copies the frozen Stage 2 numbers by December 2023
+          exposure quintile: the raw mean of Δlog and the contrasts against quintile 1 with the main model’s controls, errors
+          clustered by health region. Δlog was converted to % by 100·(e<sup>x</sup> − 1). Nothing is estimated in the browser.</p>
+      </details>
+    </section>
+
+
+    <!-- 10. CONCLUSION -->
+    <section id="conclusao" class="capitulo" aria-labelledby="t-conclusao">
+      <p class="num-cap">Chapter 10</p>
+      <h2 id="t-conclusao">Conclusion, limitations and references</h2>
+      <h3>The direct answer</h3>
+      <p class="frase" data-v="conclusao"></p>
+      <div class="duas-colunas">
+        <div>
+          <h3>What can be said</h3>
+          <ul>
+            <li>The number of people the programme served grew over the period: <span data-v="taxa_2023"></span>, <span data-v="taxa_2024"></span> and
+              <span data-v="taxa_2025"></span> people per 1,000 inhabitants in December 2023, 2024 and 2025.</li>
+            <li>Exposure to co-payment measures, in practice, the programme’s prior reach (correlation of <span data-v="spearman"></span>).</li>
+            <li>Municipalities with low reach grow more, before and after the reforms.</li>
+            <li>Comparing municipalities with the same reach (E2), the co-payment dose predicts little, before and after the reform.</li>
+            <li>Within the same region and size, lower-income municipalities have slightly higher per capita reach (H4a), and
+              there is no sign that this gradient changed after free dispensing (H4b).</li>
+            <li>The municipalities that left zero in 2025 are more often in the Northeast and less often in the North than those at zero (H5).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What cannot be said</h3>
+          <ul>
+            <li>It cannot be claimed that free dispensing reduced the number of people served. The negative number is an association and is explained by convergence.</li>
+            <li>Nor can it be claimed that free dispensing had no effect. The design is not strong enough to separate the effect from
+              everything that changed at the same time. A null or inconclusive result is still a result, and it is published as such.</li>
+            <li>None of the eight pre-registered strategies recovers identification. The event study with the reach decile
+              is also an association.</li>
+          </ul>
+        </div>
+      </div>
+      <h3>What I would do with more time or other data</h3>
+      <ul>
+        <li>Monthly data, not just December, to look at what happens month by month around July 2024 and February 2025.</li>
+        <li>The accredited pharmacies database with entry dates, to separate price from the opening of pharmacies.</li>
+        <li>Sales by channel (paid counter sales and the programme) by municipality, to know whether free dispensing brought in
+          new patients or just changed the channel used by people who were already buying.</li>
+        <li>A better comparison group. Comparing municipalities with the same prior reach (E2) came close, but was not enough;
+          monthly data and the accreditation date of pharmacies would allow a stronger test.</li>
+      </ul>
+      <h3 id="limitacoes">Limitations</h3>
+      <ul class="limitacoes">
+        <li><strong>Ecological data.</strong> The unit is the municipality, not the person.</li>
+        <li><strong>Attribution.</strong> People are counted in the pharmacy’s municipality, not the one where they live.</li>
+        <li><strong>A one-month snapshot.</strong> Each year is represented by December; there is no annual total and no seasonality within the year.</li>
+        <li><strong>Partial 2026.</strong> October 2026 appears only as description.</li>
+        <li><strong>Simultaneous changes.</strong> New items (2023 and 2024), the opening of accreditation (2025), campaigns and the post-pandemic recovery happen at the same time as free dispensing.</li>
+        <li><strong>“Served” is not treatment.</strong> A person served does not mean adherence to treatment or a controlled condition.</li>
+        <li><strong>No private sales.</strong> Part of the growth may simply be migration from paid counter sales to the programme.</li>
+        <li><strong>Revisions.</strong> The portal updates its files (<code>dt_atualizacao</code>); the numbers here come from the version downloaded on 3 December 2026.</li>
+        <li><strong>Accredited pharmacies.</strong> The database could not be downloaded (the API required a key).</li>
+      </ul>
+      <p class="nota"><strong>Out of scope for this version:</strong> the density of accredited pharmacies (the database could not be downloaded).</p>
+
+      <h3>References</h3>
+      <ol class="referencias">
+        <li>Ministério da Saúde. [MGDI] Programa Farmácia Popular do Brasil. SUS Open Data Portal.
+          <a href="https://dadosabertos.saude.gov.br/dataset/mgdi-programa-farmacia-popular-do-brasil">dadosabertos.saude.gov.br/dataset/mgdi-programa-farmacia-popular-do-brasil</a>.
+          Licence CC BY-ND 3.0. Accessed on 3 December 2026.</li>
+        <li>Ministério da Saúde. Farmácia Popular: Legislação (Law 10,858/2004, Decree 5,090/2004, Ordinances GM/MS 675/2023, 4,811/2024 and 6,613/2025).
+          <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao">gov.br/saude</a>.</li>
+        <li>Agência Gov. Ministério da Saúde anuncia 100% de gratuidade no Farmácia Popular e abre credenciamento a todos os
+          municípios do país. 13 Feb 2025.
+          <a href="https://agenciagov.ebc.com.br/noticias/202502/ministerio-da-saude-anuncia-100-de-gratuidade-no-farmacia-popular-e-abre-credenciamento-a-todos-os-municipios-do-pais">agenciagov.ebc.com.br</a>.</li>
+        <li>Agência Brasil. Farmácia Popular passa a oferecer 39 dos 41 itens de graça. 11 Jul 2024.</li>
+        <li>IBGE. SIDRA: tables 6579 (population estimates), 4709 and 9514 (2022 Census) and 5938 (municipal GDP).
+          <a href="https://apisidra.ibge.gov.br/">apisidra.ibge.gov.br</a>. Municipal boundaries: boundaries API v3
+          (<a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">servicodados.ibge.gov.br</a>).</li>
+        <li>victoroshiro. saude_municipios (semantics of the same files).
+          <a href="https://github.com/victoroshiro/saude_municipios">github.com/victoroshiro/saude_municipios</a>.</li>
+        <li>Callaway, B.; Goodman-Bacon, A.; Sant’Anna, P. H. C. Difference-in-Differences with a Continuous Treatment. arXiv:2107.02637, 2021 (revised in 2025).
+          <a href="https://arxiv.org/abs/2107.02637">arxiv.org/abs/2107.02637</a>.</li>
+        <li>Angrist, J. D.; Pischke, J.-S. Mostly Harmless Econometrics. Princeton University Press, 2009.</li>
+        <li>Arkhangelsky, D.; Athey, S.; Hirshberg, D. A.; Imbens, G. W.; Wager, S. Synthetic Difference-in-Differences. American Economic Review, 111(12), 2021.</li>
+        <li>Tübbicke, S. Entropy Balancing for Continuous Treatments. Journal of Econometric Methods, 11(1), 2022.</li>
+      </ol>
+      <p><strong>Code and other studies.</strong> Analysis code (SQL on DuckDB and Python), audit and decision log:
+        available on request (the repository is not public yet). Another Lab study on generics: <a href="/en/lab/farma/">/lab/farma</a>.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p data-v="aviso_1">Independent portfolio project built with public data. No affiliation with, sponsorship by or endorsement from EMS or the Brazilian Ministry of Health.</p>
+    <p data-v="aviso_2">Educational content. Not medical advice or guidance on the use of medicines.</p>
+    <p>No tracking and no cookies. Numbers frozen on 3 December 2026 from public data.</p>
+  </footer>
+
+  <div class="dica-plot" id="dica-global" hidden></div>
+</body>
+</html>

@@ -12,9 +12,11 @@
   <meta property="og:url" content="https://lucaskenz.github.io/lab/bayer-farmacovigilancia/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="color-scheme" content="dark" />
+  <link rel="alternate" hreflang="en" href="https://lucaskenz.github.io/lab/bayer-farmacovigilancia/en/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://lucaskenz.github.io/lab/bayer-farmacovigilancia/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%2300a888'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="/lab/bayer-farmacovigilancia/assets/index-DIolT8U_.js"></script>
-  <link rel="stylesheet" crossorigin href="/lab/bayer-farmacovigilancia/assets/index-BS0h86eV.css">
+  <script type="module" crossorigin src="/lab/bayer-farmacovigilancia/assets/main-BRrWnPZN.js"></script>
+  <link rel="stylesheet" crossorigin href="/lab/bayer-farmacovigilancia/assets/main-Cfr1CEC1.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -31,6 +33,7 @@
       <li><a href="#resultados">Resultados</a></li>
       <li><a href="#conclusao">Conclusão</a></li>
       <li><a href="#limites">Limitações</a></li>
+      <li class="idioma"><a href="en/" hreflang="en" lang="en">English</a></li>
     </ol>
   </nav>
 
@@ -55,11 +58,11 @@
         <figure class="scrolly-fig" aria-describedby="abertura-resumo">
           <canvas id="mar" role="img" aria-label="Pontos representando notificações de anticoagulantes orais"></canvas>
           <p id="abertura-resumo" class="sr-only" data-v="abertura_resumo"></p>
-          <p class="legenda-mar" aria-hidden="true">Cada ponto ≈ 100 casos · cor = fármaco · no passo 3, cinza = não cita hemorragia</p>
+          <p class="legenda-mar" aria-hidden="true">Cada ponto ≈ <span class="por-ponto">100</span> casos · cor = fármaco · no passo 3, cinza = não cita hemorragia</p>
         </figure>
         <div class="scrolly-passos">
           <div class="passo" data-passo="0">
-            <p>Cada ponto representa cerca de 100 casos em que um anticoagulante oral foi o <strong>suspeito principal</strong>.
+            <p>Cada ponto representa cerca de <span class="por-ponto">100</span> casos em que um anticoagulante oral foi o <strong>suspeito principal</strong>.
               São <span data-v="n_anticoag_ps"></span> casos, recebidos pela FDA em 20 trimestres.</p>
           </div>
           <div class="passo" data-passo="1">
@@ -104,9 +107,10 @@
         <p><strong>Objetivo.</strong> Construir um pipeline reprodutível de detecção de sinais no FAERS, validá-lo com controles
           conhecidos e medir como o sinal de hemorragia dos anticoagulantes orais varia com a idade, o tipo de notificador e o período.</p>
         <blockquote class="pergunta-bloco">Nas notificações espontâneas de anticoagulantes orais, o excesso relativo de relatos de hemorragia
-          muda com a idade, e quanto desse sinal sobrevive quando se controla o tipo de notificador?</blockquote>
+          muda com a idade e a dose relatada, e quanto desse sinal sobrevive quando se controla o tipo de notificador?</blockquote>
         <p>Os critérios de decisão foram escritos e gravados em commit <strong>antes</strong> de calcular qualquer número
-          (H1 no commit <code>dfb15cb</code>; H2 e H4 no <code>57607a7</code>).</p>
+          (H1 no commit <code>dfb15cb</code>; H2 e H4 no <code>57607a7</code>; H3, H5, BCPNN/EBGM e regressão no <code>06a5332</code>).
+          H3 e H5 entraram numa segunda rodada, depois da versão principal.</p>
       </div>
       <div class="cartoes" id="cartoes-hipoteses"></div>
     </section>
@@ -181,6 +185,12 @@
           <strong>Não</strong> quer dizer 3 vezes mais risco.</p>
         <p>Critério de sinal principal: limite inferior do IC 95% do ROR acima de 1, com a ≥ 3.
           Critério secundário, clássico (Evans): PRR ≥ 2, χ² com correção de Yates ≥ 4 e a ≥ 3.</p>
+        <p><strong>A versão bayesiana.</strong> Com poucas notificações, o ROR pula muito: 3 casos onde se esperava 0,5 dão um ROR enorme.
+          Os métodos bayesianos <strong>encolhem</strong> a estimativa na direção de “nada de especial” até haver dados suficientes.
+          O <strong>BCPNN</strong> mede o IC (<em>information component</em>), o log2 de observado sobre esperado com meio caso somado
+          aos dois lados; há sinal se o limite inferior, IC025, passa de 0. O <strong>EBGM</strong> (MGPS) aprende uma distribuição
+          a priori com <span data-v="mgps_pares"></span> pares fármaco–termo da própria base e usa a média geométrica da posteriori; há sinal se EB05 ≥ 2.
+          Os dois foram conferidos contra pacotes de referência do R (PhViD e openEBGM).</p>
       </div>
 
       <div class="dois-por-dois" id="i-2x2">
@@ -210,7 +220,8 @@
         </figure>
         <p class="nota">Esta calculadora faz a conta no navegador só para mostrar como o método reage às contagens.
           Os números do estudo vêm dos arquivos congelados; ao escolher um exemplo, o valor congelado aparece ao lado para conferência.
-          O encolhimento bayesiano (BCPNN/EBGM), que puxa para 1 as estimativas com poucas notificações, ficou fora desta versão.</p>
+          O IC do BCPNN aparece ao lado do log2 de observado/esperado sem encolher: diminua a célula <strong>a</strong> e veja os dois se afastarem.
+          O EBGM depende da priori ajustada na base inteira e não é recalculado aqui; nos exemplos, aparece o valor congelado.</p>
       </div>
     </section>
 
@@ -232,7 +243,10 @@
         <label>Definição do evento
           <select id="f-val-evento"><option value="estrita">Estrita (principal)</option><option value="ampla">Ampla</option></select></label>
         <label>Critério de sinal
-          <select id="f-val-crit"><option value="ror">IC 95% do ROR &gt; 1 (principal)</option><option value="evans">Evans (PRR ≥ 2, χ² ≥ 4)</option></select></label>
+          <select id="f-val-crit">
+            <optgroup label="Frequentista"><option value="ror">IC 95% do ROR &gt; 1 (principal)</option><option value="evans">Evans (PRR ≥ 2, χ² ≥ 4)</option></optgroup>
+            <optgroup label="Bayesiano"><option value="bcpnn">BCPNN (IC025 &gt; 0)</option><option value="ebgm">EBGM (EB05 ≥ 2)</option></optgroup>
+          </select></label>
       </div>
       <figure class="grafico" id="g-validacao">
         <figcaption><span class="g-titulo">Controles positivos e negativos</span>
@@ -264,6 +278,13 @@
         <p class="veredito"><span class="selo selo-ok">H1 <span data-v="veredito_H1"></span></span>
           Os 3 positivos do projeto foram detectados, a sensibilidade foi <span data-v="sens"></span> e a especificidade nos avaliáveis,
           <span data-v="espec"></span>: acima dos limites pré-registrados (0,70 e 0,75). O método pode ser usado, com os erros e o viés acima declarados.</p>
+        <h3>E com os critérios bayesianos?</h3>
+        <p>Troque o critério no seletor acima. O <strong>BCPNN</strong> repete o ROR: sensibilidade <span data-v="bcpnn_sens"></span>,
+          especificidade nos avaliáveis <span data-v="bcpnn_espec"></span>, com o mesmo falso negativo e o mesmo falso positivo.
+          O <strong>EBGM</strong> com EB05 ≥ 2 é mais conservador: sensibilidade <span data-v="ebgm_sens"></span> (especificidade
+          <span data-v="ebgm_espec"></span>). Ele perde efeitos modestos e conhecidos, como dabigatrana–dispepsia (EBGM <span data-v="dabi_ebgm"></span>,
+          EB05 <span data-v="dabi_eb05"></span>; no BCPNN, IC025 <span data-v="dabi_ic025"></span>). Não é defeito: o EBGM fica na escala
+          de observado/esperado, como o PRR, e o limiar 2 pede um excesso grande. Os critérios bayesianos são secundários; quem decide H1 é o ROR.</p>
       </div>
     </section>
 
@@ -345,14 +366,23 @@
       <div class="filtros" role="group" aria-label="Estrato do gráfico de floresta">
         <label>Estratificar por <select id="f-floresta-estrato">
           <option value="idade">Faixa de idade</option><option value="sexo">Sexo</option><option value="ano">Ano de recebimento</option></select></label>
+        <label>Medida e critério <select id="f-floresta-medida">
+          <optgroup label="Frequentista"><option value="ror">ROR (IC 95% &gt; 1)</option></optgroup>
+          <optgroup label="Bayesiano"><option value="bcpnn">BCPNN (IC025 &gt; 0)</option><option value="ebgm">EBGM (EB05 ≥ 2)</option></optgroup></select></label>
       </div>
       <figure class="grafico" id="g-floresta">
-        <figcaption><span class="g-titulo">ROR de hemorragia por estrato</span>
-          <span class="g-sub">IC 95%, escala logarítmica, agrupado por fármaco</span></figcaption>
+        <figcaption><span class="g-titulo">Desproporção de hemorragia por estrato</span>
+          <span class="g-sub">Estimativa e intervalo da medida escolhida, agrupado por fármaco; em laranja, estratos que passam o critério</span></figcaption>
         <div class="area"></div>
         <p class="resumo"></p>
         <details class="ver-tabela"></details>
       </figure>
+      <div class="texto">
+        <p>Frequentista e bayesiano quase sempre concordam aqui, porque as contagens são grandes e o encolhimento quase não age.
+          Nos <span data-v="bayes_estratos"></span> estratos (idade, sexo, notificador e ano, em PS e PS+SS), o ROR dá sinal em
+          <span data-v="sinais_ror"></span>, o BCPNN em <span data-v="sinais_bcpnn"></span> e o EBGM em <span data-v="sinais_ebgm"></span>.
+          As discordâncias são só do EBGM: apixabana entre consumidores e edoxabana sem sexo informado, os estratos com o menor excesso.</p>
+      </div>
 
       <div class="texto">
         <h3>H4. Quem notifica</h3>
@@ -400,7 +430,84 @@
       <div class="texto">
         <p>Os ajustes de um fator só movem pouco o ROR. Ajustar pelo notificador também move pouco: o efeito grande aparece
           quando se <em>restringe</em> o universo, não quando se mistura os estratos.</p>
-        <p class="nota">Fora do escopo desta versão: H3 (dose), H4b (período de litígios), H5 (replicação no VigiMed), ROR ajustado por regressão e BCPNN/EBGM.</p>
+
+        <h3>Ajuste por regressão logística</h3>
+        <p>O Mantel-Haenszel ajusta por poucos fatores de cada vez. A regressão logística ajusta tudo junto, como na literatura do “ROR ajustado”:
+          hemorragia ~ fármaco + idade + sexo + notificador + ano + número de fármacos concomitantes, um modelo por fármaco contra o fundo
+          (os <span data-v="n_base"></span> casos da base).</p>
+      </div>
+      <figure class="grafico" id="g-regressao">
+        <figcaption><span class="g-titulo">ROR de hemorragia: bruto, Mantel-Haenszel e regressão logística</span>
+          <span class="g-sub">IC 95%, escala logarítmica, fármaco como PS</span></figcaption>
+        <div class="legenda" id="leg-reg" aria-hidden="true"></div>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p>O ajuste move pouco em todos os 5: nenhum ROR ajustado sai da faixa de 0,8 a 1,25 vezes o bruto, e a regressão concorda com o Mantel-Haenszel.
+          Dentro das <span data-v="reg_n"></span> notificações de anticoagulantes (<span data-v="reg_hem"></span> com hemorragia), as covariáveis
+          dizem mais sobre a notificação do que sobre o paciente: relatos de consumidores têm OR <span data-v="reg_or_cons"></span> de citar hemorragia
+          (contra profissionais), e 80+ anos, OR <span data-v="reg_or80"></span> (contra 18–64).</p>
+        <p class="destaque">A tabela traz também o OR dentro da classe, contra a varfarina. Ele <strong>não</strong> compara segurança:
+          a varfarina como suspeito principal é um grupo pequeno e selecionado, e a indicação é desconhecida em
+          <span data-v="reg_ind_desc"></span> notificações. Sem denominador de expostos, nenhum desses números diz qual fármaco sangra menos.</p>
+
+        <h3>H3. Dose</h3>
+        <p>A dose vem da linha do suspeito principal, em mg por tomada, classificada em <strong>reduzida</strong> ou <strong>padrão</strong>
+          conforme a bula de cada DOAC (ex.: apixabana 2,5 × 5 mg; rivaroxabana 15 × 20 mg). A varfarina, de dose guiada por INR, fica de fora.
+          Muitas notificações não trazem dose: a análise usa só quem tem.</p>
+      </div>
+      <figure class="grafico" id="g-h3a">
+        <figcaption><span class="g-titulo">H3a. % de dose reduzida, por faixa de idade</span>
+          <span class="g-sub">Entre os casos com dose reduzida ou padrão; IC 95% de Wilson</span></figcaption>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <figure class="grafico" id="g-h3b">
+        <figcaption><span class="g-titulo">H3b. Hemorragia com dose reduzida × dose padrão</span>
+          <span class="g-sub">Odds ratio dentro do fármaco, IC 95%, escala logarítmica</span></figcaption>
+        <div class="legenda" id="leg-h3b" aria-hidden="true"></div>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p class="veredito"><span class="selo selo-ok">H3 <span data-v="veredito_H3"></span></span>
+          (a) A dose reduzida fica mais comum com a idade em <span data-v="h3a_aumento"></span> DOACs (apixabana: <span data-v="apix_red_jovem"></span>
+          em 18–64 e <span data-v="apix_red_80"></span> em 80+). (b) A fração de relatos com hemorragia difere entre as doses em
+          <span data-v="h3b_difere"></span> DOACs; nos três, a fração é maior com a dose reduzida.</p>
+        <p class="destaque">Isso <strong>não</strong> quer dizer que a dose reduzida cause sangramento. Ela é prescrita a quem é mais velho,
+          pesa menos ou tem pior função renal, e o FAERS não traz peso nem função renal. Na apixabana, a diferença (OR <span data-v="apix_h3b_or"></span>)
+          quase some quando se ajusta só pela idade: <span data-v="apix_h3b_mh"></span>.</p>
+
+        <h3>H5. Replicação no Brasil (VigiMed)</h3>
+        <p>O VigiMed é a base de notificações da Anvisa. Refiz o cálculo em <span data-v="vig_n"></span> notificações
+          (<span data-v="vig_hem"></span> com hemorragia), com uma lista de <span data-v="vig_pts"></span> termos em português,
+          mapeada um a um para a lista do FAERS e aprovada antes do cálculo. O VigiMed não separa suspeito principal de secundário
+          e tem outro fundo (dominado por vacinas), então a comparação é só de <strong>direção</strong>, não de tamanho.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Universo de notificador no VigiMed">
+        <label>Notificador no VigiMed <select id="f-h5-universo">
+          <option value="todos">Todos</option><option value="profissionais">Só profissionais de saúde</option><option value="consumidores">Só consumidores</option></select></label>
+      </div>
+      <figure class="grafico" id="g-h5">
+        <figcaption><span class="g-titulo">ROR de hemorragia: FAERS × VigiMed</span>
+          <span class="g-sub">IC 95%, escala logarítmica; em laranja, os que passam o critério. O VigiMed muda com o seletor, o FAERS fica fixo</span></figcaption>
+        <div class="legenda" id="leg-h5" aria-hidden="true"></div>
+        <div class="area"></div>
+        <p class="resumo"></p>
+        <details class="ver-tabela"></details>
+      </figure>
+      <div class="texto">
+        <p class="veredito"><span class="selo selo-ok">H5 <span data-v="veredito_H5"></span></span>
+          A direção se repete em <span data-v="h5_replicam"></span> fármacos avaliáveis: varfarina <span data-v="vig_varf"></span>,
+          rivaroxabana <span data-v="vig_riva"></span> e apixabana <span data-v="vig_apix"></span>. O controle positivo varfarina–INR aumentado
+          também aparece (<span data-v="vig_inr_a"></span> notificações, ROR <span data-v="vig_inr_ror"></span>).
+          E o efeito do notificador tem a mesma direção do FAERS: na apixabana, o ROR é <span data-v="vig_apix_prof"></span> entre profissionais
+          e <span data-v="vig_apix_cons"></span> entre consumidores.</p>
+        <p class="nota">Fora do escopo desta versão: H4b (período de litígios de rivaroxabana), que exigiria trimestres anteriores à janela de 5 anos.</p>
       </div>
     </section>
 
@@ -415,6 +522,9 @@
           A fração de relatos com hemorragia sobe com a idade nos 5, mas ajustar o ROR por idade quase não o muda.
           Já restringir a profissionais de saúde aumenta o ROR (apixabana: <span data-v="apix_todos"></span> em todos,
           <span data-v="apix_prof"></span> em profissionais, <span data-v="apix_cons"></span> em consumidores), e parte disso vem da troca de fundo.</p>
+        <p>Os extras não mudam a história. O BCPNN concorda com o ROR; o EBGM é mais exigente e só discorda onde o excesso é menor.
+          A regressão logística move pouco o ROR. A dose reduzida é mais comum entre os mais velhos, e as diferenças de sangramento por dose
+          carregam a confusão por idade e função renal. No VigiMed, a direção se repete, inclusive o efeito do notificador.</p>
         <p>Para uma equipe de segurança, a lição prática é que <strong>o tamanho de um sinal depende de quem relata</strong>:
           um ROR calculado sobre todos os notificadores mistura duas populações que descrevem eventos de forma diferente.</p>
         <p class="destaque">Notificação não é risco. O denominador aqui são relatos, não pacientes expostos.
@@ -433,10 +543,12 @@
           <li><strong>Subnotificação e notificação estimulada.</strong> Só uma fração dos eventos é relatada, e a fração muda com a notícia, o processo judicial e o envio em lote.</li>
           <li><strong>Duplicatas residuais.</strong> A deduplicação exige idade, sexo, data e país completos; casos incompletos podem continuar duplicados.</li>
           <li><strong>Nomes de fármacos livres.</strong> O dicionário próprio cobre os fármacos do estudo e os controles; erros de digitação raros podem escapar.</li>
-          <li><strong>Idade e dose incompletas.</strong> A idade está preenchida em <span data-v="pct_idade_base"></span> dos casos da base e em só <span data-v="pct_idade_riva"></span> dos de rivaroxabana; a dose estruturada também falta com frequência (capítulo Dados). Por isso a análise de dose (H3) ficou fora desta versão.</li>
+          <li><strong>Idade e dose incompletas.</strong> A idade está preenchida em <span data-v="pct_idade_base"></span> dos casos da base e em só <span data-v="pct_idade_riva"></span> dos de rivaroxabana; a dose estruturada também falta com frequência (capítulo Dados). A análise de dose (H3) usa só quem tem dose, e a dose não diz o motivo da redução.</li>
           <li><strong>Sem função renal, INR, peso ou comorbidades.</strong> Justamente os fatores que mais pesam no sangramento.</li>
           <li><strong>FAERS é sobretudo dos EUA</strong> (<span data-v="pct_us"></span> dos casos): prescrição, doses e acesso diferem do Brasil.</li>
           <li><strong>Lista de termos própria</strong>, não a SMQ oficial do MedDRA (licenciada).</li>
+          <li><strong>VigiMed</strong>: sem separação entre suspeito principal e secundário, sem deduplicação além do identificador, fundo dominado por vacinas; serve para direção, não para tamanho.</li>
+          <li><strong>Regressão</strong>: a indicação é desconhecida na maioria dos casos de anticoagulante, e o modelo não tem função renal, peso nem INR.</li>
           <li><strong>Controles de referência</strong> (OMOP, EU-ADR) foram montados para prontuários e claims, não para notificação espontânea; alguns negativos não são independentes (lamivudina e abacavir; fluticasona e salmeterol).</li>
           <li><strong>Viés de calibração</strong> para baixo contra o fundo geral (mediana dos negativos <span data-v="neg_mediana"></span>).</li>
           <li><strong>Queda de notificações de profissionais</strong> na base em 2026 T2; não investiguei a causa.</li>
@@ -453,14 +565,21 @@
           <li>Ryan PB et al. Defining a reference set to support methodological research in drug safety. <em>Drug Saf</em> 2013;36 Suppl 1:S33–S47 (OMOP).</li>
           <li>Coloma PM et al. A reference standard for evaluation of methods for drug safety signal detection using electronic healthcare record databases. <em>Drug Saf</em> 2013;36(1):13–23 (EU-ADR).</li>
           <li>Bulas (USPI, DailyMed): Kerendia (finerenona), varfarina sódica (Teva), Pradaxa (dabigatrana), citadas no painel de controles.</li>
+          <li>Bate A et al. A Bayesian neural network method for adverse drug reaction signal generation. <em>Eur J Clin Pharmacol</em> 1998;54:315–21 (BCPNN).</li>
+          <li>Norén GN, Hopstadius J, Bate A. Shrinkage observed-to-expected ratios for robust and transparent large-scale pattern discovery. <em>Stat Methods Med Res</em> 2013;22(1):57–69 (IC em forma fechada).</li>
+          <li>DuMouchel W. Bayesian data mining in large frequency tables, with an application to the FDA spontaneous reporting system. <em>Am Stat</em> 1999;53(3):177–90 (MGPS/EBGM).</li>
+          <li>Pacotes R usados só para conferência: PhViD 1.0.8 e openEBGM 0.11.0 (CRAN).</li>
+          <li>Anvisa. Dados abertos de farmacovigilância (VigiMed) e dicionário de dados. <a href="https://dados.anvisa.gov.br/dados/Documentacao_e_Dicionario_de_Dados_Farmacovigilancia.pdf">dados.anvisa.gov.br</a>.</li>
           <li>Estudos de desproporcionalidade de anticoagulantes no FAERS: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6775265">PMC6775265</a>; <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12232983/">PMC12232983</a>.</li>
         </ol>
 
         <h3>Termos de hemorragia usados</h3>
         <p>Lista própria, aprovada antes dos cálculos: <span data-v="n_pts"></span> termos incluídos de <span data-v="n_candidatos"></span> candidatos.
-          A contagem é de casos na base principal.</p>
+          A contagem é de casos na base principal. Para o VigiMed, a lista em português tem <span data-v="vig_pts"></span> termos incluídos,
+          também aprovada antes do cálculo (contagem em notificações).</p>
       </div>
       <div class="pts-busca">
+        <label>Lista <select id="pts-lista"><option value="faers">FAERS (inglês)</option><option value="vigimed">VigiMed (português)</option></select></label>
         <label for="busca-pts">Filtrar termos</label>
         <input id="busca-pts" type="search" placeholder="ex.: haemorrhage, gastrointestinal" autocomplete="off" />
         <label class="chk"><input type="checkbox" id="pts-so-incluidos" checked /> só os incluídos</label>

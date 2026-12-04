@@ -14,9 +14,11 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="color-scheme" content="light" />
+  <link rel="alternate" hreflang="pt-BR" href="https://lucaskenz.github.io/lab/ems-farmacia-popular/" />
+  <link rel="alternate" hreflang="en" href="https://lucaskenz.github.io/lab/ems-farmacia-popular/en/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='6' width='12' height='4' rx='2' fill='%23008a6e'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="/lab/ems-farmacia-popular/assets/index-cms24bhu.js"></script>
-  <link rel="stylesheet" crossorigin href="/lab/ems-farmacia-popular/assets/index-VjiIJrPf.css">
+  <script type="module" crossorigin src="/lab/ems-farmacia-popular/assets/main-BYIVEafN.js"></script>
+  <link rel="stylesheet" crossorigin href="/lab/ems-farmacia-popular/assets/main-DwZVCrYx.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -37,7 +39,9 @@
       <li><a href="#resultados">Resultados</a></li>
       <li><a href="#equidade">Equidade</a></li>
       <li><a href="#margem">Quem ficou de fora</a></li>
+      <li><a href="#explorador">Explorador</a></li>
       <li><a href="#conclusao">Conclusão</a></li>
+      <li class="idioma"><a href="en/" hreflang="en" lang="en">English</a></li>
     </ol>
   </nav>
   <noscript><p class="aviso-topo">Os gráficos e os números deste site são carregados por JavaScript. Ative-o para vê-los.</p></noscript>
@@ -764,6 +768,49 @@
     </section>
 
 
+    <!-- EXPLORADOR MUNICIPAL (extra) -->
+    <section id="explorador" class="capitulo" aria-labelledby="t-explorador">
+      <p class="num-cap">Explorador <span class="etiqueta">extra</span></p>
+      <h2 id="t-explorador">Explorador municipal</h2>
+      <p>Procure um município pelo nome para ver o cartão dele: a série de pessoas atendidas em dezembro, por 1.000
+        habitantes, de 2016 a 2025, ao lado da taxa do Brasil; a posição na UF em dezembro de 2024 e de 2025; a exposição ao
+        copagamento em dezembro de 2023 e o quintil dessa exposição.</p>
+      <p>O cartão mostra também o que aconteceu, em média, com os municípios do mesmo quintil: o crescimento de dezembro de 2023
+        para dezembro de 2024, a diferença para o quintil 1 com controles (o número do capítulo 7) e a mesma diferença nas
+        janelas limpas de antes da reforma. Esse intervalo descreve o perfil, não o município. Como o teste de pré-tendência
+        reprovou, o efeito causal da gratuidade não foi identificado: o intervalo é uma associação, e a linha “antes da
+        reforma” mostra por quê. Não é recomendação clínica nem individual.</p>
+
+      <div class="busca" role="search" aria-label="Buscar município">
+        <label for="busca-mun" class="rotulo-controle">Município</label>
+        <div class="combo">
+          <input id="busca-mun" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+            aria-controls="busca-lista" aria-describedby="busca-ajuda" autocomplete="off" spellcheck="false"
+            placeholder="Digite o nome, por exemplo Recife" />
+          <ul id="busca-lista" role="listbox" aria-label="Sugestões de município" hidden></ul>
+        </div>
+        <p id="busca-ajuda" class="nota">Digite pelo menos 2 letras (sem precisar de acento). Setas para escolher, Enter para
+          abrir o cartão, Esc para fechar a lista.</p>
+        <p class="controles">Exemplos:
+          <button type="button" class="botao" data-exemplo="2611606">Recife (PE)</button>
+          <button type="button" class="botao" data-exemplo="1302603">Manaus (AM)</button>
+          <button type="button" class="botao" data-exemplo="4314902">Porto Alegre (RS)</button>
+        </p>
+        <p id="busca-status" class="sr-only" role="status" aria-live="polite"></p>
+      </div>
+      <div id="cartao-mun" class="cartao-mun" aria-labelledby="cartao-t" role="region" hidden></div>
+
+      <details class="tecnico">
+        <summary>Para quem quer o detalhe</summary>
+        <p>A taxa é pessoas atendidas no mês de dezembro por 1.000 habitantes (município da farmácia), a mesma definição do
+          resto do site. A posição na UF é só a ordem dessa taxa entre os municípios da UF (1 = maior; empates dividem a
+          posição). O perfil copia os números congelados da Etapa 2 por quintil de exposição de dezembro de 2023: a média bruta
+          do Δlog e os contrastes contra o quintil 1 com os controles do modelo principal, erro agrupado por região de saúde.
+          O Δlog foi convertido para % por 100·(e<sup>x</sup> − 1). Nada é estimado no navegador.</p>
+      </details>
+    </section>
+
+
     <!-- 10. CONCLUSÃO -->
     <section id="conclusao" class="capitulo" aria-labelledby="t-conclusao">
       <p class="num-cap">Capítulo 10</p>
@@ -816,7 +863,7 @@
         <li><strong>Revisões.</strong> O portal atualiza os arquivos (<code>dt_atualizacao</code>); os números aqui são da versão baixada em 03/12/2026.</li>
         <li><strong>Farmácias credenciadas.</strong> A base não pôde ser baixada (a API exigiu chave).</li>
       </ul>
-      <p class="nota"><strong>Fora do escopo desta versão:</strong> explorador municipal e versão em inglês.</p>
+      <p class="nota"><strong>Fora do escopo desta versão:</strong> a densidade de farmácias credenciadas (a base não pôde ser baixada).</p>
 
       <h3>Referências</h3>
       <ol class="referencias">

@@ -2,7 +2,7 @@
  "congelado_em": "2026-12-03",
  "commit_analise": "90130bf",
  "regra": "O site so le estes arquivos. Qualquer mudanca de numero exige nova etapa de analise e novo manifesto.",
- "gzip_total_bytes": 71769,
+ "gzip_total_bytes": 127556,
  "arquivos": {
   "meta.json": {
    "sha256": "2d51c5e84289b1be734e054504013b7f3ff3e9dfa214cb3b7545b086be1dab2d",
@@ -38,6 +38,11 @@
    "sha256": "c7814af353c862811a597d2011bc90852cb309179fa1b1ba3647d43191cf6d34",
    "bytes": 198781,
    "gzip_bytes": 10120
+  },
+  "extras.json": {
+   "sha256": "261042d071ccc189b15ec33d974c622d5655df45c96ee2668ea1195e109bd8ab",
+   "bytes": 481921,
+   "gzip_bytes": 55787
   }
  },
  "fontes": {
@@ -70,6 +75,36 @@
   "etapa3/resumo_etapa3.json": "894fce646688214688a260fe471292052b743a43edee37cd7987743a06e1c96e",
   "manifesto_faers.csv": "1e8798762d5a160c0e757acebca86791a2456092e92de692b327609512fc2474",
   "painel_controles.csv": "d32c79ee00ee0f25d6e7dc3278a76628b2a6f7f991a02b351be1411ae6f27e33",
-  "pts_hemorragia.csv": "b713c967732007da983640278b170487e9e08c96a0ebc7292c0b84e4afe20f98"
+  "pts_hemorragia.csv": "b713c967732007da983640278b170487e9e08c96a0ebc7292c0b84e4afe20f98",
+  "etapa7/10_mgps_priori.json": "527558a13f75ba756d2d504caed581755d9c2052ca785f72485a5f74c835c53b",
+  "etapa7/11_controles_bayes.csv": "203c6f511493fe27755cb62a4c82d4593040282ab089f77488f57dc3d3b6ecf0",
+  "etapa7/12_metricas_h1_bayes.csv": "5094f4b89153a5c82e059e5d70bb2b051d67215e81c07d49cc03bf0106f60322",
+  "etapa7/13_anticoag_bayes.csv": "4737dad5e81ebe4e63b1ad9dc5b6232aa4f88187588284be59a7e14c50e4cffc",
+  "etapa7/20_reg_descritivo.csv": "6fdd50206b46b835470e73c9b7b89653785df2bef09877f8447104ec446c4508",
+  "etapa7/21_reg_intraclasse.csv": "e97b6412bd85de7621e240829617c581db21c430f66a4d2e5c11b6b5b3de6cd2",
+  "etapa7/23_reg_comparacao_ror.csv": "866573ccc832ab83fc632c50c6f6a38e8f2cd4a2d1cb10480696bb34cf9048d9",
+  "etapa7/30_dose_completude.csv": "5d86ca11297a7aed88cce03270638b3525ec76be3da5618f23713b359389b486",
+  "etapa7/31_h3a_dose_por_idade.csv": "9bfaeb98b7116db14281cf7f7492a931a02f57e4d54a769bee46329156901d66",
+  "etapa7/32_h3a_tendencia.csv": "be13061dfef8b785aeb691c95c042a3d48a4d396d5724daa1608308d3d6780dd",
+  "etapa7/33_h3b_hem_por_dose.csv": "b8cae2c1bc34211a4df1bf58c19609d38a2cd1b8a9ecd5e47544ce01a148612f",
+  "etapa7/34_h3b_teste.csv": "9bd24fb5a6e9731167450e7f4175b1b18ed1870a471098f8b928f119d6aacac4",
+  "etapa7/35_dose_ror_fundo.csv": "184af11b6dfdfde72542b45c5836e942292f7837116fb48796c732e60f54773d",
+  "etapa7/36_varfarina_dose_idade.csv": "65da8d4088b8490a9dbef53504ad67c21e26ea87bd393bcc4e96c855a776791f",
+  "etapa7/40_vigimed_leitura.csv": "df4497016706cf35ed8269e2b54854d59a22db4b2291d67069532e6862990635",
+  "etapa7/41_vigimed_h5.csv": "a9360ee8ab720cf9faf32b60344b621fb978a5310e620954badc431de2296bf6",
+  "etapa7/42_vigimed_controle_inr.csv": "f4d430f12be0da2ea12ccedbee7895403c102bda1f4ca7e665b9bc54ee67f7ed",
+  "etapa7/criterio_etapa7.json": "9b4f7c4cd7fdfe38574b079d653750b4636fb55e5365dd4ffe681c1c61dd35d8",
+  "etapa7/eventos_controles_vigimed.csv": "cd3e34a5c8720f4f7788be2e43428151fd543589719a970f83d103b043e6b0c8",
+  "etapa7/pts_hemorragia_vigimed.csv": "766f4df0cb32e5b31ee8525a44283904da8005b873ce311ba3d7d3b381fe31ea",
+  "etapa7/resumo_bayes.json": "4eba7d9dfdf76a22000d258b5263c74c02c329ecbdeed8fd78573b4f3a2ed427",
+  "etapa7/resumo_h3.json": "6fde12dd7cb664ee893f23078bee323db1ccda8059f4f74d540227730facd3dd",
+  "etapa7/resumo_h5.json": "c9fcf4c80035afab32b3e9ee189e0115266dd587693e0dee4ea03ea4c322848b",
+  "etapa7/resumo_regressao.json": "8806d39506ef58d1853f1f0bd703f43e878d356b3d3b299f63375ca7e2dab036"
+ },
+ "extras": {
+  "congelado_em": "2026-12-03",
+  "commit_analise": "384f141",
+  "arquivo": "extras.json",
+  "script": "analise/scripts/76_exportar_extras.py"
  }
 }
