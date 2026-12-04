@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="color-scheme" content="light" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23257de0' stroke-width='3'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="/lab/sanofi-influenza/assets/index-rTMPcy_y.js"></script>
+  <script type="module" crossorigin src="/lab/sanofi-influenza/assets/index-DLycQm2c.js"></script>
   <link rel="stylesheet" crossorigin href="/lab/sanofi-influenza/assets/index-jVThw_-r.css">
 </head>
 <body>
@@ -166,19 +166,22 @@
           <p>A efetividade é menor em 80+ do que em 60–79 (imunossenescência).</p>
           <p class="refuta"><strong>O que a refutaria:</strong> efetividade igual ou maior em 80+, ou uma diferença que não se separa do acaso.</p>
           <p class="selo"><span class="badge" data-veredito="h2"></span></p></article>
-        <article class="cartao-h apagado"><h4><span class="hid">H3</span>Tempo desde a dose</h4>
+        <article class="cartao-h"><h4><span class="hid">H3</span>Tempo desde a dose</h4>
           <p>A proteção cai com o tempo desde a dose.</p>
-          <p class="selo"><span class="badge neutro"><span aria-hidden="true">–</span>Fora do escopo desta versão</span></p></article>
-        <article class="cartao-h apagado"><h4><span class="hid">H4</span>Subtipo e temporada</h4>
+          <p class="refuta"><strong>O que a refutaria:</strong> efetividade igual ou maior com 90 dias ou mais desde a dose do que com 14 a 89 dias, ou uma diferença que não se separa do acaso.</p>
+          <p class="selo"><span class="badge" data-veredito="h3"></span></p></article>
+        <article class="cartao-h"><h4><span class="hid">H4</span>Subtipo e temporada</h4>
           <p>A efetividade varia por subtipo e temporada.</p>
-          <p class="selo"><span class="badge neutro"><span aria-hidden="true">–</span>Fora do escopo desta versão</span></p></article>
+          <p class="refuta"><strong>O que a refutaria:</strong> efetividades iguais entre os subtipos, com a razão das OR entre eles perto de 1.</p>
+          <p class="selo"><span class="badge" data-veredito="h4"></span></p></article>
         <article class="cartao-h"><h4><span class="hid">H5</span>Calendário do Norte</h4>
           <p>No Norte o pico vem antes do resto do país, e uma parte maior dos casos acontece antes ou logo depois do início da campanha.</p>
           <p class="refuta"><strong>O que a refutaria:</strong> pico do Norte junto ou depois das outras regiões; poucos casos antes da campanha.</p>
           <p class="selo"><span class="badge" data-veredito="h5"></span></p></article>
-        <article class="cartao-h apagado"><h4><span class="hid">H6</span>VSR em menores de 2 anos</h4>
-          <p>A temporada de VSR em menores de 2 anos varia por região.</p>
-          <p class="selo"><span class="badge neutro"><span aria-hidden="true">–</span>Fora do escopo desta versão</span></p></article>
+        <article class="cartao-h"><h4><span class="hid">H6</span>VSR em menores de 2 anos</h4>
+          <p>A temporada de VSR em menores de 2 anos varia por região (descritivo).</p>
+          <p class="refuta"><strong>O que a refutaria:</strong> início e pico na mesma época em todas as regiões, dentro do IC do pico.</p>
+          <p class="selo"><span class="badge" data-veredito="h6"></span></p></article>
       </div>
     </section>
 
@@ -409,8 +412,8 @@
           <span data-v="fx4_controles"></span> controles.</p>
         <details class="tabela-alt"><summary>Ver tabela</summary><div id="tb-comp"></div></details>
       </figure>
-      <p class="nota">Positividade de SARS-CoV-2 e de VSR não foi exportada nesta versão: o mapa de calor é só de
-        influenza.</p>
+      <p class="nota">Positividade de SARS-CoV-2 não foi exportada nesta versão: o mapa de calor é só de
+        influenza (o VSR em menores de 2 anos está no <a href="#vsr">capítulo 8</a>).</p>
     </section>
 
     <!-- 7. RESULTADOS -->
@@ -472,8 +475,75 @@
         2026. Nos 80+, foi de <span data-v="t25_80_ev"></span>% em 2025, com intervalo que cruza zero
         (<span data-v="t25_80_inf"></span> a <span data-v="t25_80_sup"></span>), e de <span data-v="t26_80_ev"></span>%
         (<span data-v="t26_80_inf"></span> a <span data-v="t26_80_sup"></span>) em 2026. Nos 60–79,
-        <span data-v="t25_6079"></span>% em 2025 e <span data-v="t26_6079"></span>% em 2026. Sem dados de subtipo nesta
-        versão não dá para dizer por que 2025 foi pior. A temporada 2026 ainda recebe notificações.</p>
+        <span data-v="t25_6079"></span>% em 2025 e <span data-v="t26_6079"></span>% em 2026. A mistura de vírus mudou entre as
+        duas temporadas (próxima seção), mas isso explica só parte da diferença. A temporada 2026 ainda recebe
+        notificações.</p>
+
+      <h3>Por subtipo (H4)</h3>
+      <p>O RT-PCR diz qual influenza foi encontrada em cada caso. Comparando os casos de cada subtipo com todos os
+        controles:</p>
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Efetividade por subtipo, principal">
+        <table>
+          <caption>Efetividade por subtipo, 2025 + 2026</caption>
+          <thead><tr><th scope="col">Subtipo</th><th scope="col" class="num">Casos</th><th scope="col" class="num">Casos vacinados</th><th scope="col" class="num">Efetividade (IC 95%)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A/H1N1pdm09</th><td class="num"><span data-v="h4_h1_n_casos"></span></td><td class="num"><span data-v="h4_h1_casos_vac"></span></td><td class="num"><span data-v="h4_h1_ev_ajustada"></span>% (<span data-v="h4_h1_ic_inf"></span> a <span data-v="h4_h1_ic_sup"></span>)</td></tr>
+            <tr><th scope="row">A/H3N2</th><td class="num"><span data-v="h4_h3_n_casos"></span></td><td class="num"><span data-v="h4_h3_casos_vac"></span></td><td class="num"><span data-v="h4_h3_ev_ajustada"></span>% (<span data-v="h4_h3_ic_inf"></span> a <span data-v="h4_h3_ic_sup"></span>)</td></tr>
+            <tr><th scope="row">B</th><td class="num"><span data-v="h4_b_n_casos"></span></td><td class="num"><span data-v="h4_b_casos_vac"></span></td><td class="num"><span data-v="h4_b_ev_ajustada"></span>% (<span data-v="h4_b_ic_inf"></span> a <span data-v="h4_b_ic_sup"></span>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A proteção estimada contra influenza B é cerca do dobro da proteção contra os dois subtipos de influenza A. Para
+        testar a diferença sem reusar os mesmos controles, os casos foram comparados entre si (só casos, com A/H1N1pdm09
+        como referência): a razão das OR de B sobre A/H1N1pdm09 é <span data-v="cc_b"></span> (IC 95% <span data-v="cc_b_inf"></span> a <span data-v="cc_b_sup"></span>),
+        e a de A/H3N2 sobre A/H1N1pdm09 é <span data-v="cc_h3"></span> (<span data-v="cc_h3_inf"></span> a <span data-v="cc_h3_sup"></span>). <strong>H4 confirmada em
+        parte</strong>: a efetividade varia por tipo (B contra A), mas A/H1N1pdm09 e A/H3N2 não se distinguem.</p>
+      <figure class="grafico" aria-labelledby="t-h4">
+        <figcaption id="t-h4" class="fig-titulo">Efetividade por subtipo</figcaption>
+        <div class="controles"><span class="rotulo-controle" id="rot-temp-h4">Temporada:</span>
+          <div role="group" aria-labelledby="rot-temp-h4" id="temp-h4"></div></div>
+        <div class="plot" id="g-h4"></div>
+        <p class="resumo" id="resumo-h4" aria-live="polite"></p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div id="tb-h4"></div></details>
+      </figure>
+      <p>A mistura de vírus ajuda a ler as temporadas. Em 2025, <span data-v="h4_h1_2025"></span> dos <span data-v="t25_casos"></span> casos eram
+        A/H1N1pdm09 e só <span data-v="h4_b_2025"></span> eram B; em 2026, <span data-v="h4_h3_2026"></span> eram A/H3N2 e <span data-v="h4_b_2026"></span> eram B, de
+        <span data-v="t26_casos"></span>. Mas não é só isso: dentro do A/H3N2, a efetividade também foi menor em 2025
+        (<span data-v="h4_h3_2025_ev"></span>%) do que em 2026 (<span data-v="h4_h3_2026_ev"></span>%). Ficam fora dessa comparação
+        <span data-v="h4_sem_subtipo"></span> casos de influenza sem subtipo informado.</p>
+
+      <h3>Tempo desde a dose (H3)</h3>
+      <p>Os vacinados foram divididos pelo tempo entre a dose e o início dos sintomas, 14 a 89 dias ou 90 dias ou mais, e
+        comparados aos não vacinados no mesmo modelo.</p>
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Efetividade por tempo desde a dose">
+        <table>
+          <caption>Efetividade por tempo desde a dose, 2025 + 2026</caption>
+          <thead><tr><th scope="col">Faixa</th><th scope="col" class="num">14 a 89 dias</th><th scope="col" class="num">90 dias ou mais</th><th scope="col" class="num">Razão das OR (90+ / 14–89)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Todas as faixas</th><td class="num"><span data-v="h3_t_14_ev_ajustada"></span>% (<span data-v="h3_t_14_ic_inf"></span> a <span data-v="h3_t_14_ic_sup"></span>)</td><td class="num"><span data-v="h3_t_90_ev_ajustada"></span>% (<span data-v="h3_t_90_ic_inf"></span> a <span data-v="h3_t_90_ic_sup"></span>)</td><td class="num"><span data-v="h3_t_razao_or_90_sobre_14_89"></span> (<span data-v="h3_t_razao_ic_inf"></span> a <span data-v="h3_t_razao_ic_sup"></span>)</td></tr>
+            <tr><th scope="row">6 meses a 8 anos</th><td class="num"><span data-v="h3_f1_14_ev_ajustada"></span>% (<span data-v="h3_f1_14_ic_inf"></span> a <span data-v="h3_f1_14_ic_sup"></span>)</td><td class="num"><span data-v="h3_f1_90_ev_ajustada"></span>% (<span data-v="h3_f1_90_ic_inf"></span> a <span data-v="h3_f1_90_ic_sup"></span>)</td><td class="num"><span data-v="h3_f1_razao_or_90_sobre_14_89"></span> (<span data-v="h3_f1_razao_ic_inf"></span> a <span data-v="h3_f1_razao_ic_sup"></span>)</td></tr>
+            <tr><th scope="row">9 a 59 anos com comorbidade</th><td class="num"><span data-v="h3_f2_14_ev_ajustada"></span>% (<span data-v="h3_f2_14_ic_inf"></span> a <span data-v="h3_f2_14_ic_sup"></span>)</td><td class="num"><span data-v="h3_f2_90_ev_ajustada"></span>% (<span data-v="h3_f2_90_ic_inf"></span> a <span data-v="h3_f2_90_ic_sup"></span>)</td><td class="num"><span data-v="h3_f2_razao_or_90_sobre_14_89"></span> (<span data-v="h3_f2_razao_ic_inf"></span> a <span data-v="h3_f2_razao_ic_sup"></span>)</td></tr>
+            <tr><th scope="row">60 a 79 anos</th><td class="num"><span data-v="h3_f3_14_ev_ajustada"></span>% (<span data-v="h3_f3_14_ic_inf"></span> a <span data-v="h3_f3_14_ic_sup"></span>)</td><td class="num"><span data-v="h3_f3_90_ev_ajustada"></span>% (<span data-v="h3_f3_90_ic_inf"></span> a <span data-v="h3_f3_90_ic_sup"></span>)</td><td class="num"><span data-v="h3_f3_razao_or_90_sobre_14_89"></span> (<span data-v="h3_f3_razao_ic_inf"></span> a <span data-v="h3_f3_razao_ic_sup"></span>)</td></tr>
+            <tr><th scope="row">80 anos ou mais</th><td class="num"><span data-v="h3_f4_14_ev_ajustada"></span>% (<span data-v="h3_f4_14_ic_inf"></span> a <span data-v="h3_f4_14_ic_sup"></span>)</td><td class="num"><span data-v="h3_f4_90_ev_ajustada"></span>% (<span data-v="h3_f4_90_ic_inf"></span> a <span data-v="h3_f4_90_ic_sup"></span>)</td><td class="num"><span data-v="h3_f4_razao_or_90_sobre_14_89"></span> (<span data-v="h3_f4_razao_ic_inf"></span> a <span data-v="h3_f4_razao_ic_sup"></span>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="grafico" aria-labelledby="t-h3">
+        <figcaption id="t-h3" class="fig-titulo">Efetividade por faixa e tempo desde a dose</figcaption>
+        <div class="legenda" id="legenda-h3" aria-hidden="true"></div>
+        <div class="plot" id="g-h3"></div>
+        <p class="resumo" id="resumo-h3"></p>
+      </figure>
+      <p>Razão acima de 1 quer dizer proteção menor com 90 dias ou mais. Em todas as faixas a estimativa pontual cai com o
+        tempo, mas só nas crianças o intervalo da razão fica inteiro acima de 1. Juntando as faixas, a queda some: o
+        modelo com todas as idades supõe a mesma efetividade em toda idade, e faixas com efetividades muito diferentes
+        pesam de forma diferente em cada grupo de tempo. As temporadas também discordam: em 2025 a razão é
+        <span data-v="h3_2025_razao_or_90_sobre_14_89"></span> (<span data-v="h3_2025_razao_ic_inf"></span> a <span data-v="h3_2025_razao_ic_sup"></span>), proteção
+        maior com mais tempo; em 2026, <span data-v="h3_2026_razao_or_90_sobre_14_89"></span> (<span data-v="h3_2026_razao_ic_inf"></span> a
+        <span data-v="h3_2026_razao_ic_sup"></span>). O tempo desde a dose anda junto com quem se vacina primeiro (idosos e crianças no
+        começo da campanha; o Norte, meses antes) e com o vírus que circula no fim da temporada, e o ajuste por semana e
+        idade não separa tudo isso. <strong>H3 inconclusiva</strong>: há sinal de queda dentro das faixas, claro só nas
+        crianças.</p>
 
       <h3>Sensibilidades: o resultado se mantém?</h3>
       <figure class="grafico" aria-labelledby="t-sens">
@@ -493,6 +563,27 @@
         Sem eles, a estimativa passa de <span data-v="ev"></span>% para <span data-v="s_sars2_ev"></span>%: praticamente
         nada muda.</p>
 
+      <h3>Vacinação ignorada: imputação múltipla</h3>
+      <p>A análise principal usa só quem tem a vacinação registrada como sim ou não. Ficaram de fora <span data-v="mi_n"></span> pessoas
+        com o campo ignorado ou vazio, <span data-v="mi_pct"></span>% da população do modelo. Para ver se isso mudaria o resultado, a
+        vacinação delas foi imputada <span data-v="mi_m"></span> vezes, a partir do resultado do exame e das mesmas variáveis do modelo, e
+        as estimativas foram combinadas. A efetividade fica em <span data-v="mi_ev"></span>% (<span data-v="mi_ic_inf"></span> a <span data-v="mi_ic_sup"></span>),
+        contra <span data-v="ev"></span>% sem imputar. Nos dois extremos, se todos os ignorados fossem vacinados, <span data-v="cen_vac_ev"></span>%
+        (<span data-v="cen_vac_ic_inf"></span> a <span data-v="cen_vac_ic_sup"></span>); se nenhum fosse, <span data-v="cen_nao_ev"></span>% (<span data-v="cen_nao_ic_inf"></span> a
+        <span data-v="cen_nao_ic_sup"></span>). Mesmo o extremo mais desfavorável, que é improvável, mantém o intervalo inteiro acima de
+        zero.</p>
+      <details class="tabela-alt"><summary>Ver tabela: imputação por faixa etária</summary><div id="tb-mi"></div></details>
+
+      <h3>Quanto de confusão não medida derrubaria o resultado? (E-value)</h3>
+      <p>O E-value (VanderWeele e Ding, 2017) responde: que força um fator não medido, como cuidar mais da saúde, teria de
+        ter para explicar sozinho a proteção estimada? Ele teria de estar associado tanto à vacinação quanto à internação
+        por gripe com razão de riscos de pelo menos <span data-v="ev_e"></span> cada, além do que idade, semana, UF e comorbidades já
+        explicam; para levar o limite do IC a zero, <span data-v="ev_e_ic"></span>. Nos 80+, onde a efetividade é menor, bastaria
+        <span data-v="ev_e80"></span> (<span data-v="ev_e80_ic"></span> para o IC). Com a conta mais conservadora, que trata a internação por gripe como
+        desfecho comum, o E-value principal cai para <span data-v="ev_e_comum"></span>. O E-value não mostra que a confusão não existe;
+        mostra o tamanho que ela teria de ter.</p>
+      <details class="tabela-alt"><summary>Ver tabela: E-value por faixa e temporada</summary><div id="tb-evalue"></div></details>
+
       <h3>Como isso se compara</h3>
       <p>Redes de vigilância que usam o mesmo desenho em hospitais sentinela da América do Sul, incluindo o Brasil,
         estimaram efetividades mais altas contra hospitalização: 34,5% na estimativa preliminar de 2024 em cinco países
@@ -501,8 +592,6 @@
         "não vacinado" inclui quem se vacinou em campanhas anteriores; a população é toda SRAG notificada, não só
         hospitais sentinela; e o ajuste é diferente. As duas leituras concordam no essencial: a vacina reduz
         hospitalização por gripe, mas longe de 100%.</p>
-      <p class="nota">E-value, imputação múltipla e cenário de erro de classificação: fora do escopo desta versão (ver
-        limitações).</p>
 
       <details class="tecnico"><summary>Para quem quer o detalhe</summary>
         <ul>
@@ -528,7 +617,8 @@
         dos casos da onda principal aconteceu antes dela em 2024, 2025 e 2026. Em 2023, com a campanha nacional única de
         abril, <span data-v="n_pct_2023"></span>% dos casos do Norte vieram antes do início. O custo da antecipação é
         outro: em 2024 o pico chegou <span data-v="n_dias_2024"></span> dias depois do início da campanha, e em 2025,
-        <span data-v="n_dias_2025"></span> dias depois. Se a proteção cai com o tempo (H3, fora do escopo), isso importa.</p>
+        <span data-v="n_dias_2025"></span> dias depois. Se a proteção cai com o tempo, isso importa; o teste de H3
+        (capítulo 7) achou sinal de queda claro só nas crianças.</p>
 
       <figure class="grafico central" aria-labelledby="t-rel2">
         <figcaption id="t-rel2" class="fig-titulo">Relógio da temporada por região, com o IC do pico</figcaption>
@@ -570,7 +660,59 @@
         a campanha chegaram, não quantas internações uma campanha mais cedo evitaria.</p>
       <p class="nota">Uma nota de leitura: no Sul, a onda de 2026 começou em outubro de 2025, emendada na anterior; por
         isso <span data-v="sul_2026_pct"></span>% dos casos dessa onda aparecem como "antes da campanha".</p>
-      <p class="nota">Bloco VSR em menores de 2 anos (H6): fora do escopo desta versão.</p>
+      <p><strong>Com outro jeito de marcar o início da epidemia, o achado se mantém.</strong> O limiar de 5% de
+        positividade é uma escolha. O Moving Epidemic Method (MEM; Vega et al., 2013), proposto para a vigilância de gripe
+        na Europa, calcula o limiar de cada região a partir das temporadas anteriores. Treinado em 2023 a 2025, ele dá
+        limiares entre <span data-v="mem_ne_lim"></span>% (Nordeste) e <span data-v="mem_se_lim"></span>% (Sudeste), acima dos 5% fixos. Com a epidemia
+        marcada pelo MEM, no Nordeste <span data-v="mem_ne_2023"></span>% dos casos da epidemia vieram antes do início da campanha em
+        2023, <span data-v="mem_ne_2024"></span>% em 2024, <span data-v="mem_ne_2025"></span>% em 2025 e <span data-v="mem_ne_2026"></span>% em 2026 (temporada fora do
+        treino); no Norte, <span data-v="mem_n_2426"></span>% de 2024 a 2026. O MEM aqui é implementação própria, com só três temporadas
+        de treino, e serve como checagem do limiar fixo, não como resultado novo.</p>
+      <details class="tabela-alt"><summary>Ver tabela: epidemia pelo MEM, por região e temporada</summary><div id="tb-mem"></div></details>
+
+      <h3 id="vsr">VSR em menores de 2 anos (H6)</h3>
+      <p>O nirsevimabe, incorporado ao SUS em 2025, protege por uma temporada. Para ele, a pergunta do calendário é a
+        mesma da gripe: quando o vírus chega em cada região? A base responde para o vírus sincicial respiratório (VSR) em
+        crianças com menos de 2 anos internadas com SRAG. Aqui não há estimativa de efeito do nirsevimabe: os dados ainda
+        não permitem.</p>
+      <p><strong>O VSR tem temporada marcada, e ela não chega junto no país.</strong> Na semana do pico, entre
+        <span data-v="vsr_pos_min"></span>% e <span data-v="vsr_pos_max"></span>% das crianças testadas tinham VSR (2023 a
+        2026). Em todas as temporadas de 2023 a 2026, o Centro-Oeste teve o pico primeiro (entre as semanas
+        <span data-v="vsr_co_min"></span> e <span data-v="vsr_co_max"></span>, de março a abril), e o Norte ou o Sul por
+        último (maio e junho). Entre a primeira e a última região passaram de <span data-v="vsr_dist_min"></span> a
+        <span data-v="vsr_dist_max"></span> semanas a cada ano, uma distância maior que o IC do pico.</p>
+
+      <figure class="grafico" aria-labelledby="t-vsr">
+        <figcaption id="t-vsr" class="fig-titulo">Positividade de VSR em menores de 2 anos internados com SRAG, por semana e ano</figcaption>
+        <div class="controles"><span class="rotulo-controle" id="rot-reg-vsr">Região:</span>
+          <div role="group" aria-labelledby="rot-reg-vsr" id="reg-vsr"></div></div>
+        <div class="plot" id="g-vsr"></div>
+        <div class="legenda" id="legenda-vsr" aria-hidden="true"></div>
+        <p class="resumo" id="resumo-vsr" aria-live="polite"></p>
+        <details class="tabela-alt"><summary>Ver tabela</summary><div id="tb-vsr"></div></details>
+      </figure>
+
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Semana do pico de VSR por região e temporada">
+        <table>
+          <caption>Semana epidemiológica do pico de VSR em menores de 2 anos</caption>
+          <thead><tr><th scope="col">Região</th><th scope="col" class="num">2023</th><th scope="col" class="num">2024</th><th scope="col" class="num">2025</th><th scope="col" class="num">2026</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Norte</th><td class="num" data-v="vsr_pico_n_2023"></td><td class="num" data-v="vsr_pico_n_2024"></td><td class="num" data-v="vsr_pico_n_2025"></td><td class="num" data-v="vsr_pico_n_2026"></td></tr>
+            <tr><th scope="row">Nordeste</th><td class="num" data-v="vsr_pico_ne_2023"></td><td class="num" data-v="vsr_pico_ne_2024"></td><td class="num" data-v="vsr_pico_ne_2025"></td><td class="num" data-v="vsr_pico_ne_2026"></td></tr>
+            <tr><th scope="row">Centro-Oeste</th><td class="num" data-v="vsr_pico_co_2023"></td><td class="num" data-v="vsr_pico_co_2024"></td><td class="num" data-v="vsr_pico_co_2025"></td><td class="num" data-v="vsr_pico_co_2026"></td></tr>
+            <tr><th scope="row">Sudeste</th><td class="num" data-v="vsr_pico_se_2023"></td><td class="num" data-v="vsr_pico_se_2024"></td><td class="num" data-v="vsr_pico_se_2025"></td><td class="num" data-v="vsr_pico_se_2026"></td></tr>
+            <tr><th scope="row">Sul</th><td class="num" data-v="vsr_pico_s_2023"></td><td class="num" data-v="vsr_pico_s_2024"></td><td class="num" data-v="vsr_pico_s_2025"></td><td class="num" data-v="vsr_pico_s_2026"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>O início também varia. Em 2025, a temporada começou na semana <span data-v="vsr_ini_co_2025"></span> no
+        Centro-Oeste e na semana <span data-v="vsr_ini_n_2025"></span> no Norte e no Nordeste. A maior temporada da série
+        foi a do Sudeste em 2025, com <span data-v="vsr_n_se_2025"></span> crianças com VSR. Em 2024 e 2025, o pico de VSR
+        ficou a até <span data-v="vsr_flu_2425"></span> semanas do pico de gripe em todas as regiões; em 2026, veio de
+        <span data-v="vsr_flu_26_min"></span> a <span data-v="vsr_flu_26_max"></span> semanas depois.</p>
+      <p><strong>H6 confirmada (descritivo).</strong> Um calendário único de aplicação chegaria em momentos diferentes da
+        temporada em cada região. Se um calendário regional, como o da gripe no Norte, protegeria mais é uma pergunta que
+        estes dados levantam, não respondem.</p>
 
       <details class="tecnico"><summary>Para quem quer o detalhe</summary>
         <ul>
@@ -581,6 +723,17 @@
             atraso de notificação nem mudança de testagem.</li>
           <li>"Antes da campanha" = semana que termina antes do dia oficial de início. Datas oficiais nacionais, não as
             antecipações de alguns estados.</li>
+          <li>MEM: curva MAP por temporada, duração da epidemia pelo critério de inclinação de 2,8 pontos, 10 maiores
+            valores pré-epidêmicos de cada temporada, limiar = média + 1,645 desvio-padrão (padrões do pacote R
+            <code>mem</code>, conferidos no código; aqui a curva MAP não é suavizada). Início = 2 semanas seguidas acima
+            do limiar; fim = antes de 2 semanas seguidas abaixo. 2022 fica fora do treino porque começa truncada pela onda
+            de dezembro de 2021.</li>
+          <li>VSR: SRAG em menores de 2 anos por região de residência. Positividade = VSR detectado / testados por RT-PCR
+            (resultado detectável ou não detectável), razão das somas de 3 semanas. Temporada = 3 ou mais semanas
+            seguidas com positividade de 20% ou mais (e 30 testados ou mais na janela); com 10% e 15%, temporadas
+            seguidas se emendam no Sudeste e no Sul, e o pico das temporadas que não se emendam não muda. Pico e IC pelas
+            mesmas regras da gripe. 2022 vem logo depois da pandemia (no Sudeste e no Sul a temporada de 2023 começou em
+            outubro de 2022) e o Centro-Oeste começa truncado nela.</li>
         </ul>
       </details>
     </section>
@@ -601,20 +754,25 @@
       <p><strong>A resposta direta.</strong> Entre pessoas internadas com SRAG e testadas em 2025 e 2026, estar vacinado na
         campanha do ano esteve associado a uma chance cerca de um quarto menor de a internação ser por gripe:
         <span data-v="ev"></span>% (IC 95% <span data-v="ev_inf"></span> a <span data-v="ev_sup"></span>). O resultado
-        resiste às quatro sensibilidades, inclusive à retirada dos controles com COVID-19.</p>
+        resiste às quatro sensibilidades, inclusive à retirada dos controles com COVID-19, e à imputação da vacinação
+        ignorada.</p>
       <p><strong>O que muda com a idade.</strong> A proteção estimada é maior nas crianças (<span data-v="fx1_ev"></span>%) e
         menor nos idosos (<span data-v="fx3_ev"></span>% em 60–79 e <span data-v="fx4_ev"></span>% em 80+). Os dados não
         separam 80+ de 60–79. Esse é justamente o grupo em que uma proteção mais baixa pesa mais, e onde estudos com
         outro desenho e outros dados seriam necessários para qualquer decisão.</p>
+      <p><strong>O que muda com o vírus.</strong> A proteção estimada contra influenza B (<span data-v="ev_b_cap9"></span>%) foi cerca do
+        dobro da proteção contra os subtipos A (<span data-v="h4_h1_ev_ajustada"></span>% contra A/H1N1pdm09 e <span data-v="h4_h3_ev_ajustada"></span>%
+        contra A/H3N2). A perda de proteção com o tempo desde a dose aparece clara só nas crianças.</p>
       <p><strong>O que muda com o calendário.</strong> A antecipação da campanha no Norte fez a vacina chegar antes do
         vírus. No Nordeste, em três de quatro temporadas, a onda começa antes da campanha. A pergunta "a vacina chega
-        antes do vírus?" tem respostas diferentes por região.</p>
+        antes do vírus?" tem respostas diferentes por região, e o mesmo vale para o VSR nas crianças pequenas: o
+        Centro-Oeste tem o pico semanas antes do Norte e do Sul.</p>
       <p><strong>O que não muda.</strong> A vacina não é perfeita, e este estudo não diz qual vacina é melhor, não mede
         proteção contra gripe leve e não serve para decisão individual. Vacinar continua sendo a recomendação
         oficial.</p>
       <p><strong>O que eu faria com mais dados.</strong> Com doses distribuídas e aplicadas por região e semana, daria
-        para ver se o atraso do Nordeste é de entrega ou de procura. Com a data de cada dose ligada ao registro nacional,
-        daria para medir a perda de proteção com o tempo.</p>
+        para ver se o atraso do Nordeste é de entrega ou de procura. Com mais temporadas de registro completo, daria
+        para separar a perda de proteção com o tempo de quem se vacina primeiro.</p>
     </section>
 
     <!-- 10. LIMITAÇÕES E REFERÊNCIAS -->
@@ -634,9 +792,17 @@
           vacinados e não vacinados (fragilidade, cuidado com a saúde) podem sobrar.</li>
         <li><strong>Mudanças na base.</strong> A semana epidemiológica de 2026 veio deslocada no arquivo e foi
           recalculada; os códigos mudam de formato entre anos.</li>
-        <li><strong>Sensibilidades não feitas nesta versão:</strong> E-value, imputação múltipla, cenário de erro de
-          classificação da vacinação, variação do limiar de circulação e da janela de 14 dias, tempo desde a dose (H3),
-          subtipo (H4) e VSR (H6).</li>
+        <li><strong>Subtipo incompleto.</strong> <span data-v="h4_sem_subtipo"></span> casos de influenza não têm subtipo informado e
+          ficam fora da comparação por subtipo; se o subtipo é pedido mais em certos hospitais ou regiões, a comparação
+          pode ter viés.</li>
+        <li><strong>Imputação supõe falta explicável.</strong> A imputação da vacinação ignorada supõe que a falta depende
+          só das variáveis medidas; os cenários extremos mostram o limite.</li>
+        <li><strong>MEM com poucas temporadas.</strong> Três temporadas de treino é pouco para o método.</li>
+        <li><strong>VSR: denominador aproximado.</strong> A ficha não diz se o painel do exame incluía VSR; a positividade
+          usa todos os testados por RT-PCR, e o limiar de 20% é uma escolha (declarada). O bloco é descritivo e não mede
+          efeito do nirsevimabe.</li>
+        <li><strong>Sensibilidades não feitas nesta versão:</strong> cenário de erro de classificação da vacinação (só os
+          cenários extremos para o campo ignorado), variação do limiar de circulação e da janela de 14 dias.</li>
         <li><strong>Os resultados não se aplicam a decisões individuais.</strong></li>
       </ul>
 
@@ -669,6 +835,11 @@
           <li>Sullivan SG, Tchetgen Tchetgen EJ, Cowling BJ. Theoretical basis of the test-negative study design for
             assessment of influenza vaccine effectiveness. Am J Epidemiol. 2016;184(5):345-53.
             <a href="https://doi.org/10.1093/aje/kww064">doi:10.1093/aje/kww064</a></li>
+          <li>VanderWeele TJ, Ding P. Sensitivity analysis in observational research: introducing the E-value. Ann Intern
+            Med. 2017;167(4):268-74. <a href="https://doi.org/10.7326/M16-2607">doi:10.7326/M16-2607</a></li>
+          <li>Vega T, Lozano JE, Meerhoff T, et al. Influenza surveillance in Europe: establishing epidemic thresholds by
+            the moving epidemic method. Influenza Other Respir Viruses. 2013;7(4):546-58.
+            <a href="https://doi.org/10.1111/j.1750-2659.2012.00422.x">doi:10.1111/j.1750-2659.2012.00422.x</a></li>
           <li>Doll MK, Pettigrew SM, Ma J, Verma A. Effects of confounding bias in COVID-19 and influenza vaccine
             effectiveness test-negative designs due to correlated influenza and COVID-19 vaccination behaviors. Clin
             Infect Dis. 2022;75(1):e564-e571. <a href="https://doi.org/10.1093/cid/ciac234">doi:10.1093/cid/ciac234</a></li>
@@ -703,6 +874,6 @@
     <p data-v="aviso_1">Projeto independente de portfólio, com dados públicos. Sem vínculo, patrocínio ou aprovação da Sanofi ou do Ministério da Saúde.</p>
     <p data-v="aviso_2">Conteúdo educacional. Não substitui orientação médica; siga o calendário oficial de vacinação.</p>
   </footer>
-
+
 </body>
 </html>

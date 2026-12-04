@@ -17,14 +17,14 @@
    "gzip_bytes": 1328
   },
   "calendario.json": {
-   "sha256": "22e4da3ce1b8d33b26d37a7b50d8ae68ae6f0fc3ab0281f698da247d4b642333",
-   "bytes": 336703,
-   "gzip_bytes": 36405
+   "sha256": "9849fdec5aa2c998971941c931e20bb69e058d5e33fd48c8ca3f6c18d6d13cef",
+   "bytes": 587280,
+   "gzip_bytes": 64863
   },
   "resultados.json": {
-   "sha256": "8ad90437bfa68a07fd77a1fc70c108e59a179a4da9d92cc10790af84f09ee7e6",
-   "bytes": 19747,
-   "gzip_bytes": 3504
+   "sha256": "7028fcb0baa19af61ba6fd4a4a08be0dfc0c609b51c3cffd38ca69866c3d384a",
+   "bytes": 37630,
+   "gzip_bytes": 6488
   }
  },
  "fontes": {
@@ -45,9 +45,18 @@
   "analise/resultados/calendario_ondas.csv": "173022918830d1e89da71eecf56b6032015de36747dbddcebc59c2461d1aaa1d",
   "analise/resultados/calendario_h5.csv": "b7aff187041f09b724e45b9d2f200e2351b98e072d18ff93f5cbb88ae302e891",
   "analise/resultados/calendario_campanhas.csv": "709c516e1f4cbae8520a982fefd910c68ee4a5a7c6c7e7ee85e0cc75af519654",
+  "analise/resultados/extras_mem_limiares.csv": "410d5d04de60da88e29350249cbe5264ed4779b0f76eeb5a501977081e5a1839",
+  "analise/resultados/extras_mem.csv": "5933cefd132e1f401f1ab13dd6ca19d20f38b8b822feb81945ebd0f31d00fa1d",
+  "analise/resultados/vsr_serie_semanal.csv": "d4607d6362402bde9932c77861a0259f4d91f345a3fb488e9026145239f2872e",
+  "analise/resultados/vsr_temporadas.csv": "c7c66f720c6b9f0ef505d4092b6204569e876c67f74a4bc103e8f885dfe2f901",
   "analise/resultados/ev_estimativas.csv": "1bb31257a743088975fd08ed2c7c27f7215b4a168ae861cc9f6d753562b3ff2f",
   "analise/resultados/ev_resumo.csv": "cbbf4ed029d735846d2fb6311a13e1b71c06b957ba5eb6a88b47416f6d55941a",
-  "analise/resultados/h2_interacao.csv": "4371a8a170b3e1d162e3898e1a22834a131e883845bf50b30bf25c432917724e"
+  "analise/resultados/h2_interacao.csv": "4371a8a170b3e1d162e3898e1a22834a131e883845bf50b30bf25c432917724e",
+  "analise/resultados/extras_h3.csv": "51d4f6ef53965c19d1c0975422a76323f25a35704c954f6f7d6c09776a59137a",
+  "analise/resultados/extras_h4.csv": "55ed4d0d95222017cd568092d23c9152008541e2b0edb8776f222e4d9e0e2fcd",
+  "analise/resultados/extras_h4_caso_caso.csv": "75d33d649fb1b833f909e705eca24b7aa26377180ea0aeada67b0098ab3117c2",
+  "analise/resultados/extras_imputacao.csv": "9475c07760525783f4b2a21cf06872d25888b552b1c32fcd597aafea481cbef0",
+  "analise/resultados/extras_evalue.csv": "fa642abd55ad18de1beb24eece122aa03a3793c207a0c352663c0e5906d8dd16"
  },
  "supressao_complementar_semanas": 48
 }
