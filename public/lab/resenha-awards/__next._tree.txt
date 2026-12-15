@@ -1,4 +1,4 @@
 :HL["/lab/resenha-awards/_next/static/css/153527f57907d3f7.css","style"]
 :HL["/lab/resenha-awards/_next/static/css/226f4571965e8b3e.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"tb8qqGZtXHnBvgv7m1jRG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Vdb2UIlnr3nobrIMyY-z1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
