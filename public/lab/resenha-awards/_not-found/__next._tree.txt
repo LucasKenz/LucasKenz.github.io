@@ -1,0 +1,4 @@
+:HL["/lab/resenha-awards/_next/static/css/153527f57907d3f7.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"tb8qqGZtXHnBvgv7m1jRG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
