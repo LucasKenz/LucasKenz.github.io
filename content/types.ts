@@ -92,6 +92,8 @@ export interface Projeto {
 
 export interface LabItem {
   slug: string;
+  /** Filtro da página /lab. */
+  grupo: 'dados' | 'simulacao' | 'produto';
   /** "How it works": short sections, formulas in plain text. */
   explicacao?: { titulo: T; texto: T; formula?: string }[];
   nome: T;

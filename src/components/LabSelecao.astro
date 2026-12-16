@@ -13,6 +13,12 @@ const base = lang === 'pt' ? '' : '/en';
 const poster = (slug: string) => (fs.existsSync(`public/media/lab-${slug}.webp`) ? `/media/lab-${slug}.webp` : null);
 const n2 = (i: number) => String(i + 1).padStart(2, '0');
 const link = (l: (typeof lab)[number]) => l.href ?? `${base}/lab/${l.slug}`;
+const grupos = [
+  { id: 'dados', curto: { pt: 'Dados', en: 'Data' }, nome: { pt: 'Dados', en: 'Data' } },
+  { id: 'simulacao', curto: { pt: '3D', en: '3D' }, nome: { pt: 'Simulações 3D', en: '3D simulations' } },
+  { id: 'produto', curto: { pt: 'Ferramentas', en: 'Tools' }, nome: { pt: 'Ferramentas e protótipos', en: 'Tools and prototypes' } },
+] as const;
+const cartoes = lab.map((l, i) => ({ l, i, g: grupos.find((g) => g.id === l.grupo)! }));
 ---
 <Base
   lang={lang}
@@ -23,78 +29,193 @@ const link = (l: (typeof lab)[number]) => l.href ?? `${base}/lab/${l.slug}`;
   <div class="lab">
     <LabTopo lang={lang} voltar={{ href: `${base}/`, label: lang === 'pt' ? 'Início' : 'Home' }} marca="LAB<b>·</b>LK" />
     <main id="conteudo" class="sel" data-sel>
-      <span class="sel-marca-dagua" aria-hidden="true" data-marca>{lab[0].nome[lang].split(' ')[0].toUpperCase()}</span>
-      <h1 class="sel-rotulo"><span>{lang === 'pt' ? 'Simulações' : 'Simulations'}</span><b data-num>01</b></h1>
-
-      <div class="sel-palco" aria-live="polite">
-        {lab.map((l, i) => {
-          const p = poster(l.slug);
-          return (
-            <article class:list={['sel-item', { ativo: i === 0 }]} id={`sim-${l.slug}`} data-item={i} data-marca={l.nome[lang].split(' ')[0].toUpperCase()}>
-              <a class="sel-arte" href={link(l)} tabindex="-1" aria-hidden="true">
-                {p ? <img src={p} alt="" width="1280" height="800" loading={i === 0 ? 'eager' : 'lazy'} /> : <span class="block h-full w-full bg-gradient-to-br from-[#1b2a55] to-[#070b17]"></span>}
-              </a>
-              <div class="sel-texto">
-                <span class="sel-tipo">{n2(i)} · {l.status === 'pronto' ? (lang === 'pt' ? 'simulação' : 'simulation') : ui.emConstrucao[lang]}</span>
-                <h2 class="sel-nome">{l.nome[lang]}</h2>
-                <p class="sel-frase">{l.frase[lang]}</p>
-                <p class="sel-tec">{l.tecnica[lang]}</p>
-                <a class="sel-entrar" href={link(l)}>{lang === 'pt' ? 'Entrar' : 'Enter'} <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
-          );
-        })}
+      <div class="sel-fundo" aria-hidden="true">
+        <img class="sel-arte ativo" src={poster(lab[0].slug) ?? undefined} alt="" />
+        <img class="sel-arte" alt="" />
       </div>
 
-      <nav class="sel-tira" aria-label={lang === 'pt' ? 'Escolher simulação' : 'Choose a simulation'}>
-        <button class="sel-seta" type="button" data-passo="-1" aria-label={lang === 'pt' ? 'Anterior' : 'Previous'}>←</button>
-        {lab.map((l, i) => {
-          const p = poster(l.slug);
-          return (
-            <button class="sel-thumb" type="button" data-ir={i} aria-current={i === 0 ? 'true' : 'false'} aria-controls={`sim-${l.slug}`} aria-label={l.nome[lang]}>
-              {p ? <img src={p} alt="" width="176" height="102" loading="lazy" /> : <span class="block h-full w-full bg-[#1b2a55]"></span>}
-            </button>
-          );
-        })}
-        <button class="sel-seta" type="button" data-passo="1" aria-label={lang === 'pt' ? 'Próxima' : 'Next'}>→</button>
-      </nav>
+      <section class="sel-texto" aria-live="polite">
+        <span class="sel-tipo" data-tipo>01 · {cartoes[0].g.nome[lang]}</span>
+        <h2 class="sel-nome" data-nome>{lab[0].nome[lang]}</h2>
+        <p class="sel-frase" data-frase>{lab[0].frase[lang]}</p>
+        <p class="sel-tec" data-tec>{lab[0].tecnica[lang]}</p>
+        <div class="sel-acoes">
+          <a class="sel-entrar" data-entrar href={link(lab[0])}>{lang === 'pt' ? 'Entrar' : 'Enter'} <span aria-hidden="true">→</span></a>
+          <button type="button" class="sel-sortear" data-sortear>{lang === 'pt' ? 'Sortear' : 'Shuffle'}</button>
+        </div>
+      </section>
 
-      <nav class="sel-pager" aria-label={lang === 'pt' ? 'Índice' : 'Index'}>
-        {lab.map((l, i) => <button type="button" data-ir={i} aria-current={i === 0 ? 'true' : 'false'} aria-label={l.nome[lang]}>{n2(i)}</button>)}
-      </nav>
+      <div class="sel-lado">
+        <h1 class="sel-rotulo">Lab <b>{lab.length}</b></h1>
+        <div class="sel-filtros sem-barra" role="group" aria-label={lang === 'pt' ? 'Filtrar por tipo' : 'Filter by type'}>
+          <button type="button" class="sel-filtro" data-filtro="" aria-pressed="true">{lang === 'pt' ? 'Todos' : 'All'}</button>
+          {grupos.map((g) => <button type="button" class="sel-filtro" data-filtro={g.id} aria-pressed="false">{g.curto[lang]}</button>)}
+        </div>
+        <div class="sel-roleta" data-roleta>
+          <div class="sel-disco" aria-hidden="true" data-disco></div>
+          <ul>
+            {cartoes.map(({ l, i, g }) => {
+              const p = poster(l.slug);
+              return (
+                <li data-grupo={g.id}>
+                  <a class="sel-faixa" id={`sim-${l.slug}`} href={link(l)} draggable="false" data-poster={p} data-tipo={`${n2(i)} · ${l.status === 'pronto' ? g.nome[lang] : ui.emConstrucao[lang]}`} data-frase={l.frase[lang]} data-tec={l.tecnica[lang]}>
+                    {p ? <img src={p} alt="" width="128" height="80" loading="lazy" decoding="async" draggable="false" /> : <span></span>}
+                    <span class="sel-faixa-n">{n2(i)}</span>
+                    <span class="sel-faixa-nome">{l.nome[lang]}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <p class="sel-dica">{lang === 'pt' ? 'Role, arraste ou use as setas' : 'Scroll, drag or use the arrows'}</p>
+      </div>
     </main>
   </div>
 </Base>
 
 <script>
-  const raiz = document.querySelector<HTMLElement>('[data-sel]')!;
-  const itens = [...raiz.querySelectorAll<HTMLElement>('[data-item]')];
-  const num = raiz.querySelector<HTMLElement>('[data-num]')!;
-  const marca = raiz.querySelector<HTMLElement>('[data-marca]')!;
-  let atual = 0;
-  const ir = (i: number) => {
-    atual = (i + itens.length) % itens.length;
-    itens.forEach((el, k) => el.classList.toggle('ativo', k === atual));
-    raiz.querySelectorAll<HTMLElement>('[data-ir]').forEach((b) => b.setAttribute('aria-current', String(Number(b.dataset.ir) === atual)));
-    num.textContent = String(atual + 1).padStart(2, '0');
-    marca.textContent = itens[atual].dataset.marca ?? '';
-    history.replaceState(null, '', `#${itens[atual].id}`);
+  // Song-select wheel. Without JS the rows are a plain list of links.
+  const pegar = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const todas = [...document.querySelectorAll<HTMLAnchorElement>('.sel-faixa')];
+  const botoes = [...document.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
+  const roleta = pegar('[data-roleta]');
+  const disco = pegar('[data-disco]');
+  const artes = [...document.querySelectorAll<HTMLImageElement>('.sel-arte')];
+  const texto = pegar('.sel-texto');
+  let visiveis = todas;
+  let pos = 0; // fractional while dragging
+  let atual: HTMLAnchorElement | undefined;
+  let frente = 0;
+  const mod = (i: number, n: number) => ((i % n) + n) % n;
+
+  const destacar = (a: HTMLAnchorElement) => {
+    if (a === atual) return;
+    atual?.removeAttribute('aria-current');
+    if (atual) atual.tabIndex = -1;
+    atual = a;
+    a.setAttribute('aria-current', 'true');
+    a.tabIndex = 0;
+    frente = 1 - frente;
+    artes[frente].src = a.dataset.poster ?? '';
+    artes.forEach((el, k) => el.classList.toggle('ativo', k === frente));
+    pegar('[data-tipo]').textContent = a.dataset.tipo!;
+    pegar('[data-nome]').textContent = a.querySelector('.sel-faixa-nome')!.textContent;
+    pegar('[data-frase]').textContent = a.dataset.frase!;
+    pegar('[data-tec]').textContent = a.dataset.tec!;
+    pegar<HTMLAnchorElement>('[data-entrar]').href = a.href;
+    texto.classList.remove('troca');
+    void texto.offsetWidth; // restart the entry animation
+    texto.classList.add('troca');
   };
-  raiz.querySelectorAll<HTMLElement>('[data-ir]').forEach((b) => b.addEventListener('click', () => ir(Number(b.dataset.ir))));
-  raiz.querySelectorAll<HTMLElement>('[data-passo]').forEach((b) => b.addEventListener('click', () => ir(atual + Number(b.dataset.passo))));
+
+  const desenhar = () => {
+    const n = visiveis.length;
+    visiveis.forEach((a, i) => {
+      let d = mod(i - pos, n);
+      if (d > n / 2) d -= n;
+      const li = a.parentElement!;
+      li.style.setProperty('--d', d.toFixed(3));
+      li.style.setProperty('--a', Math.abs(d).toFixed(3));
+      li.classList.toggle('fora', Math.abs(d) > 4.5);
+    });
+    disco.style.rotate = `${-pos * 20}deg`;
+    destacar(visiveis[mod(Math.round(pos), n)]);
+  };
+
+  // The URL keeps the choice so "back" returns to it. Not on load: Chrome would focus that row.
+  const marcar = () => history.replaceState(null, '', `#${atual!.id}`);
+  const ir = (alvo: number) => { pos = Math.round(alvo); desenhar(); marcar(); };
+  const passo = (n: number) => { parar(); ir(pos + n); };
+
+  let giro = 0;
+  const parar = () => { clearTimeout(giro); giro = 0; };
+  pegar('[data-sortear]').addEventListener('click', () => {
+    parar();
+    const n = visiveis.length;
+    let faltam = n + 1 + Math.floor(Math.random() * (n - 1)); // at least one full turn, then slows down
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return ir(pos + faltam);
+    const tique = () => {
+      ir(pos + 1);
+      if (--faltam > 0) giro = window.setTimeout(tique, 45 + 900 / (faltam + 2));
+    };
+    tique();
+  });
+
+  // Drag / swipe.
+  let y0 = 0;
+  let p0 = 0;
+  let segurando = false;
+  let arrastou = false;
+  const altura = () => parseFloat(getComputedStyle(roleta).getPropertyValue('--passo'));
+  roleta.addEventListener('pointerdown', (e) => {
+    parar();
+    segurando = true;
+    arrastou = false;
+    y0 = e.clientY;
+    p0 = pos;
+  });
+  addEventListener('pointermove', (e) => {
+    if (!segurando) return;
+    const dy = e.clientY - y0;
+    if (Math.abs(dy) > 8) arrastou = true;
+    if (!arrastou) return;
+    roleta.classList.add('arrastando');
+    pos = p0 - dy / altura();
+    desenhar();
+  });
+  const soltar = () => {
+    if (!segurando) return;
+    segurando = false;
+    roleta.classList.remove('arrastando');
+    if (arrastou) ir(pos);
+  };
+  addEventListener('pointerup', soltar);
+  addEventListener('pointercancel', soltar);
+
+  // First click brings the row to the centre; clicking the centre one opens it.
+  todas.forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (arrastou) return e.preventDefault();
+      if (a === atual || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const n = visiveis.length;
+      let d = mod(visiveis.indexOf(a) - pos, n);
+      if (d > n / 2) d -= n;
+      ir(pos + d);
+    }),
+  );
+
+  let acumulado = 0;
+  pegar('[data-sel]').addEventListener('wheel', (e) => {
+    e.preventDefault();
+    acumulado += e.deltaY;
+    if (Math.abs(acumulado) < 40) return;
+    passo(Math.sign(acumulado));
+    acumulado = 0;
+  }, { passive: false });
+
   addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') ir(atual + 1);
-    if (e.key === 'ArrowLeft') ir(atual - 1);
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (d) {
+      e.preventDefault();
+      passo(d);
+      if (roleta.contains(document.activeElement)) atual!.focus({ preventScroll: true });
+    } else if (e.key === 'Enter' && document.activeElement === document.body) location.href = atual!.href;
   });
-  // Swipe on touch screens.
-  let x0: number | null = null;
-  raiz.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
-  raiz.addEventListener('touchend', (e) => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 50) ir(atual + (dx < 0 ? 1 : -1));
-    x0 = null;
-  });
-  const inicial = itens.findIndex((el) => `#${el.id}` === location.hash);
-  if (inicial > 0) ir(inicial);
+
+  botoes.forEach((b) =>
+    b.addEventListener('click', () => {
+      parar();
+      const f = b.dataset.filtro;
+      botoes.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      todas.forEach((a) => (a.parentElement!.hidden = !!f && a.parentElement!.dataset.grupo !== f));
+      visiveis = todas.filter((a) => !a.parentElement!.hidden);
+      ir(0);
+    }),
+  );
+
+  todas.forEach((a) => (a.tabIndex = -1));
+  pos = Math.max(0, todas.findIndex((a) => `#${a.id}` === location.hash));
+  desenhar();
 </script>

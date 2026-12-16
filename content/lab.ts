@@ -3,6 +3,7 @@ import type { LabItem } from './types';
 export const lab: LabItem[] = [
   {
     slug: 'mover',
+    grupo: 'dados',
     explicacao: [
       { titulo: { pt: 'Um dado, uma origem', en: 'One datum, one source' }, texto: { pt: 'Cada número do mapa é MEDIDO no levantamento topográfico ou SINTÉTICO por norma, e a tabela de procedência diz qual. Na maquete, prédio azul tem altura medida; laranja, assumida.', en: 'Every number in the map is either MEASURED in the topographic survey or SYNTHETIC from a standard, and the provenance table says which. In the model, blue buildings have measured height; orange, assumed.' } },
       { titulo: { pt: 'Mesmo referencial', en: 'Same frame' }, texto: { pt: 'Rota, árvores e prédios vêm de arquivos diferentes do pipeline e caem no mesmo lugar porque todos passam pela mesma conversão de coordenadas do levantamento para a cena.', en: 'Route, trees and buildings come from different pipeline files and line up because they all go through the same survey-to-scene coordinate transform.' }, formula: 'cena = (X − 232, Z − 741, −Y + 233)' },
@@ -19,6 +20,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'seguros',
+    grupo: 'dados',
     explicacao: [
       { titulo: { pt: 'Base da SUSEP', en: 'SUSEP database' }, texto: { pt: 'Prêmios e sinistros mensais de cada seguradora e ramo, 2016–2025, da base pública SES. Cinco famílias de ramos empresariais: transportes, responsabilidades, patrimonial, engenharia e garantia.', en: 'Monthly premiums and claims of every insurer and line, 2016–2025, from the public SES database. Five commercial line families: cargo, liability, property, engineering and surety.' } },
       { titulo: { pt: 'Credibilidade', en: 'Credibility' }, texto: { pt: 'Modelo de Bühlmann-Straub: mistura o histórico da seguradora com o do mercado, com peso que cresce com o tamanho da carteira. Testado prevendo 2021–2025 sem olhar o futuro.', en: 'Bühlmann-Straub model: blends the insurer’s history with the market’s, with a weight that grows with book size. Tested by forecasting 2021–2025 without looking ahead.' }, formula: 'Z = P / (P + k)' },
@@ -30,6 +32,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'banco',
+    grupo: 'dados',
     explicacao: [
       { titulo: { pt: 'Séries do Banco Central', en: 'Banco Central series' }, texto: { pt: 'Inadimplência acima de 90 dias por tipo de cliente, porte e modalidade, Selic e IBC-Br, mês a mês desde 2011 (SGS).', en: 'Delinquency over 90 days by client type, size and product, policy rate and IBC-Br, monthly since 2011 (SGS).' } },
       { titulo: { pt: 'Previsão validada', en: 'Validated forecast' }, texto: { pt: 'Regressão Ridge para 6 meses à frente, validada por origem móvel: em cada mês o modelo só usa o que já era conhecido. Cenário de estresse com Selic 3 pontos mais alta.', en: 'Ridge regression 6 months ahead, validated with a rolling origin: each month the model only uses what was already known. Stress scenario with a policy rate 3 points higher.' }, formula: 'Δinad(t+6) = f(nível, Selic(t−11), IBC-Br, …)' },
@@ -41,6 +44,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'farma',
+    grupo: 'dados',
     explicacao: [
       { titulo: { pt: 'Três bases da Anvisa', en: 'Three Anvisa databases' }, texto: { pt: 'Lista de preços da CMED (26 mil apresentações), cadastro de registros e vendas de controlados e antimicrobianos nas farmácias (SNGPC, janeiro e julho de 2026).', en: 'CMED price list (26 thousand presentations), the registration database and pharmacy sales of controlled drugs and antimicrobials (SNGPC, January and July 2026).' } },
       { titulo: { pt: 'Correções antes de concluir', en: 'Corrections before concluding' }, texto: { pt: 'Pares só com apresentação idêntica, variação dividida pela mudança de cobertura do SNGPC e GLP-1 separados dos antibióticos, porque passaram a usar a mesma receita retida.', en: 'Pairs only with identical presentations, changes divided by the shift in SNGPC coverage, and GLP-1 drugs set apart from antibiotics because they now use the same retained prescription.' } },
@@ -52,6 +56,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'energia',
+    grupo: 'dados',
     explicacao: [
       { titulo: { pt: 'Carga e clima, hora a hora', en: 'Load and weather, hour by hour' }, texto: { pt: 'Carga horária do subsistema Sudeste/Centro-Oeste (ONS) e temperatura de duas estações do INMET em São Paulo, 2025 inteiro.', en: 'Hourly load of the Southeast/Centre-West subsystem (ONS) and temperature from two INMET stations in São Paulo, all of 2025.' } },
       { titulo: { pt: 'Seis modelos, um teste no futuro', en: 'Six models, one test in the future' }, texto: { pt: 'Do "mesma hora da semana passada" a gradient boosting com temperatura e carga recente. Treino de janeiro a setembro, teste de outubro a dezembro.', en: 'From "same hour last week" to gradient boosting with temperature and recent load. Training January to September, testing October to December.' }, formula: 'MAPE = média(|real − previsto| / real)' },
@@ -63,6 +68,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'cidade',
+    grupo: 'simulacao',
     explicacao: [
       { titulo: { pt: 'Semente', en: 'Seed' }, texto: { pt: 'Cada quadra recebe um número derivado da semente e da sua posição (hash). Esse número alimenta um gerador pseudoaleatório; por isso a mesma semente sempre ergue a mesma cidade.', en: 'Each block gets a number derived from the seed and its position (a hash). That number feeds a pseudo-random generator, so the same seed always builds the same city.' }, formula: 'r = mulberry32(hash(semente, x, z))' },
       { titulo: { pt: 'Bairros', en: 'Districts' }, texto: { pt: 'Um ruído de baixa frequência, somado à distância ao centro, decide se a quadra é centro (torres), residencial, industrial ou parque.', en: 'Low-frequency noise plus the distance to the center decides whether a block is downtown (towers), residential, industrial or a park.' } },
@@ -80,6 +86,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'robo',
+    grupo: 'simulacao',
     explicacao: [
       { titulo: { pt: 'Máquina de estados', en: 'State machine' }, texto: { pt: 'Passear, curioso, pegar, levar, empilhar, susto e dormir. Cada estado define para onde o robô anda, para onde olha e onde a garra deve chegar.', en: 'Wander, curious, grab, carry, stack, startled and sleep. Each state sets where the robot drives, where it looks and where the claw must reach.' } },
       { titulo: { pt: 'Cinemática inversa', en: 'Inverse kinematics' }, texto: { pt: 'O braço tem dois segmentos. A lei dos cossenos dá o ângulo do cotovelo para alcançar o alvo; das duas soluções, fica a que mantém o cotovelo à frente do corpo.', en: 'The arm has two segments. The law of cosines gives the elbow angle to reach the target; of the two solutions, the one keeping the elbow in front of the body wins.' }, formula: 'cos C = (l1² + l2² − d²) / (2·l1·l2)' },
@@ -97,6 +104,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'lentes',
+    grupo: 'simulacao',
     explicacao: [
       { titulo: { pt: 'Lente fina', en: 'Thin lens' }, texto: { pt: 'Para focar mais perto, a lente se afasta do sensor. É o que o anel de foco faz.', en: 'To focus closer, the lens moves away from the sensor. That is what the focus ring does.' }, formula: '1/f = 1/s + 1/v' },
       { titulo: { pt: 'Profundidade de campo', en: 'Depth of field' }, texto: { pt: 'Um ponto fora do foco vira um círculo no sensor. Enquanto ele for menor que 0,03 mm (sensor 36 × 24 mm), parece nítido.', en: 'An out-of-focus point becomes a circle on the sensor. While it is under 0.03 mm (36 × 24 mm sensor), it looks sharp.' }, formula: 'H = f²/(N·c) + f' },
@@ -114,6 +122,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'agua',
+    grupo: 'simulacao',
     explicacao: [
       { titulo: { pt: 'Ondas de Gerstner', en: 'Gerstner waves' }, texto: { pt: 'Quatro ondas somadas movem cada ponto da superfície em círculos, o que afina as cristas como no mar de verdade. A mesma soma roda na placa de vídeo e em JavaScript, então o barco flutua exatamente na água desenhada.', en: 'Four summed waves move each surface point in circles, sharpening the crests like real sea. The same sum runs on the GPU and in JavaScript, so the boat floats exactly on the drawn water.' }, formula: 'y = Σ A·sin(k·(d·p) − ω·t),  ω = √(g·k)' },
       { titulo: { pt: 'Cor pela profundidade', en: 'Colour by depth' }, texto: { pt: 'O fundo é uma função conhecida (ilha + dunas). A coluna d’água em cada pixel mistura areia, turquesa e azul profundo, e as cáusticas aparecem só no raso.', en: 'The seabed is a known function (island + dunes). The water column at each pixel blends sand, turquoise and deep blue, and caustics show only in the shallows.' } },
@@ -132,6 +141,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'gmt',
+    grupo: 'produto',
     href: '/lab/gmt/',
     nome: { pt: 'Telescópio Gigante Magalhães', en: 'Giant Magellan Telescope' },
     frase: {
@@ -143,6 +153,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'orcamento-3d',
+    grupo: 'produto',
     href: '/lab/orcamento-3d/',
     nome: { pt: 'Orçamento 3D', en: '3D Cost Estimate' },
     frase: {
@@ -154,6 +165,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'planta-2d-3d',
+    grupo: 'produto',
     href: '/lab/planta-2d-3d/',
     nome: { pt: 'Planta 2D ↔ 3D', en: '2D ↔ 3D Plumbing Plan' },
     frase: {
@@ -165,6 +177,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'curato',
+    grupo: 'produto',
     href: '/curato/',
     nome: { pt: 'Curato', en: 'Curato' },
     frase: {
@@ -176,6 +189,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'drone',
+    grupo: 'produto',
     href: '/lab/drone/',
     nome: { pt: 'AeroTwin: drone em 3D', en: 'AeroTwin: drone to 3D' },
     frase: {
@@ -187,6 +201,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'bayer-farmacovigilancia',
+    grupo: 'dados',
     href: '/lab/bayer-farmacovigilancia/',
     nome: { pt: 'O que as notificações dizem', en: 'What adverse event reports say' },
     frase: {
@@ -198,6 +213,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'ems-farmacia-popular',
+    grupo: 'dados',
     href: '/lab/ems-farmacia-popular/',
     nome: { pt: 'Remédio de graça muda o quê?', en: 'Does free medicine change anything?' },
     frase: {
@@ -209,6 +225,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'sanofi-influenza',
+    grupo: 'dados',
     href: '/lab/sanofi-influenza/',
     nome: { pt: 'A vacina chega antes do vírus?', en: 'Does the vaccine arrive before the virus?' },
     frase: {
@@ -220,6 +237,7 @@ export const lab: LabItem[] = [
   },
   {
     slug: 'boticario-atelie',
+    grupo: 'produto',
     href: '/lab/boticario-atelie/',
     nome: { pt: 'Ateliê de Fragrâncias', en: 'Fragrance Atelier' },
     frase: {

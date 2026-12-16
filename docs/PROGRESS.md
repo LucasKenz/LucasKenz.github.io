@@ -170,3 +170,6 @@
 - Novo build do site em `public/lab/ems-farmacia-popular/`, agora com `en/index.html`: versão em inglês do site inteiro (capítulos 1 a 10 e o explorador municipal), com seletor pt-BR/EN, sobre os mesmos JSON congelados. A conclusão não muda: causal effect not identified.
 - `content/lab.ts`: a frase em EN não diz mais "page in Portuguese".
 - Verificação: suíte do EMS 347/347 (inclui os números e o axe da página em inglês, 1440 e 390 px). As verificações do portfólio não foram rodadas de novo, a pedido do usuário.
+
+## 2026-12-16: /lab vira roleta de selecao
+- Carrossel (miniaturas e numeros vazavam com 18 projetos) trocado por roleta estilo selecao de musica, com preview no fundo, filtros por `grupo` (campo novo em `content/lab.ts`) e botao Sortear. Nas paginas `/lab/<slug>`, a coluna de numeros virou anterior / todos / proximo.

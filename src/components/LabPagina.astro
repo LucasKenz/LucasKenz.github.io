@@ -20,6 +20,9 @@ const { lang, item } = Astro.props;
 const base = lang === 'pt' ? '' : '/en';
 const i = lab.findIndex((l) => l.slug === item.slug);
 const n2 = (k: number) => String(k + 1).padStart(2, '0');
+const linkDe = (l: LabItem) => l.href ?? `${base}/lab/${l.slug}`;
+const anterior = lab[(i - 1 + lab.length) % lab.length];
+const proximo = lab[(i + 1) % lab.length];
 const rolavel = item.slug === 'lentes';
 ---
 <Base lang={lang} title={`${item.nome[lang]} | Lab · Lucas Kenzo`} description={item.frase[lang]} imagem={`/media/lab-${item.slug}.webp`}>
@@ -28,7 +31,7 @@ const rolavel = item.slug === 'lentes';
     <main id="conteudo" class:list={['sim', { rolavel }]}>
       <div class="sim-hud">
         <div class="sim-tag">
-          <small>LAB · {n2(i)} / {n2(lab.length - 1)}</small>
+          <small>LAB · {n2(i)} / {lab.length}</small>
           <h1>{item.nome[lang]}</h1>
         </div>
         <p class="sim-sobre">{item.frase[lang]} <span class="font-mono text-[0.75rem] text-[#ffc21a]">{item.tecnica[lang]}</span></p>
@@ -39,7 +42,9 @@ const rolavel = item.slug === 'lentes';
         </div>
       </div>
       <nav class="sim-outras" aria-label={lang === 'pt' ? 'Outras simulações' : 'Other simulations'}>
-        {lab.map((l, k) => <a href={l.href ?? `${base}/lab/${l.slug}`} aria-current={l.slug === item.slug ? 'page' : undefined} aria-label={l.nome[lang]}>{n2(k)}</a>)}
+        <a href={linkDe(anterior)} aria-label={`${lang === 'pt' ? 'Anterior' : 'Previous'}: ${anterior.nome[lang]}`}>←</a>
+        <a href={`${base}/lab#sim-${item.slug}`} aria-label={lang === 'pt' ? 'Ver todos' : 'See all'}>{n2(i)}/{lab.length}</a>
+        <a href={linkDe(proximo)} aria-label={`${lang === 'pt' ? 'Próximo' : 'Next'}: ${proximo.nome[lang]}`}>→</a>
       </nav>
 
       {item.slug === 'lentes'
